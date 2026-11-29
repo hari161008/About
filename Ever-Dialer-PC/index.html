@@ -345,10 +345,16 @@ a{color:var(--gold);text-decoration:none;}
    PREVIEW CARD (Features tap card)
    ════════════════════════════════════ */
 .preview-card{
-  margin:0 20px 20px;border-radius:14px;border:1px solid var(--divider);
-  background:var(--surf2);cursor:pointer;transition:border-color .2s;
+  margin:0 20px 20px;border-radius:16px;border:none;
+  background:var(--surf2);cursor:pointer;
+  box-shadow:0 4px 18px rgba(0,0,0,.15);
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,background-color .3s;
 }
-.preview-card:hover{border-color:var(--gold-border);}
+.preview-card:hover{
+  background:var(--surf3);
+  transform:translateY(-2px);
+  box-shadow:0 8px 26px rgba(0,0,0,.28);
+}
 @media(min-width:960px){.preview-card{margin:0 28px 22px;}}
 .preview-card-inner{padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
 .preview-card-left{flex:1;min-width:0;}
@@ -380,11 +386,17 @@ a{color:var(--gold);text-decoration:none;}
   }
   .feat-teaser-item{
     display:flex;align-items:center;gap:10px;
-    padding:10px 12px;border-radius:12px;
-    background:var(--surf2);border:1px solid var(--divider);
-    cursor:pointer;transition:border-color .2s;
+    padding:11px 14px;border-radius:14px;
+    background:var(--surf2);border:none;
+    box-shadow:0 2px 10px rgba(0,0,0,.12);
+    cursor:pointer;
+    transition:transform .28s cubic-bezier(.34,1.56,.64,1),box-shadow .28s,background-color .2s;
   }
-  .feat-teaser-item:hover{border-color:var(--gold-border);}
+  .feat-teaser-item:hover{
+    background:var(--surf3);
+    transform:translateY(-2px);
+    box-shadow:0 6px 20px rgba(0,0,0,.25);
+  }
   .feat-teaser-icon{
     width:32px;height:32px;border-radius:9px;
     display:flex;align-items:center;justify-content:center;flex-shrink:0;
@@ -396,11 +408,11 @@ a{color:var(--gold);text-decoration:none;}
   .feat-teaser-more{
     grid-column:1/-1;
     display:flex;align-items:center;justify-content:center;gap:6px;
-    padding:9px;border-radius:10px;
+    padding:10px;border-radius:12px;
     background:var(--gold-dim);color:var(--gold);
-    border:1px dashed var(--gold-border);
+    border:none;box-shadow:0 2px 8px rgba(0,0,0,.12);
     font-size:12px;font-weight:600;cursor:pointer;
-    transition:background .15s;font-family:var(--font);
+    transition:background .15s,transform .2s;font-family:var(--font);
   }
   .feat-teaser-more:hover{background:rgba(200,168,48,.28);}
   .feat-teaser-more .material-icons{font-size:16px;}
@@ -420,7 +432,7 @@ a{color:var(--gold);text-decoration:none;}
 @media(min-width:960px){.ss-strip{padding:0 28px 16px;gap:12px;}}
 .ss-strip img{
   height:160px;width:auto;border-radius:14px;flex-shrink:0;
-  background:#111;border:1px solid rgba(255,255,255,.08);
+  background:#111;border:none;box-shadow:0 4px 16px rgba(0,0,0,.28);
   object-fit:contain;filter:none;mix-blend-mode:normal;
   transition:transform .15s;
 }
@@ -436,7 +448,7 @@ a{color:var(--gold);text-decoration:none;}
   }
   .ss-desktop-grid img{
     width:100%;border-radius:12px;display:block;
-    background:#111;border:1px solid rgba(255,255,255,.08);
+    background:#111;border:none;box-shadow:0 4px 16px rgba(0,0,0,.28);
     object-fit:contain;cursor:pointer;
     transition:transform .15s,box-shadow .15s;
   }
@@ -477,10 +489,10 @@ a{color:var(--gold);text-decoration:none;}
   padding:16px 18px 16px;
   border-radius:18px;
   background:var(--surf2);
-  border:1px solid var(--divider);
-  box-shadow:0 2px 12px rgba(0,0,0,.18);
+  border:none;
+  box-shadow:0 4px 16px rgba(0,0,0,.16);
 }
-.review-item:last-child{border-bottom:1px solid var(--divider);}
+.review-item:last-child{border-bottom:none;}
 @media(min-width:960px){
   .review-item{margin:10px 24px;padding:18px 22px 18px;}
   .review-grid{display:flex;flex-direction:column;}
@@ -519,8 +531,9 @@ a{color:var(--gold);text-decoration:none;}
   padding:11px 14px 12px;
   border-radius:11px;
   background:rgba(200,168,48,.07);
-  border:1px solid var(--gold-border);
+  border:none;
   border-left:3px solid var(--gold);
+  box-shadow:0 2px 8px rgba(0,0,0,.12);
 }
 .dev-reply-head{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
 .dev-av{
@@ -702,7 +715,7 @@ a{color:var(--gold);text-decoration:none;}
 @media(min-width:960px){.screenshots-grid{grid-template-columns:repeat(4,1fr);padding:16px 24px 24px;gap:10px;}}
 .screenshots-grid img{
   width:100%;border-radius:11px;display:block;
-  background:#111;border:1px solid rgba(255,255,255,.08);
+  background:#111;border:none;box-shadow:0 4px 16px rgba(0,0,0,.28);
   transition:transform .15s,opacity .15s;cursor:pointer;object-fit:contain;
 }
 .screenshots-grid img:hover{transform:scale(1.02);}
@@ -779,12 +792,12 @@ a{color:var(--gold);text-decoration:none;}
 .chip.on{transform:scale(1.05);}
 
 /* ── Card lifts ── */
-.feat-teaser-item{transition:border-color .2s,transform .28s cubic-bezier(.34,1.56,.64,1),box-shadow .28s;}
+.feat-teaser-item{transition:transform .28s cubic-bezier(.34,1.56,.64,1),box-shadow .28s,background-color .2s;}
 .feat-teaser-item:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.45);}
-.preview-card{transition:border-color .2s,transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s;}
-.preview-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.45);border-color:var(--gold-border);}
-.review-item{transition:transform .28s cubic-bezier(.34,1.56,.64,1),box-shadow .28s,border-color .2s;}
-.review-item:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.38);border-color:var(--gold-border);}
+.preview-card{transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s,background-color .3s;}
+.preview-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.45);}
+.review-item{transition:transform .28s cubic-bezier(.34,1.56,.64,1),box-shadow .28s,background-color .2s;}
+.review-item:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.38);background:var(--surf3);}
 
 /* ── Avatar ── */
 .avatar{transition:transform .25s cubic-bezier(.34,1.56,.64,1);}
@@ -993,10 +1006,11 @@ a{color:var(--gold);text-decoration:none;}
 .releases-preview{display:flex;flex-direction:column;gap:6px;}
 .rel-mini-card{
   display:flex;align-items:center;gap:10px;padding:9px 12px;
-  border-radius:11px;background:var(--surf2);border:1px solid var(--divider);
-  cursor:pointer;transition:border-color .18s,background .18s;
+  border-radius:12px;background:var(--surf2);border:none;
+  box-shadow:0 2px 10px rgba(0,0,0,.14);
+  cursor:pointer;transition:background .18s,transform .2s,box-shadow .2s;
 }
-.rel-mini-card:hover{border-color:var(--gold-border);background:var(--surf3);}
+.rel-mini-card:hover{background:var(--surf3);transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,0,0,.25);}
 .rel-mini-tag{font-size:11.5px;font-weight:700;color:var(--gold);flex-shrink:0;min-width:52px;}
 .rel-mini-name{flex:1;font-size:12px;color:var(--on-surf);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .rel-mini-date{font-size:11px;color:var(--sub);flex-shrink:0;white-space:nowrap;}
@@ -1018,15 +1032,16 @@ a{color:var(--gold);text-decoration:none;}
 
 /* Releases full popup */
 .rel-card{
-  margin:0 20px 14px;border-radius:14px;border:1px solid var(--divider);
+  margin:0 20px 14px;border-radius:14px;border:none;
   background:var(--surf2);overflow:hidden;
-  transition:border-color .2s,transform .28s cubic-bezier(.34,1.56,.64,1),box-shadow .25s;
+  box-shadow:0 4px 18px rgba(0,0,0,.2);
+  transition:transform .28s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,background-color .2s;
 }
-.rel-card:hover{border-color:var(--gold-border);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.4);}
+.rel-card:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(0,0,0,.4);}
 @media(min-width:960px){.rel-card{margin:0 28px 16px;}}
 .rel-card-head{
   display:flex;align-items:flex-start;gap:12px;padding:14px 18px 12px;
-  border-bottom:1px solid var(--divider);
+  border-bottom:none;
 }
 .rel-tag-badge{
   display:inline-flex;align-items:center;gap:4px;
@@ -1046,27 +1061,150 @@ a{color:var(--gold);text-decoration:none;}
 .rel-body-fade{position:absolute;bottom:0;left:0;right:0;height:36px;background:linear-gradient(transparent,var(--surf2));pointer-events:none;}
 .rel-body.expanded .rel-body-fade{display:none;}
 .rel-expand-btn{display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 18px 10px;font-size:12px;color:var(--gold);background:none;border:none;cursor:pointer;font-family:var(--font);}
-.rel-assets{display:flex;flex-wrap:wrap;gap:8px;padding:10px 18px 14px;}
-.rel-asset-btn{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:7px 14px;border-radius:50px;
-  background:var(--gold);color:#1C1500;
-  font-size:12px;font-weight:700;cursor:pointer;
-  border:none;font-family:var(--font);text-decoration:none;
-  transition:opacity .15s;
+/* Releases full popup assets */
+.rel-assets{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:12px 18px 16px;
 }
-.rel-asset-btn:hover{opacity:.88;}
-.rel-asset-btn .material-icons{font-size:15px;}
-.rel-asset-btn.secondary{background:var(--gold-dim);color:var(--gold);border:1px solid var(--gold-border);}
-.rel-asset-btn.secondary:hover{background:rgba(200,168,48,.28);}
-.rel-src-btn{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:50px;background:var(--surf3);color:var(--sub);border:1px solid var(--divider);font-size:12px;font-weight:600;cursor:pointer;font-family:var(--font);text-decoration:none;}
-.rel-src-btn:hover{border-color:var(--gold-border);color:var(--gold);}
-.rel-src-btn .material-icons{font-size:14px;}
+.rel-asset-btn,
+.rel-asset-btn:link,
+.rel-asset-btn:visited,
+.rel-asset-btn:active{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:10px 14px;
+  border-radius:12px;
+  background:var(--surf3);
+  color:var(--on-surf) !important;
+  text-decoration:none !important;
+  font-family:var(--font);
+  border:none;
+  cursor:pointer;
+  transition:background .2s,transform .15s,box-shadow .2s;
+  box-shadow:0 2px 8px rgba(0,0,0,.12);
+  width:100%;
+  box-sizing:border-box;
+}
+.rel-asset-btn:hover{
+  background:var(--surface);
+  transform:translateX(3px);
+  box-shadow:0 4px 16px rgba(0,0,0,.22);
+  color:var(--on-surf) !important;
+  text-decoration:none !important;
+}
+.rel-asset-btn.secondary{
+  opacity:.9;
+}
+.rel-distro-badge{
+  display:inline-flex;
+  align-items:center;
+  padding:3px 9px;
+  border-radius:6px;
+  font-size:11px;
+  font-weight:700;
+  background:var(--gold-dim);
+  color:var(--gold) !important;
+  border:1px solid var(--gold-border);
+  letter-spacing:.2px;
+  white-space:nowrap;
+  flex-shrink:0;
+  font-family:var(--font);
+}
+@media(prefers-color-scheme:light){
+  :root:not([data-theme="dark"]) .rel-distro-badge{
+    color:#7A5C00 !important;
+    background:rgba(200,168,48,.18);
+    border-color:rgba(200,168,48,.4);
+  }
+}
+:root[data-theme="light"] .rel-distro-badge{
+  color:#7A5C00 !important;
+  background:rgba(200,168,48,.18);
+  border-color:rgba(200,168,48,.4);
+}
+.rel-asset-name{
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--on-surf) !important;
+  word-break:break-all;
+  font-family:var(--font);
+}
+.rel-asset-size{
+  font-size:11px;
+  color:var(--sub) !important;
+  font-weight:500;
+  margin-left:auto;
+  flex-shrink:0;
+  white-space:nowrap;
+  padding-left:8px;
+  font-family:var(--font);
+}
+.rel-asset-dl-arrow{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  background:var(--surf2);
+  color:var(--gold);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  margin-left:8px;
+  transition:all .2s ease;
+}
+.rel-asset-btn:hover .rel-asset-dl-arrow{
+  background:linear-gradient(135deg, #FFD54F 0%, #FFC107 100%);
+  color:#18120A;
+  transform:scale(1.08);
+  box-shadow:0 2px 8px rgba(255,193,7,.3);
+}
+.rel-src-btn,
+.rel-src-btn:link,
+.rel-src-btn:visited,
+.rel-src-btn:active{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:10px 14px;
+  border-radius:12px;
+  background:var(--surf3);
+  color:var(--sub) !important;
+  text-decoration:none !important;
+  border:none;
+  cursor:pointer;
+  transition:background .2s,transform .15s,box-shadow .2s;
+  box-shadow:0 2px 8px rgba(0,0,0,.1);
+  width:100%;
+  box-sizing:border-box;
+  font-size:12.5px;
+  font-weight:600;
+  font-family:var(--font);
+}
+.rel-src-btn:hover{
+  background:var(--surface);
+  transform:translateX(3px);
+  color:var(--gold) !important;
+  box-shadow:0 4px 16px rgba(0,0,0,.2);
+}
+.rel-src-btn:hover .rel-asset-dl-arrow{
+  background:linear-gradient(135deg, #FFD54F 0%, #FFC107 100%);
+  color:#18120A;
+  transform:scale(1.08);
+  box-shadow:0 2px 8px rgba(255,193,7,.3);
+}
+#releases-fullDrawer a,
+#releases-fullDrawer a:link,
+#releases-fullDrawer a:visited{
+  text-decoration:none;
+}
 
 /* ── DONATE & BUY ME A COFFEE ── */
 .donate-card{
   background:var(--surface);
-  border:1px solid var(--divider);
+  border:none;
   border-radius:20px;
   padding:28px 20px 24px;
   margin:0 20px 24px;
@@ -1074,7 +1212,7 @@ a{color:var(--gold);text-decoration:none;}
   position:relative;
   overflow:hidden;
   box-shadow:0 8px 32px rgba(0,0,0,.22),0 0 20px var(--gold-dim);
-  transition:transform .25s ease,box-shadow .4s ease,background-color .3s ease,border-color .3s ease;
+  transition:transform .25s ease,box-shadow .4s ease,background-color .3s ease;
 }
 @media(min-width:960px){
   .donate-card{
@@ -1174,7 +1312,7 @@ a{color:var(--gold);text-decoration:none;}
 }
 .donate-box{
   background:var(--surf2);
-  border:1px solid var(--divider);
+  border:none;
   border-radius:16px;
   padding:24px 18px;
   display:flex;
@@ -1182,7 +1320,7 @@ a{color:var(--gold);text-decoration:none;}
   align-items:center;
   justify-content:space-between;
   box-shadow:0 4px 16px rgba(0,0,0,.15);
-  transition:transform .3s cubic-bezier(.34,1.4,.64,1),box-shadow .3s ease,background .3s ease,border-color .3s ease;
+  transition:transform .3s cubic-bezier(.34,1.4,.64,1),box-shadow .3s ease,background .3s ease;
   position:relative;
   overflow:hidden;
 }
@@ -1201,7 +1339,6 @@ a{color:var(--gold);text-decoration:none;}
   transform:translateY(-3px);
   box-shadow:0 12px 32px rgba(0,0,0,.3),0 0 20px var(--gold-dim);
   background:var(--surf3);
-  border-color:var(--gold-border);
 }
 .donate-box:hover::after{
   left:140%;
@@ -1242,9 +1379,9 @@ a{color:var(--gold);text-decoration:none;}
   margin:6px 0 16px;
   padding:10px;
   background:#ffffff;
-  border:1.5px solid rgba(200,168,48,.4);
+  border:none;
   border-radius:16px;
-  box-shadow:0 6px 20px rgba(0,0,0,.2),0 0 16px rgba(200,168,48,.15);
+  box-shadow:0 6px 20px rgba(0,0,0,.25),0 0 16px rgba(200,168,48,.2);
   display:inline-flex;
   flex-direction:column;
   align-items:center;
@@ -1252,11 +1389,10 @@ a{color:var(--gold);text-decoration:none;}
   width:180px;
   height:180px;
   box-sizing:border-box;
-  transition:transform .3s cubic-bezier(.34,1.4,.64,1),box-shadow .3s ease,border-color .3s ease;
+  transition:transform .3s cubic-bezier(.34,1.4,.64,1),box-shadow .3s ease;
 }
 .upi-qr-wrapper:hover{
   transform:scale(1.03);
-  border-color:var(--gold);
   box-shadow:0 10px 28px rgba(0,0,0,.3),0 0 24px var(--gold-dim);
 }
 .upi-qr-img{
@@ -1271,9 +1407,9 @@ a{color:var(--gold);text-decoration:none;}
   margin:6px 0 16px;
   padding:10px;
   background:transparent;
-  border:1.5px solid rgba(255,210,28,.35);
+  border:none;
   border-radius:16px;
-  box-shadow:0 6px 20px rgba(0,0,0,.2),0 0 18px rgba(255,210,28,.15);
+  box-shadow:0 6px 20px rgba(0,0,0,.25),0 0 18px rgba(255,210,28,.2);
   display:inline-flex;
   flex-direction:column;
   align-items:center;
@@ -1281,11 +1417,10 @@ a{color:var(--gold);text-decoration:none;}
   width:180px;
   height:180px;
   box-sizing:border-box;
-  transition:transform .3s cubic-bezier(.34,1.4,.64,1),box-shadow .3s ease,border-color .3s ease;
+  transition:transform .3s cubic-bezier(.34,1.4,.64,1),box-shadow .3s ease;
 }
 .bmc-qr-wrapper:hover{
   transform:scale(1.03);
-  border-color:#FFD21C;
   box-shadow:0 10px 28px rgba(0,0,0,.3),0 0 28px rgba(255,210,28,.3);
 }
 #bmc-qrcode{
@@ -1668,11 +1803,11 @@ div[style*="Avenir Book"]{
 .installer-popover{
   position:fixed;
   z-index:10001;
-  width:100%;
-  max-width:440px;
+  width:min(580px, calc(100vw - 32px));
+  max-width:580px;
   background:var(--surface);
-  border:1px solid var(--gold-border);
-  box-shadow:0 24px 60px rgba(0,0,0,.75),0 0 0 1px rgba(200,168,48,.2);
+  border:none;
+  box-shadow:0 28px 80px rgba(0,0,0,.85);
   backdrop-filter:blur(24px);
   -webkit-backdrop-filter:blur(24px);
   opacity:0;
@@ -1688,8 +1823,9 @@ div[style*="Avenir Book"]{
     bottom:0;
     left:50%;
     transform:translateX(-50%) translateY(100%);
+    width:100%;
     max-width:100%;
-    max-height:88vh;
+    max-height:92vh;
     border-radius:24px 24px 0 0;
   }
   .installer-popover.open{
@@ -1698,14 +1834,18 @@ div[style*="Avenir Book"]{
     visibility:visible;
     pointer-events:all;
   }
+  .inst-pop-body{
+    max-height:calc(92vh - 130px);
+  }
 }
 @media(min-width:600px){
   .installer-popover{
     top:50%;
     left:50%;
     transform:translate(-50%,-50%) scale(.96);
-    max-height:86vh;
-    border-radius:20px;
+    width:min(580px, calc(100vw - 40px));
+    max-height:90vh;
+    border-radius:22px;
   }
   .installer-popover.open{
     transform:translate(-50%,-50%) scale(1);
@@ -1716,44 +1856,44 @@ div[style*="Avenir Book"]{
 }
 
 .inst-pop-header{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:14px 18px 12px;
-  border-bottom:1px solid var(--divider);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:16px 20px 14px;
+  border-bottom:none;
   background:var(--surf2);
 }
 .inst-pop-title{
-  display:flex;align-items:center;gap:8px;
-  font-size:14px;font-weight:700;color:var(--on-surf);
+  display:flex;align-items:center;gap:10px;
+  font-size:15px;font-weight:700;color:var(--on-surf);
   letter-spacing:-.2px;
 }
 .inst-version-badge{
-  font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;
+  font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:99px;
   background:var(--gold-dim);color:var(--gold);border:1px solid var(--gold-border);
   font-family:'JetBrains Mono',monospace;
 }
 .inst-close-btn{
-  background:none;border:none;cursor:pointer;color:var(--sub);font-size:22px;line-height:1;
-  padding:2px 6px;border-radius:6px;transition:color .2s,background .2s;display:flex;align-items:center;justify-content:center;
+  background:none;border:none;cursor:pointer;color:var(--sub);font-size:24px;line-height:1;
+  padding:4px 8px;border-radius:8px;transition:color .2s,background .2s;display:flex;align-items:center;justify-content:center;
 }
 .inst-close-btn:hover{color:var(--on-surf);background:var(--surf3);}
 
 .inst-pop-body{
-  padding:14px 16px;
-  max-height:420px;
+  padding:16px 20px 18px;
+  max-height:min(580px, calc(90vh - 130px));
   overflow-y:auto;
   scrollbar-width:thin;
 }
 .inst-section-label{
   display:flex;align-items:center;gap:8px;
-  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;
-  color:var(--sub);margin-bottom:8px;
+  font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;
+  color:var(--sub);margin-bottom:9px;
 }
 .inst-sec-ico{
-  background:#FFD21C;
+  background:linear-gradient(135deg, #FFD54F 0%, #FFC107 100%);
   color:#18120A;
-  width:20px;
-  height:20px;
-  border-radius:5px;
+  width:22px;
+  height:22px;
+  border-radius:6px;
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -1762,34 +1902,37 @@ div[style*="Avenir Book"]{
 }
 
 .inst-items-group{
-  display:flex;flex-direction:column;gap:7px;
+  display:flex;flex-direction:column;gap:8px;
 }
 .inst-item{
-  display:flex;align-items:center;gap:12px;
-  padding:10px 14px;border-radius:14px;
-  background:var(--surf2);border:1px solid var(--divider);
+  display:flex;align-items:center;gap:14px;
+  padding:12px 16px;border-radius:14px;
+  background:var(--surf2);border:none;
   color:var(--on-surf);text-decoration:none;
-  transition:background .2s,border-color .2s,transform .15s,box-shadow .2s;
+  transition:background .2s,transform .15s,box-shadow .2s;
+  box-shadow:0 2px 10px rgba(0,0,0,.14);
 }
 .inst-item:hover{
   background:var(--surf3);
-  border-color:var(--gold-border);
   transform:translateX(3px);
   color:var(--on-surf);
   box-shadow:0 4px 16px rgba(0,0,0,.25);
 }
 .inst-item-ico{
-  width:36px;height:36px;border-radius:10px;
-  background:#FFD21C;
+  width:40px;height:40px;border-radius:12px;
+  background:linear-gradient(135deg, #FFD54F 0%, #FFC107 100%);
   color:#18120A;
   display:flex;align-items:center;justify-content:center;
   flex-shrink:0;
-  box-shadow:0 2px 6px rgba(0,0,0,.25);
+  box-shadow:0 2px 8px rgba(255,193,7,.25);
   transition:transform .2s ease,box-shadow .2s ease;
 }
+.inst-item-ico svg{
+  width:22px;height:22px;
+}
 .inst-item:hover .inst-item-ico{
-  transform:scale(1.06);
-  box-shadow:0 4px 12px rgba(255,210,28,.35);
+  transform:scale(1.08);
+  box-shadow:0 4px 14px rgba(255,193,7,.45);
 }
 .inst-item-ico svg{display:block;}
 .inst-item-info{flex:1;min-width:0;}
@@ -1809,30 +1952,32 @@ div[style*="Avenir Book"]{
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .inst-dl-badge{
-  width:32px;height:32px;border-radius:50%;
-  background:var(--gold-dim);color:var(--gold);
-  border:1px solid var(--gold-border);
+  width:34px;height:34px;border-radius:50%;
+  background:var(--surf3);color:var(--gold);
+  border:none;
   display:flex;align-items:center;justify-content:center;
-  flex-shrink:0;transition:all .2s ease;
+  flex-shrink:0;transition:all .22s ease;
+  box-shadow:0 2px 6px rgba(0,0,0,.15);
 }
 .inst-dl-badge svg{
   width:16px;height:16px;display:block;
   stroke:currentColor;transition:transform .2s ease;
 }
 .inst-item:hover .inst-dl-badge{
-  background:#FFD21C;color:#18120A;
-  border-color:#FFD21C;
+  background:linear-gradient(135deg, #FFD54F 0%, #FFC107 100%);
+  color:#18120A;
+  border:none;
   transform:scale(1.1);
-  box-shadow:0 0 10px rgba(255,210,28,.4);
+  box-shadow:0 3px 12px rgba(255,193,7,.4);
 }
 .inst-item:hover .inst-dl-badge svg{
   transform:translateY(1px);
 }
 
 .inst-pop-footer{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:12px 16px;
-  border-top:1px solid var(--divider);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:14px 20px;
+  border-top:none;
   background:var(--surf2);
 }
 .inst-view-all-btn{
@@ -1849,17 +1994,22 @@ div[style*="Avenir Book"]{
 .inst-gh-link:hover{color:var(--gold);text-decoration:underline;}
 
 .rel-asset-ico-box{
-  background:#FFD21C;
+  background:linear-gradient(135deg, #FFD54F 0%, #FFC107 100%);
   color:#18120A;
-  width:24px;
-  height:24px;
-  border-radius:6px;
+  width:28px;
+  height:28px;
+  border-radius:8px;
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  margin-right:8px;
   flex-shrink:0;
-  box-shadow:0 1px 4px rgba(0,0,0,.2);
+  margin-right:8px;
+  vertical-align:middle;
+  box-shadow:0 2px 6px rgba(0,0,0,.22);
+}
+.rel-asset-ico-box svg{
+  width:16px;
+  height:16px;
 }
 .rel-asset-ico-box svg{display:block;}
 
@@ -1876,7 +2026,7 @@ div[style*="Avenir Book"]{
   }
   .ss-desktop-grid img{
     width:100%;aspect-ratio:16/10;border-radius:12px;display:block;
-    background:#111;border:1px solid rgba(255,255,255,.08);
+    background:#111;border:none;box-shadow:0 4px 16px rgba(0,0,0,.28);
     object-fit:cover;cursor:pointer;
     transition:transform .2s cubic-bezier(.34,1.4,.64,1),box-shadow .2s ease;
   }
@@ -1898,7 +2048,7 @@ div[style*="Avenir Book"]{
 }
 .screenshots-grid img{
   width:100%;aspect-ratio:16/10;border-radius:12px;display:block;
-  background:#111;border:1px solid rgba(255,255,255,.08);
+  background:#111;border:none;box-shadow:0 4px 16px rgba(0,0,0,.28);
   transition:transform .2s,opacity .15s;cursor:pointer;object-fit:cover;
 }
 .screenshots-grid img:hover{transform:scale(1.025);}
@@ -2327,14 +2477,14 @@ div[style*="Avenir Book"]{
     <!-- Windows Section -->
     <div class="inst-section-label">
       <span class="inst-sec-ico">
-        <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M3 5.45l7.3-1v7.2H3V5.45zm0 13.1l7.3 1v-7.2H3v6.2zm8.3 1.15L21 21V11.65h-9.7v8.05zm0-15.4v7.05H21V3l-9.7 1.7z"/></svg>
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M0,0H11.377V11.372H0ZM12.623,0H24V11.372H12.623ZM0,12.623H11.377V24H0Zm12.623,0H24V24H12.623"/></svg>
       </span>
       <span>Windows 10 / 11 (64-bit)</span>
     </div>
     <div class="inst-items-group">
       <a class="inst-item" href="https://github.com/hari161008/Ever-Dialer-PC/releases/download/v1.0.0/Ever.Dialer.1.0.0.Setup.Recommended.exe" id="instWinExe" download>
         <div class="inst-item-ico">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M3 5.45l7.3-1v7.2H3V5.45zm0 13.1l7.3 1v-7.2H3v6.2zm8.3 1.15L21 21V11.65h-9.7v8.05zm0-15.4v7.05H21V3l-9.7 1.7z"/></svg>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M0,0H11.377V11.372H0ZM12.623,0H24V11.372H12.623ZM0,12.623H11.377V24H0Zm12.623,0H24V24H12.623"/></svg>
         </div>
         <div class="inst-item-info">
           <div class="inst-item-name">Windows Setup (.exe) <span class="inst-pill rec">Recommended</span></div>
@@ -2351,7 +2501,7 @@ div[style*="Avenir Book"]{
     <!-- Linux Section -->
     <div class="inst-section-label" style="margin-top:14px;">
       <span class="inst-sec-ico">
-        <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12 2C9.5 2 8 3.8 8 6.5c0 .9.2 1.8.6 2.6C7.5 10 6.5 11.8 6.5 14c0 2.2 1.2 4.1 3 5 .3 1.2 1.2 2 2.5 2s2.2-.8 2.5-2c1.8-.9 3-2.8 3-5 0-2.2-1-4-2.1-4.9.4-.8.6-1.7.6-2.6C16 3.8 14.5 2 12 2zm-1.8 4.2c.4 0 .8.4.8.9s-.4.9-.8.9-.8-.4-.8-.9.4-.9.8-.9zm3.6 0c.4 0 .8.4.8.9s-.4.9-.8.9-.8-.4-.8-.9.4-.9.8-.9zm-1.8 7.3c1.7 0 3 1.1 3 2.5s-1.3 2.5-3 2.5-3-1.1-3-2.5 1.3-2.5 3-2.5z"/></svg>
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z"/></svg>
       </span>
       <span>Linux Distributions</span>
     </div>
@@ -2359,7 +2509,7 @@ div[style*="Avenir Book"]{
       <!-- AppImage Setup -->
       <a class="inst-item" href="https://github.com/hari161008/Ever-Dialer-PC/releases/download/v1.0.0/Ever.Dialer.PC.v1.0.0.Setup.Recommended.AppImage" id="instAppImageSetup" download>
         <div class="inst-item-ico">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2L3.5 7.2v9.6L12 22l8.5-5.2V7.2L12 2zm0 2.4l6.2 3.8-6.2 3.8L5.8 8.2 12 4.4zm-7 5.1l6 3.7v7.2l-6-3.7V9.5zm14 7.2l-6 3.7v-7.2l6-3.7v7.2z"/></svg>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M1.64 0C.735 0 0 .736 0 1.64v20.72C0 23.265.736 24 1.64 24h20.72c.904 0 1.64-.736 1.64-1.64V1.64C24 .735 23.264 0 22.36 0Zm8.56 2.42h3.6v3.6h1.912L12 10.22l-3.713-4.2H10.2Zm1.331 8.4h1.313c.103 0 .169.177.169.394v1.368c.417.096.81.266 1.162.488l.975-.975c.153-.153.32-.223.394-.15l.918.919c.074.073.004.24-.15.393l-.975.975c.223.352.393.745.488 1.163h1.369c.217 0 .394.065.394.169v1.312c0 .104-.177.169-.394.169h-1.369a3.74 3.74 0 0 1-.487 1.162l.974.975c.154.154.224.32.15.394l-.918.919c-.074.073-.24.003-.394-.15l-.975-.975a3.74 3.74 0 0 1-1.163.487v1.37c0 .216-.065.393-.168.393H11.53c-.103 0-.169-.177-.169-.394v-1.369a3.74 3.74 0 0 1-1.162-.487l-.975.975c-.153.153-.32.223-.394.15l-.918-.919c-.074-.073-.004-.24.15-.394l.974-.975a3.74 3.74 0 0 1-.487-1.162H7.181c-.217 0-.393-.065-.393-.169v-1.312c0-.104.176-.17.393-.17H8.55a3.74 3.74 0 0 1 .487-1.162l-.974-.975c-.154-.153-.224-.32-.15-.393l.918-.92c.074-.072.24-.002.394.15l.975.976a3.74 3.74 0 0 1 1.163-.488v-1.368c0-.217.065-.394.168-.394zm.656 3.731c-.917 0-1.668.752-1.668 1.669s.751 1.669 1.669 1.669c.917 0 1.668-.752 1.668-1.67 0-.916-.751-1.668-1.669-1.668z"/></svg>
         </div>
         <div class="inst-item-info">
           <div class="inst-item-name">AppImage Setup <span class="inst-pill rec">Recommended</span></div>
@@ -2375,7 +2525,7 @@ div[style*="Avenir Book"]{
       <!-- Portable AppImage -->
       <a class="inst-item" href="https://github.com/hari161008/Ever-Dialer-PC/releases/download/v1.0.0/Ever.Dialer.PC.v1.0.0.Portable.AppImage" id="instAppImagePort" download>
         <div class="inst-item-ico">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2C9.5 2 8 3.8 8 6.5c0 .9.2 1.8.6 2.6C7.5 10 6.5 11.8 6.5 14c0 2.2 1.2 4.1 3 5 .3 1.2 1.2 2 2.5 2s2.2-.8 2.5-2c1.8-.9 3-2.8 3-5 0-2.2-1-4-2.1-4.9.4-.8.6-1.7.6-2.6C16 3.8 14.5 2 12 2zm-1.8 4.2c.4 0 .8.4.8.9s-.4.9-.8.9-.8-.4-.8-.9.4-.9.8-.9zm3.6 0c.4 0 .8.4.8.9s-.4.9-.8.9-.8-.4-.8-.9.4-.9.8-.9zm-1.8 7.3c1.7 0 3 1.1 3 2.5s-1.3 2.5-3 2.5-3-1.1-3-2.5 1.3-2.5 3-2.5z"/></svg>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z"/></svg>
         </div>
         <div class="inst-item-info">
           <div class="inst-item-name">Portable AppImage <span class="inst-pill">No Install</span></div>
@@ -2391,7 +2541,7 @@ div[style*="Avenir Book"]{
       <!-- Debian / Ubuntu -->
       <a class="inst-item" href="https://github.com/hari161008/Ever-Dialer-PC/releases/download/v1.0.0/Ever.Dialer.PC.v1.0.0.deb" id="instDeb" download>
         <div class="inst-item-ico">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/><circle cx="5.2" cy="12" r="1.8" fill="currentColor"/><circle cx="15.4" cy="6.2" r="1.8" fill="currentColor"/><circle cx="15.4" cy="17.8" r="1.8" fill="currentColor"/></svg>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M17.61.455a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zM12.92.8C8.923.777 5.137 2.941 3.148 6.451a4.5 4.5 0 0 1 .26-.007 4.92 4.92 0 0 1 2.585.737A8.316 8.316 0 0 1 12.688 3.6 4.944 4.944 0 0 1 13.723.834 11.008 11.008 0 0 0 12.92.8zm9.226 4.994a4.915 4.915 0 0 1-1.918 2.246 8.36 8.36 0 0 1-.273 8.303 4.89 4.89 0 0 1 1.632 2.54 11.156 11.156 0 0 0 .559-13.089zM3.41 7.932A3.41 3.41 0 0 0 0 11.342a3.41 3.41 0 0 0 3.41 3.409 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zm2.027 7.866a4.908 4.908 0 0 1-2.915.358 11.1 11.1 0 0 0 7.991 6.698 11.234 11.234 0 0 0 2.422.249 4.879 4.879 0 0 1-.999-2.85 8.484 8.484 0 0 1-.836-.136 8.304 8.304 0 0 1-5.663-4.32zm11.405.928a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41z"/></svg>
         </div>
         <div class="inst-item-info">
           <div class="inst-item-name">Debian / Ubuntu (.deb)</div>
@@ -2407,7 +2557,7 @@ div[style*="Avenir Book"]{
       <!-- Fedora / RPM -->
       <a class="inst-item" href="https://github.com/hari161008/Ever-Dialer-PC/releases/download/v1.0.0/Ever.Dialer.PC.v1.0.0.rpm" id="instRpm" download>
         <div class="inst-item-ico">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm3.8 8.4h-2.1v-.8c0-.7.3-1 .9-1h1.2V6.2h-1.8c-2 0-3 1.1-3 3v1.2H9v2.4h2V20h2.7v-7.2h2.1z"/></svg>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12.001 0C5.376 0 .008 5.369.004 11.992H.002v9.287h.002A2.726 2.726 0 0 0 2.73 24h9.275c6.626-.004 11.993-5.372 11.993-11.997C23.998 5.375 18.628 0 12 0zm2.431 4.94c2.015 0 3.917 1.543 3.917 3.671 0 .197.001.395-.03.619a1.002 1.002 0 0 1-1.137.893 1.002 1.002 0 0 1-.842-1.175 2.61 2.61 0 0 0 .013-.337c0-1.207-.987-1.672-1.92-1.672-.934 0-1.775.784-1.777 1.672.016 1.027 0 2.046 0 3.07l1.732-.012c1.352-.028 1.368 2.009.016 1.998l-1.748.013c-.004.826.006.677.002 1.093 0 0 .015 1.01-.016 1.776-.209 2.25-2.124 4.046-4.424 4.046-2.438 0-4.448-1.993-4.448-4.437.073-2.515 2.078-4.492 4.603-4.469l1.409-.01v1.996l-1.409.013h-.007c-1.388.04-2.577.984-2.6 2.47a2.438 2.438 0 0 0 2.452 2.439c1.356 0 2.441-.987 2.441-2.437l-.001-7.557c0-.14.005-.252.02-.407.23-1.848 1.883-3.256 3.754-3.256z"/></svg>
         </div>
         <div class="inst-item-info">
           <div class="inst-item-name">Fedora / Red Hat (.rpm)</div>
@@ -2423,7 +2573,7 @@ div[style*="Avenir Book"]{
       <!-- Arch Linux -->
       <a class="inst-item" href="https://github.com/hari161008/Ever-Dialer-PC/releases/download/v1.0.0/Ever.Dialer.PC.v1.0.0.pkg.tar.zst" id="instArch" download>
         <div class="inst-item-ico">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2.5L2.5 21.5h4.6l2.1-4.2c.7.4 1.7.7 2.8.7 1.1 0 2.1-.3 2.8-.7l2.1 4.2h4.6L12 2.5zm0 9.2c-1.2 0-2.3.2-3.1.6L12 6.1l3.1 6.2c-.8-.4-1.9-.6-3.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M11.39.605C10.376 3.092 9.764 4.72 8.635 7.132c.693.734 1.543 1.589 2.923 2.554-1.484-.61-2.496-1.224-3.252-1.86C6.86 10.842 4.596 15.138 0 23.395c3.612-2.085 6.412-3.37 9.021-3.862a6.61 6.61 0 01-.171-1.547l.003-.115c.058-2.315 1.261-4.095 2.687-3.973 1.426.12 2.534 2.096 2.478 4.409a6.52 6.52 0 01-.146 1.243c2.58.505 5.352 1.787 8.914 3.844-.702-1.293-1.33-2.459-1.929-3.57-.943-.73-1.926-1.682-3.933-2.713 1.38.359 2.367.772 3.137 1.234-6.09-11.334-6.582-12.84-8.67-17.74zM22.898 21.36v-.623h-.234v-.084h.562v.084h-.234v.623h.331v-.707h.142l.167.5.034.107a2.26 2.26 0 01.038-.114l.17-.493H24v.707h-.091v-.593l-.206.593h-.084l-.205-.602v.602h-.091"/></svg>
         </div>
         <div class="inst-item-info">
           <div class="inst-item-name">Arch Linux (.pkg.tar.zst)</div>
@@ -2439,7 +2589,7 @@ div[style*="Avenir Book"]{
       <!-- Standalone Tarball -->
       <a class="inst-item" href="https://github.com/hari161008/Ever-Dialer-PC/releases/download/v1.0.0/Ever.Dialer.PC.v1.0.0.tar.gz" id="instTar" download>
         <div class="inst-item-ico">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-8-2h4v2h-4V4zm-1 8.5v-2h2v2h2l-3 3-3-3h2z"/></svg>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20 6h-8l-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6 10h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V6h2v2z"/></svg>
         </div>
         <div class="inst-item-info">
           <div class="inst-item-name">Standalone Tarball (.tar.gz)</div>
@@ -2463,7 +2613,6 @@ div[style*="Avenir Book"]{
     </a>
   </div>
 </div>
-
 <!-- ═══ ALL RELEASES POPUP ═══ -->
 <div class="popup-overlay" id="releases-fullOverlay" onclick="closePopup('releases-full')"></div>
 <div class="popup-drawer" id="releases-fullDrawer">
@@ -4588,37 +4737,47 @@ function updateInstallerMenuWithReleases(releases){
   }
 }
 
+const _DISTRO_PATHS = {
+  win: "M0,0H11.377V11.372H0ZM12.623,0H24V11.372H12.623ZM0,12.623H11.377V24H0Zm12.623,0H24V24H12.623",
+  ubuntu: "M17.61.455a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zM12.92.8C8.923.777 5.137 2.941 3.148 6.451a4.5 4.5 0 0 1 .26-.007 4.92 4.92 0 0 1 2.585.737A8.316 8.316 0 0 1 12.688 3.6 4.944 4.944 0 0 1 13.723.834 11.008 11.008 0 0 0 12.92.8zm9.226 4.994a4.915 4.915 0 0 1-1.918 2.246 8.36 8.36 0 0 1-.273 8.303 4.89 4.89 0 0 1 1.632 2.54 11.156 11.156 0 0 0 .559-13.089zM3.41 7.932A3.41 3.41 0 0 0 0 11.342a3.41 3.41 0 0 0 3.41 3.409 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41zm2.027 7.866a4.908 4.908 0 0 1-2.915.358 11.1 11.1 0 0 0 7.991 6.698 11.234 11.234 0 0 0 2.422.249 4.879 4.879 0 0 1-.999-2.85 8.484 8.484 0 0 1-.836-.136 8.304 8.304 0 0 1-5.663-4.32zm11.405.928a3.41 3.41 0 0 0-3.41 3.41 3.41 3.41 0 0 0 3.41 3.41 3.41 3.41 0 0 0 3.41-3.41 3.41 3.41 0 0 0-3.41-3.41z",
+  debian: "M13.88 12.685c-.4 0 .08.2.601.28.14-.1.27-.22.39-.33a3.001 3.001 0 01-.99.05m2.14-.53c.23-.33.4-.69.47-1.06-.06.27-.2.5-.33.73-.75.47-.07-.27 0-.56-.8 1.01-.11.6-.14.89m.781-2.05c.05-.721-.14-.501-.2-.221.07.04.13.5.2.22M12.38.31c.2.04.45.07.42.12.23-.05.28-.1-.43-.12m.43.12l-.15.03.14-.01V.43m6.633 9.944c.02.64-.2.95-.38 1.5l-.35.181c-.28.54.03.35-.17.78-.44.39-1.34 1.22-1.62 1.301-.201 0 .14-.25.19-.34-.591.4-.481.6-1.371.85l-.03-.06c-2.221 1.04-5.303-1.02-5.253-3.842-.03.17-.07.13-.12.2a3.551 3.552 0 012.001-3.501 3.361 3.362 0 013.732.48 3.341 3.342 0 00-2.721-1.3c-1.18.01-2.281.76-2.651 1.57-.6.38-.67 1.47-.93 1.661-.361 2.601.66 3.722 2.38 5.042.27.19.08.21.12.35a4.702 4.702 0 01-1.53-1.16c.23.33.47.66.8.91-.55-.18-1.27-1.3-1.48-1.35.93 1.66 3.78 2.921 5.261 2.3a6.203 6.203 0 01-2.33-.28c-.33-.16-.77-.51-.7-.57a5.802 5.803 0 005.902-.84c.44-.35.93-.94 1.07-.95-.2.32.04.16-.12.44.44-.72-.2-.3.46-1.24l.24.33c-.09-.6.74-1.321.66-2.262.19-.3.2.3 0 .97.29-.74.08-.85.15-1.46.08.2.18.42.23.63-.18-.7.2-1.2.28-1.6-.09-.05-.28.3-.32-.53 0-.37.1-.2.14-.28-.08-.05-.26-.32-.38-.861.08-.13.22.33.34.34-.08-.42-.2-.75-.2-1.08-.34-.68-.12.1-.4-.3-.34-1.091.3-.25.34-.74.54.77.84 1.96.981 2.46-.1-.6-.28-1.2-.49-1.76.16.07-.26-1.241.21-.37A7.823 7.824 0 0017.702 1.6c.18.17.42.39.33.42-.75-.45-.62-.48-.73-.67-.61-.25-.65.02-1.06 0C15.082.73 14.862.8 13.8.4l.05.23c-.77-.25-.9.1-1.73 0-.05-.04.27-.14.53-.18-.741.1-.701-.14-1.431.03.17-.13.36-.21.55-.32-.6.04-1.44.35-1.18.07C9.6.68 7.847 1.3 6.867 2.22L6.838 2c-.45.54-1.96 1.611-2.08 2.311l-.131.03c-.23.4-.38.85-.57 1.261-.3.52-.45.2-.4.28-.6 1.22-.9 2.251-1.16 3.102.18.27 0 1.65.07 2.76-.3 5.463 3.84 10.776 8.363 12.006.67.23 1.65.23 2.49.25-.99-.28-1.12-.15-2.08-.49-.7-.32-.85-.7-1.34-1.13l.2.35c-.971-.34-.57-.42-1.361-.67l.21-.27c-.31-.03-.83-.53-.97-.81l-.34.01c-.41-.501-.63-.871-.61-1.161l-.111.2c-.13-.21-1.52-1.901-.8-1.511-.13-.12-.31-.2-.5-.55l.14-.17c-.35-.44-.64-1.02-.62-1.2.2.24.32.3.45.33-.88-2.172-.93-.12-1.601-2.202l.15-.02c-.1-.16-.18-.34-.26-.51l.06-.6c-.63-.74-.18-3.102-.09-4.402.07-.54.53-1.1.88-1.981l-.21-.04c.4-.71 2.341-2.872 3.241-2.761.43-.55-.09 0-.18-.14.96-.991 1.26-.7 1.901-.88.7-.401-.6.16-.27-.151 1.2-.3.85-.7 2.421-.85.16.1-.39.14-.52.26 1-.49 3.151-.37 4.562.27 1.63.77 3.461 3.011 3.531 5.132l.08.02c-.04.85.13 1.821-.17 2.711l.2-.42M9.54 13.236l-.05.28c.26.35.47.73.8 1.01-.24-.47-.42-.66-.75-1.3m.62-.02c-.14-.15-.22-.34-.31-.52.08.32.26.6.43.88l-.12-.36m10.945-2.382l-.07.15c-.1.76-.34 1.511-.69 2.212.4-.73.65-1.541.75-2.362M12.45.12c.27-.1.66-.05.95-.12-.37.03-.74.05-1.1.1l.15.02M3.006 5.142c.07.57-.43.8.11.42.3-.66-.11-.18-.1-.42m-.64 2.661c.12-.39.15-.62.2-.84-.35.44-.17.53-.2.83",
+  fedora: "M12.001 0C5.376 0 .008 5.369.004 11.992H.002v9.287h.002A2.726 2.726 0 0 0 2.73 24h9.275c6.626-.004 11.993-5.372 11.993-11.997C23.998 5.375 18.628 0 12 0zm2.431 4.94c2.015 0 3.917 1.543 3.917 3.671 0 .197.001.395-.03.619a1.002 1.002 0 0 1-1.137.893 1.002 1.002 0 0 1-.842-1.175 2.61 2.61 0 0 0 .013-.337c0-1.207-.987-1.672-1.92-1.672-.934 0-1.775.784-1.777 1.672.016 1.027 0 2.046 0 3.07l1.732-.012c1.352-.028 1.368 2.009.016 1.998l-1.748.013c-.004.826.006.677.002 1.093 0 0 .015 1.01-.016 1.776-.209 2.25-2.124 4.046-4.424 4.046-2.438 0-4.448-1.993-4.448-4.437.073-2.515 2.078-4.492 4.603-4.469l1.409-.01v1.996l-1.409.013h-.007c-1.388.04-2.577.984-2.6 2.47a2.438 2.438 0 0 0 2.452 2.439c1.356 0 2.441-.987 2.441-2.437l-.001-7.557c0-.14.005-.252.02-.407.23-1.848 1.883-3.256 3.754-3.256z",
+  arch: "M11.39.605C10.376 3.092 9.764 4.72 8.635 7.132c.693.734 1.543 1.589 2.923 2.554-1.484-.61-2.496-1.224-3.252-1.86C6.86 10.842 4.596 15.138 0 23.395c3.612-2.085 6.412-3.37 9.021-3.862a6.61 6.61 0 01-.171-1.547l.003-.115c.058-2.315 1.261-4.095 2.687-3.973 1.426.12 2.534 2.096 2.478 4.409a6.52 6.52 0 01-.146 1.243c2.58.505 5.352 1.787 8.914 3.844-.702-1.293-1.33-2.459-1.929-3.57-.943-.73-1.926-1.682-3.933-2.713 1.38.359 2.367.772 3.137 1.234-6.09-11.334-6.582-12.84-8.67-17.74zM22.898 21.36v-.623h-.234v-.084h.562v.084h-.234v.623h.331v-.707h.142l.167.5.034.107a2.26 2.26 0 01.038-.114l.17-.493H24v.707h-.091v-.593l-.206.593h-.084l-.205-.602v.602h-.091",
+  appimage: "M1.64 0C.735 0 0 .736 0 1.64v20.72C0 23.265.736 24 1.64 24h20.72c.904 0 1.64-.736 1.64-1.64V1.64C24 .735 23.264 0 22.36 0Zm8.56 2.42h3.6v3.6h1.912L12 10.22l-3.713-4.2H10.2Zm1.331 8.4h1.313c.103 0 .169.177.169.394v1.368c.417.096.81.266 1.162.488l.975-.975c.153-.153.32-.223.394-.15l.918.919c.074.073.004.24-.15.393l-.975.975c.223.352.393.745.488 1.163h1.369c.217 0 .394.065.394.169v1.312c0 .104-.177.169-.394.169h-1.369a3.74 3.74 0 0 1-.487 1.162l.974.975c.154.154.224.32.15.394l-.918.919c-.074.073-.24.003-.394-.15l-.975-.975a3.74 3.74 0 0 1-1.163.487v1.37c0 .216-.065.393-.168.393H11.53c-.103 0-.169-.177-.169-.394v-1.369a3.74 3.74 0 0 1-1.162-.487l-.975.975c-.153.153-.32.223-.394.15l-.918-.919c-.074-.073-.004-.24.15-.394l.974-.975a3.74 3.74 0 0 1-.487-1.162H7.181c-.217 0-.393-.065-.393-.169v-1.312c0-.104.176-.17.393-.17H8.55a3.74 3.74 0 0 1 .487-1.162l-.974-.975c-.154-.153-.224-.32-.15-.393l.918-.92c.074-.072.24-.002.394.15l.975.976a3.74 3.74 0 0 1 1.163-.488v-1.368c0-.217.065-.394.168-.394zm.656 3.731c-.917 0-1.668.752-1.668 1.669s.751 1.669 1.669 1.669c.917 0 1.668-.752 1.668-1.67 0-.916-.751-1.668-1.669-1.668z",
+  tar: "M20 6h-8l-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-6 10h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V6h2v2z"
+};
+
 function _relAssetIcon(name){
   const n = (name || '').toLowerCase();
-  let svg = '';
+  let d = '';
   if (n.endsWith('.exe')) {
-    svg = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M3 5.45l7.3-1v7.2H3V5.45zm0 13.1l7.3 1v-7.2H3v6.2zm8.3 1.15L21 21V11.65h-9.7v8.05zm0-15.4v7.05H21V3l-9.7 1.7z"/></svg>';
+    d = _DISTRO_PATHS.win;
   } else if (n.endsWith('.deb')) {
-    svg = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/><circle cx="5.2" cy="12" r="1.8" fill="currentColor"/><circle cx="15.4" cy="6.2" r="1.8" fill="currentColor"/><circle cx="15.4" cy="17.8" r="1.8" fill="currentColor"/></svg>';
+    d = _DISTRO_PATHS.ubuntu;
   } else if (n.endsWith('.rpm')) {
-    svg = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm3.8 8.4h-2.1v-.8c0-.7.3-1 .9-1h1.2V6.2h-1.8c-2 0-3 1.1-3 3v1.2H9v2.4h2V20h2.7v-7.2h2.1z"/></svg>';
+    d = _DISTRO_PATHS.fedora;
   } else if (n.includes('.pkg.tar')) {
-    svg = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2.5L2.5 21.5h4.6l2.1-4.2c.7.4 1.7.7 2.8.7 1.1 0 2.1-.3 2.8-.7l2.1 4.2h4.6L12 2.5zm0 9.2c-1.2 0-2.3.2-3.1.6L12 6.1l3.1 6.2c-.8-.4-1.9-.6-3.1-.6z"/></svg>';
+    d = _DISTRO_PATHS.arch;
   } else if (n.endsWith('.appimage')) {
-    svg = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2L3.5 7.2v9.6L12 22l8.5-5.2V7.2L12 2zm0 2.4l6.2 3.8-6.2 3.8L5.8 8.2 12 4.4zm-7 5.1l6 3.7v7.2l-6-3.7V9.5zm14 7.2l-6 3.7v-7.2l6-3.7v7.2z"/></svg>';
+    d = _DISTRO_PATHS.appimage;
   } else if (n.endsWith('.tar.gz') || n.endsWith('.zip') || n.endsWith('.tar')) {
-    svg = '<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-8-2h4v2h-4V4zm-1 8.5v-2h2v2h2l-3 3-3-3h2z"/></svg>';
-  } else {
-    svg = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M8 10.5l4 4 4-4"/><path d="M4 17.5v1.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5"/></svg>';
+    d = _DISTRO_PATHS.tar;
   }
+  const svg = d ? `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="${d}"/></svg>`
+                : `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M8 10.5l4 4 4-4"/><path d="M4 17.5v1.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5"/></svg>`;
   return `<span class="rel-asset-ico-box">${svg}</span>`;
 }
 
 function _relAssetBadge(name){
   const n = (name || '').toLowerCase();
-  if (n.endsWith('.exe')) return '<span class="inst-pill rec" style="margin-left:6px;">Windows .exe</span>';
-  if (n.includes('setup') && n.endsWith('.appimage')) return '<span class="inst-pill rec" style="margin-left:6px;">Linux Setup</span>';
-  if (n.includes('portable') && n.endsWith('.appimage')) return '<span class="inst-pill" style="margin-left:6px;">Linux Portable</span>';
-  if (n.endsWith('.deb')) return '<span class="inst-pill" style="margin-left:6px;">Debian / Ubuntu</span>';
-  if (n.endsWith('.rpm')) return '<span class="inst-pill" style="margin-left:6px;">Fedora / RPM</span>';
-  if (n.includes('.pkg.tar')) return '<span class="inst-pill" style="margin-left:6px;">Arch Linux</span>';
-  if (n.endsWith('.tar.gz')) return '<span class="inst-pill" style="margin-left:6px;">Tarball</span>';
-  return '';
+  if (n.endsWith('.exe')) return '<span class="rel-distro-badge">Windows 10 / 11 (.exe)</span>';
+  if (n.includes('setup') && n.endsWith('.appimage')) return '<span class="rel-distro-badge">AppImage Setup</span>';
+  if (n.includes('portable') && n.endsWith('.appimage')) return '<span class="rel-distro-badge">Portable AppImage</span>';
+  if (n.endsWith('.deb')) return '<span class="rel-distro-badge">Debian / Ubuntu (.deb)</span>';
+  if (n.endsWith('.rpm')) return '<span class="rel-distro-badge">Fedora / RPM (.rpm)</span>';
+  if (n.includes('.pkg.tar')) return '<span class="rel-distro-badge">Arch Linux (.pkg.tar.zst)</span>';
+  if (n.endsWith('.tar.gz') || n.endsWith('.tar.xz') || n.endsWith('.zip')) return '<span class="rel-distro-badge">Standalone Tarball (.tar.gz)</span>';
+  return '<span class="rel-distro-badge">Binary Package</span>';
 }
 
 function _showRelError(msg){
@@ -4690,8 +4849,8 @@ function renderRelPreview(){
       <div class="rel-mini-tag">${esc(r.tag_name)}</div>
       <div class="rel-mini-name">${esc(r.name||r.tag_name)}</div>
       <div class="rel-mini-date">${_relFmtDate(r.published_at)}</div>
-      <div class="rel-mini-ico" style="background:#FFD21C;color:#18120A;width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M3 5.45l7.3-1v7.2H3V5.45zm0 13.1l7.3 1v-7.2H3v6.2zm8.3 1.15L21 21V11.65h-9.7v8.05zm0-15.4v7.05H21V3l-9.7 1.7z"/></svg>
+      <div class="rel-mini-ico" style="background:linear-gradient(135deg, #FFD54F 0%, #FFC107 100%);color:#18120A;width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 6px rgba(0,0,0,.25);">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M0,0H11.377V11.372H0ZM12.623,0H24V11.372H12.623ZM0,12.623H11.377V24H0Zm12.623,0H24V24H12.623"/></svg>
       </div>
     </div>`;
   }).join('');
@@ -4714,6 +4873,7 @@ function renderRelList(){
   }
   const relCountEl = document.getElementById('relCount');
   if(relCountEl) relCountEl.textContent=`${_relData.length} release${_relData.length!==1?'s':''}`;
+  const dlSvg = `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M8 10.5l4 4 4-4"/><path d="M4 17.5v1.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5"/></svg>`;
   area.innerHTML=_relData.map((r,i)=>{
     const isLatest=i===0;
     const assets=r.assets||[];
@@ -4724,15 +4884,34 @@ function renderRelList(){
     const otherAssets=assets.filter(a=>!installerAssets.includes(a));
     const bodyHtml=r.body?_relMd(r.body):'';
     const assetBtns=installerAssets.map(a=>`
-      <a class="rel-asset-btn" href="${esc(a.browser_download_url)}" download="${esc(a.name)}">
-        ${_relAssetIcon(a.name)}${esc(a.name)}${_relAssetBadge(a.name)}<span style="opacity:.7;font-size:11px">&nbsp;${_relFmtSize(a.size)}</span>
+      <a class="rel-asset-btn" href="${esc(a.browser_download_url)}" download="${esc(a.name)}" title="Download ${esc(a.name)}">
+        ${_relAssetIcon(a.name)}
+        <div style="flex:1;min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          ${_relAssetBadge(a.name)}
+          <span class="rel-asset-name">${esc(a.name)}</span>
+        </div>
+        <span class="rel-asset-size">${_relFmtSize(a.size)}</span>
+        <span class="rel-asset-dl-arrow">${dlSvg}</span>
       </a>`).join('');
     const srcMatch=_matchSrcFile(r.tag_name);
     const srcZipHref=srcMatch?srcMatch.download_url:`https://github.com/${_GH}/archive/refs/tags/${esc(r.tag_name)}.zip`;
-    const srcZipBtn=`<a class="rel-src-btn" href="${srcZipHref}" download><span class="rel-asset-ico-box" style="width:22px;height:22px;margin-right:6px;"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-8-2h4v2h-4V4zm-1 8.5v-2h2v2h2l-3 3-3-3h2z"/></svg></span>Source ZIP</a>`;
+    const srcZipBtn=`<a class="rel-src-btn" href="${srcZipHref}" download title="Download Source Code">
+        <span class="rel-asset-ico-box" style="width:28px;height:28px;margin-right:0"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="${_DISTRO_PATHS.tar}"/></svg></span>
+        <div style="flex:1;min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="rel-distro-badge">Source Code</span>
+          <span class="rel-asset-name">Source Code (${esc(r.tag_name)}.zip)</span>
+        </div>
+        <span class="rel-asset-dl-arrow">${dlSvg}</span>
+      </a>`;
     const otherBtns=otherAssets.map(a=>`
-      <a class="rel-asset-btn secondary" href="${esc(a.browser_download_url)}" download="${esc(a.name)}">
-        ${_relAssetIcon(a.name)}${esc(a.name)}<span style="opacity:.7;font-size:11px">&nbsp;${_relFmtSize(a.size)}</span>
+      <a class="rel-asset-btn secondary" href="${esc(a.browser_download_url)}" download="${esc(a.name)}" title="Download ${esc(a.name)}">
+        ${_relAssetIcon(a.name)}
+        <div style="flex:1;min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="rel-distro-badge">Asset</span>
+          <span class="rel-asset-name">${esc(a.name)}</span>
+        </div>
+        <span class="rel-asset-size">${_relFmtSize(a.size)}</span>
+        <span class="rel-asset-dl-arrow">${dlSvg}</span>
       </a>`).join('');
     const delay=(0.18+Math.min(i*.08,.5)).toFixed(2);
     return`<div class="rel-card" style="animation:relCardIn .45s cubic-bezier(.34,1.46,.64,1) ${delay}s both">
