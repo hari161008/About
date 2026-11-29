@@ -1974,6 +1974,149 @@ div[style*="Avenir Book"]{
   transform:translateY(1px);
 }
 
+/* Joined installer container */
+.inst-joined-item{
+  background:var(--surf2);
+  border-radius:14px;
+  overflow:hidden;
+  transition:all .2s ease;
+  box-shadow:0 2px 8px rgba(0,0,0,.12);
+  margin-bottom:8px;
+}
+.inst-joined-item:hover{
+  box-shadow:0 4px 16px rgba(0,0,0,.22);
+}
+.inst-item-row{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 14px;
+  text-decoration:none;
+  color:inherit;
+  transition:background .2s ease;
+  cursor:pointer;
+  position:relative;
+}
+.inst-item-row:hover{
+  background:rgba(255,255,255,.04);
+}
+:root[data-theme="light"] .inst-item-row:hover{
+  background:rgba(0,0,0,.04);
+}
+.inst-item-row:hover .inst-item-ico{
+  transform:scale(1.08);
+  box-shadow:0 4px 14px rgba(255,193,7,.45);
+}
+.inst-item-row:hover .inst-dl-badge{
+  background:linear-gradient(135deg, #FFD54F 0%, #FFC107 100%);
+  color:#18120A;
+  transform:scale(1.1);
+  box-shadow:0 3px 12px rgba(255,193,7,.4);
+}
+.inst-item-row:hover .inst-dl-badge svg{
+  transform:translateY(1px);
+}
+
+/* How to install guide joined seamlessly inside container */
+.inst-joined-item .inst-guide{
+  margin:0;
+  background:none;
+  border-radius:0;
+  box-shadow:none;
+  border-top:1px solid rgba(255,255,255,.06);
+}
+:root[data-theme="light"] .inst-joined-item .inst-guide{
+  border-top:1px solid rgba(0,0,0,.06);
+}
+.inst-guide-sum{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 14px;
+  cursor:pointer;
+  user-select:none;
+  font-family:var(--font);
+  list-style:none;
+  background:rgba(255,255,255,.015);
+  transition:background .15s ease;
+}
+:root[data-theme="light"] .inst-guide-sum{
+  background:rgba(0,0,0,.015);
+}
+.inst-guide-sum::-webkit-details-marker{display:none;}
+.inst-guide-sum:hover{
+  background:rgba(255,255,255,.04);
+}
+:root[data-theme="light"] .inst-guide-sum:hover{
+  background:rgba(0,0,0,.04);
+}
+.inst-guide-title{
+  font-weight:700;
+  color:var(--on-surf);
+  font-size:12px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.inst-guide-hint{
+  font-size:10px;
+  color:var(--gold);
+  background:var(--gold-dim);
+  padding:2px 7px;
+  border-radius:99px;
+  font-weight:600;
+  margin-left:2px;
+}
+.inst-guide-arr{
+  font-size:18px;
+  color:var(--sub);
+  margin-left:auto;
+  transition:transform .2s ease;
+}
+.inst-guide[open] .inst-guide-arr{
+  transform:rotate(180deg);
+  color:var(--gold);
+}
+.inst-guide-body{
+  padding:9px 16px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  border-top:1px dashed rgba(255,255,255,.06);
+  background:rgba(0,0,0,.08);
+}
+:root[data-theme="light"] .inst-guide-body{
+  border-top:1px dashed rgba(0,0,0,.06);
+  background:rgba(0,0,0,.02);
+}
+.inst-step{
+  font-size:12px;
+  line-height:1.5;
+  color:var(--on-surf);
+}
+.inst-step-text{
+  color:var(--on-surf);
+}
+.inst-step-text strong{
+  color:var(--gold);
+  font-weight:600;
+  margin-right:2px;
+}
+:root[data-theme="light"] .inst-step-text strong{
+  color:#7A5C00;
+}
+.inst-fn-pill{
+  background:var(--surf3);
+  color:var(--gold);
+  padding:1px 6px;
+  border-radius:4px;
+  font-size:11px;
+  font-family:'JetBrains Mono',monospace;
+  word-break:break-all;
+}
+:root[data-theme="light"] .inst-fn-pill{
+  color:#7A5C00;
+  background:rgba(200,168,48,.15);
+}
+
 .inst-pop-footer{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   padding:14px 20px;
@@ -2482,20 +2625,42 @@ div[style*="Avenir Book"]{
       <span>Windows 10 / 11 (64-bit)</span>
     </div>
     <div class="inst-items-group">
-      <a class="inst-item" href="https://github.com/hari161008/Ever-Dialer-PC/releases/download/v1.0.0/Ever.Dialer.1.0.0.Setup.Recommended.exe" id="instWinExe" download>
-        <div class="inst-item-ico">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M0,0H11.377V11.372H0ZM12.623,0H24V11.372H12.623ZM0,12.623H11.377V24H0Zm12.623,0H24V24H12.623"/></svg>
-        </div>
-        <div class="inst-item-info">
-          <div class="inst-item-name">Windows Setup (.exe) <span class="inst-pill rec">Recommended</span></div>
-          <div class="inst-item-sub">Setup.Recommended.exe · 10.8 MB · Win 10 &amp; 11</div>
-        </div>
-        <div class="inst-dl-badge" aria-label="Download">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3v11M8 10.5l4 4 4-4"/><path d="M4 17.5v1.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5"/>
-          </svg>
-        </div>
-      </a>
+      <!-- Windows Setup (Joined Container: Download + How to install) -->
+      <div class="inst-joined-item">
+        <a class="inst-item-row" href="https://github.com/hari161008/Ever-Dialer-PC/releases/download/v1.0.0/Ever.Dialer.1.0.0.Setup.Recommended.exe" id="instWinExe" download>
+          <div class="inst-item-ico">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M0,0H11.377V11.372H0ZM12.623,0H24V11.372H12.623ZM0,12.623H11.377V24H0Zm12.623,0H24V24H12.623"/></svg>
+          </div>
+          <div class="inst-item-info">
+            <div class="inst-item-name">Windows Setup (.exe) <span class="inst-pill rec">Recommended</span></div>
+            <div class="inst-item-sub">Setup.Recommended.exe · 10.8 MB · Win 10 &amp; 11</div>
+          </div>
+          <div class="inst-dl-badge" aria-label="Download">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v11M8 10.5l4 4 4-4"/><path d="M4 17.5v1.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5"/>
+            </svg>
+          </div>
+        </a>
+
+        <!-- How to install (joined inside container) -->
+        <details class="inst-guide" id="instWinGuide">
+          <summary class="inst-guide-sum">
+            <span class="material-icons" style="font-size:15px;color:var(--gold)">help_outline</span>
+            <span class="inst-guide-title">How to install?</span>
+            <span class="inst-guide-hint">7 simple steps</span>
+            <span class="material-icons inst-guide-arr">expand_more</span>
+          </summary>
+          <div class="inst-guide-body">
+            <div class="inst-step"><div class="inst-step-text"><strong>Step 1:</strong> Download this file</div></div>
+            <div class="inst-step"><div class="inst-step-text"><strong>Step 2:</strong> Go to Downloads folder and search for <code class="inst-fn-pill" id="instWinFn">Ever.Dialer.1.0.0.Setup.Recommended.exe</code></div></div>
+            <div class="inst-step"><div class="inst-step-text"><strong>Step 3:</strong> Double click</div></div>
+            <div class="inst-step"><div class="inst-step-text"><strong>Step 4:</strong> An installer pops up</div></div>
+            <div class="inst-step"><div class="inst-step-text"><strong>Step 5:</strong> Set it up using the installer</div></div>
+            <div class="inst-step"><div class="inst-step-text"><strong>Step 6:</strong> Done, you can open the app from your app drawer</div></div>
+            <div class="inst-step"><div class="inst-step-text"><strong>Step 7:</strong> If you want to uninstall, in that app settings, you can find the uninstall feature</div></div>
+          </div>
+        </details>
+      </div>
     </div>
 
     <!-- Linux Section -->
@@ -2506,21 +2671,42 @@ div[style*="Avenir Book"]{
       <span>Linux Distributions</span>
     </div>
     <div class="inst-items-group">
-      <!-- AppImage Setup -->
-      <a class="inst-item" href="https://github.com/hari161008/Ever-Dialer-PC/releases/download/v1.0.0/Ever.Dialer.PC.v1.0.0.Setup.Recommended.AppImage" id="instAppImageSetup" download>
-        <div class="inst-item-ico">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M1.64 0C.735 0 0 .736 0 1.64v20.72C0 23.265.736 24 1.64 24h20.72c.904 0 1.64-.736 1.64-1.64V1.64C24 .735 23.264 0 22.36 0Zm8.56 2.42h3.6v3.6h1.912L12 10.22l-3.713-4.2H10.2Zm1.331 8.4h1.313c.103 0 .169.177.169.394v1.368c.417.096.81.266 1.162.488l.975-.975c.153-.153.32-.223.394-.15l.918.919c.074.073.004.24-.15.393l-.975.975c.223.352.393.745.488 1.163h1.369c.217 0 .394.065.394.169v1.312c0 .104-.177.169-.394.169h-1.369a3.74 3.74 0 0 1-.487 1.162l.974.975c.154.154.224.32.15.394l-.918.919c-.074.073-.24.003-.394-.15l-.975-.975a3.74 3.74 0 0 1-1.163.487v1.37c0 .216-.065.393-.168.393H11.53c-.103 0-.169-.177-.169-.394v-1.369a3.74 3.74 0 0 1-1.162-.487l-.975.975c-.153.153-.32.223-.394.15l-.918-.919c-.074-.073-.004-.24.15-.394l.974-.975a3.74 3.74 0 0 1-.487-1.162H7.181c-.217 0-.393-.065-.393-.169v-1.312c0-.104.176-.17.393-.17H8.55a3.74 3.74 0 0 1 .487-1.162l-.974-.975c-.154-.153-.224-.32-.15-.393l.918-.92c.074-.072.24-.002.394.15l.975.976a3.74 3.74 0 0 1 1.163-.488v-1.368c0-.217.065-.394.168-.394zm.656 3.731c-.917 0-1.668.752-1.668 1.669s.751 1.669 1.669 1.669c.917 0 1.668-.752 1.668-1.67 0-.916-.751-1.668-1.669-1.668z"/></svg>
-        </div>
-        <div class="inst-item-info">
-          <div class="inst-item-name">AppImage Setup <span class="inst-pill rec">Recommended</span></div>
-          <div class="inst-item-sub">Setup.Recommended.AppImage · 10.3 MB · Universal</div>
-        </div>
-        <div class="inst-dl-badge" aria-label="Download">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3v11M8 10.5l4 4 4-4"/><path d="M4 17.5v1.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5"/>
-          </svg>
-        </div>
-      </a>
+      <!-- AppImage Setup (Joined Container: Download + How to install) -->
+      <div class="inst-joined-item">
+        <a class="inst-item-row" href="https://github.com/hari161008/Ever-Dialer-PC/releases/download/v1.0.0/Ever.Dialer.PC.v1.0.0.Setup.Recommended.AppImage" id="instAppImageSetup" download>
+          <div class="inst-item-ico">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M1.64 0C.735 0 0 .736 0 1.64v20.72C0 23.265.736 24 1.64 24h20.72c.904 0 1.64-.736 1.64-1.64V1.64C24 .735 23.264 0 22.36 0Zm8.56 2.42h3.6v3.6h1.912L12 10.22l-3.713-4.2H10.2Zm1.331 8.4h1.313c.103 0 .169.177.169.394v1.368c.417.096.81.266 1.162.488l.975-.975c.153-.153.32-.223.394-.15l.918.919c.074.073.004.24-.15.393l-.975.975c.223.352.393.745.488 1.163h1.369c.217 0 .394.065.394.169v1.312c0 .104-.177.169-.394.169h-1.369a3.74 3.74 0 0 1-.487 1.162l.974.975c.154.154.224.32.15.394l-.918.919c-.074.073-.24.003-.394-.15l-.975-.975a3.74 3.74 0 0 1-1.163.487v1.37c0 .216-.065.393-.168.393H11.53c-.103 0-.169-.177-.169-.394v-1.369a3.74 3.74 0 0 1-1.162-.487l-.975.975c-.153.153-.32.223-.394.15l-.918-.919c-.074-.073-.004-.24.15-.394l.974-.975a3.74 3.74 0 0 1-.487-1.162H7.181c-.217 0-.393-.065-.393-.169v-1.312c0-.104.176-.17.393-.17H8.55a3.74 3.74 0 0 1 .487-1.162l-.974-.975c-.154-.153-.224-.32-.15-.393l.918-.92c.074-.072.24-.002.394.15l.975.976a3.74 3.74 0 0 1 1.163-.488v-1.368c0-.217.065-.394.168-.394zm.656 3.731c-.917 0-1.668.752-1.668 1.669s.751 1.669 1.669 1.669c.917 0 1.668-.752 1.668-1.67 0-.916-.751-1.668-1.669-1.668z"/></svg>
+          </div>
+          <div class="inst-item-info">
+            <div class="inst-item-name">AppImage Setup <span class="inst-pill rec">Recommended</span></div>
+            <div class="inst-item-sub">Setup.Recommended.AppImage · 10.3 MB · Universal</div>
+          </div>
+          <div class="inst-dl-badge" aria-label="Download">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v11M8 10.5l4 4 4-4"/><path d="M4 17.5v1.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5"/>
+            </svg>
+          </div>
+        </a>
+
+        <!-- How to install (joined inside container) -->
+        <details class="inst-guide" id="instLinuxGuide">
+          <summary class="inst-guide-sum">
+            <span class="material-icons" style="font-size:15px;color:var(--gold)">help_outline</span>
+            <span class="inst-guide-title">How to install?</span>
+            <span class="inst-guide-hint">7 simple steps</span>
+            <span class="material-icons inst-guide-arr">expand_more</span>
+          </summary>
+          <div class="inst-guide-body">
+            <div class="inst-step"><div class="inst-step-text"><strong>Step 1:</strong> Download this file</div></div>
+            <div class="inst-step"><div class="inst-step-text"><strong>Step 2:</strong> Go to Downloads folder and search for <code class="inst-fn-pill" id="instAppImageFn">Ever.Dialer.PC.v1.0.0.Setup.Recommended.AppImage</code></div></div>
+            <div class="inst-step"><div class="inst-step-text"><strong>Step 3:</strong> Double click</div></div>
+            <div class="inst-step"><div class="inst-step-text"><strong>Step 4:</strong> An installer pops up</div></div>
+            <div class="inst-step"><div class="inst-step-text"><strong>Step 5:</strong> Set it up using the installer</div></div>
+            <div class="inst-step"><div class="inst-step-text"><strong>Step 6:</strong> Done, you can open the app from your app drawer</div></div>
+            <div class="inst-step"><div class="inst-step-text"><strong>Step 7:</strong> If you want to uninstall, in that app settings, you can find the uninstall feature</div></div>
+          </div>
+        </details>
+      </div>
 
       <!-- Portable AppImage -->
       <a class="inst-item" href="https://github.com/hari161008/Ever-Dialer-PC/releases/download/v1.0.0/Ever.Dialer.PC.v1.0.0.Portable.AppImage" id="instAppImagePort" download>
@@ -2662,22 +2848,37 @@ function closePopup(id){
 // ══════════════════════════════════════════════════════════════
 // INSTALLER POPUP CONTROLS
 // ══════════════════════════════════════════════════════════════
-function toggleInstallerMenu(e){
-  if(e) e.stopPropagation();
+function openInstallerMenu(){
   const drawer = document.getElementById('installerPopover');
   const overlay = document.getElementById('installerOverlay');
   if(!drawer || !overlay) return;
+  drawer.classList.add('open');
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  const dlBtn = document.getElementById('dlBtn');
+  if(dlBtn) dlBtn.setAttribute('aria-expanded', 'true');
+  const dd = document.getElementById('installerDropdown');
+  if(dd) dd.classList.add('open');
+
+  // Update browser search bar / address bar to #release
+  if(window.location.hash !== '#release'){
+    if(history.pushState){
+      history.pushState(null, '', '#release');
+    } else {
+      window.location.hash = '#release';
+    }
+  }
+}
+
+function toggleInstallerMenu(e){
+  if(e) e.stopPropagation();
+  const drawer = document.getElementById('installerPopover');
+  if(!drawer) return;
   const isOpen = drawer.classList.contains('open');
   if(isOpen){
     closeInstallerMenu(e);
   } else {
-    drawer.classList.add('open');
-    overlay.classList.add('open');
-    document.body.style.overflow = 'hidden';
-    const dlBtn = document.getElementById('dlBtn');
-    if(dlBtn) dlBtn.setAttribute('aria-expanded', 'true');
-    const dd = document.getElementById('installerDropdown');
-    if(dd) dd.classList.add('open');
+    openInstallerMenu();
   }
 }
 
@@ -2692,11 +2893,35 @@ function closeInstallerMenu(e){
   if(dlBtn) dlBtn.setAttribute('aria-expanded', 'false');
   const dd = document.getElementById('installerDropdown');
   if(dd) dd.classList.remove('open');
+
+  // Remove #release from browser search bar when closed
+  const clean = window.location.hash.toLowerCase().replace(/^#+/, '').replace(/\/+$/, '');
+  if(clean === 'release' || clean === 'releases' || clean === 'installer'){
+    if(history.pushState){
+      history.pushState('', document.title, window.location.pathname + window.location.search);
+    } else {
+      window.location.hash = '';
+    }
+  }
 }
 
 document.addEventListener('keydown', function(e){
   if(e.key === 'Escape'){
     closeInstallerMenu(e);
+  }
+});
+
+window.addEventListener('popstate', function(){
+  const clean = window.location.hash.toLowerCase().replace(/^#+/, '').replace(/\/+$/, '');
+  const drawer = document.getElementById('installerPopover');
+  if(clean === 'release' || clean === 'releases' || clean === 'installer'){
+    if(drawer && !drawer.classList.contains('open')){
+      openInstallerMenu();
+    }
+  } else {
+    if(drawer && drawer.classList.contains('open')){
+      closeInstallerMenu();
+    }
   }
 });
 
@@ -4674,6 +4899,8 @@ function updateInstallerMenuWithReleases(releases){
       const sub = el.querySelector('.inst-item-sub');
       if(sub) sub.textContent = `Setup.Recommended.exe · ${_relFmtSize(winExe.size)} · Win 10 & 11`;
     }
+    const fnEl = document.getElementById('instWinFn');
+    if(fnEl && winExe.name) fnEl.textContent = winExe.name;
   }
 
   const appImageSetup = assets.find(a=>a.name.toLowerCase().includes('setup') && a.name.toLowerCase().endsWith('.appimage'));
@@ -4684,6 +4911,8 @@ function updateInstallerMenuWithReleases(releases){
       const sub = el.querySelector('.inst-item-sub');
       if(sub) sub.textContent = `Setup.Recommended.AppImage · ${_relFmtSize(appImageSetup.size)} · Universal`;
     }
+    const fnEl = document.getElementById('instAppImageFn');
+    if(fnEl && appImageSetup.name) fnEl.textContent = appImageSetup.name;
   }
 
   const appImagePort = assets.find(a=>a.name.toLowerCase().includes('portable') && a.name.toLowerCase().endsWith('.appimage'));
@@ -4845,7 +5074,7 @@ function renderRelPreview(){
   if(!preview)return;
   const show=_relData.slice(0,3);
   preview.innerHTML=show.map((r,i)=>{
-    return`<div class="rel-mini-card" onclick="openReleasesPopup()" style="animation:fadeUp .35s ease-out ${i*.07}s both">
+    return`<div class="rel-mini-card" onclick="openInstallerMenu()" style="animation:fadeUp .35s ease-out ${i*.07}s both">
       <div class="rel-mini-tag">${esc(r.tag_name)}</div>
       <div class="rel-mini-name">${esc(r.name||r.tag_name)}</div>
       <div class="rel-mini-date">${_relFmtDate(r.published_at)}</div>
@@ -5118,11 +5347,20 @@ _loadGhStars();
     });
   }
 
-  // Smooth scroll for internal anchor links (e.g. #donate)
+  // Smooth scroll for internal anchor links (e.g. #donate, #release)
   document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener('click', function(e){
       const href = this.getAttribute('href');
       if(href && href.startsWith('#') && href.length > 1){
+        const clean = href.toLowerCase().replace(/^#+/, '').replace(/\/+$/, '');
+        if(clean === 'release' || clean === 'releases' || clean === 'installer'){
+          e.preventDefault();
+          if(typeof openInstallerMenu === 'function') openInstallerMenu();
+          if(history.pushState){
+            history.pushState(null, '', href);
+          }
+          return;
+        }
         const targetId = href.slice(1);
         const targetEl = document.getElementById(targetId);
         if(targetEl){
@@ -5136,9 +5374,16 @@ _loadGhStars();
     });
   });
 
-  // Handle #donate redirect or hash on initial page load / hashchange
+  // Handle #donate, #release redirect or hash on initial page load / hashchange
   function handleHashScroll() {
     if(window.location.hash) {
+      const clean = window.location.hash.toLowerCase().replace(/^#+/, '').replace(/\/+$/, '');
+      if(clean === 'release' || clean === 'releases' || clean === 'installer') {
+        setTimeout(() => {
+          if(typeof openInstallerMenu === 'function') openInstallerMenu();
+        }, 120);
+        return;
+      }
       const targetId = window.location.hash.slice(1);
       const targetEl = document.getElementById(targetId);
       if(targetEl) {
