@@ -1240,43 +1240,93 @@ a{color:var(--gold);text-decoration:none;}
 .donate-badge-bar{
   display:inline-flex;
   align-items:center;
-  gap:10px;
-  padding:5px 8px 5px 14px;
+  gap:12px;
+  padding:6px 18px 6px 12px;
   border-radius:50px;
-  background:var(--gold-dim);
-  border:none;
-  margin-bottom:20px;
-  box-shadow:0 3px 12px rgba(0,0,0,.12);
+  background:linear-gradient(135deg, rgba(234,196,53,.12) 0%, rgba(234,74,170,.08) 100%);
+  border:1px solid rgba(234,196,53,.32);
+  margin-bottom:24px;
+  box-shadow:0 4px 18px rgba(0,0,0,.15),0 0 18px rgba(234,196,53,.1);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  position:relative;
+  overflow:hidden;
+  transition:all .35s cubic-bezier(.34,1.4,.64,1);
   max-width:100%;
   flex-wrap:wrap;
   justify-content:center;
 }
-.donate-badge-bar .live-text{
-  font-size:12px;
+.donate-badge-bar::before{
+  content:'';
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:60%;
+  height:100%;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.14), transparent);
+  transform:skewX(-20deg);
+  animation:donateShimmer 5s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes donateShimmer{
+  0%,55%{ left:-100%; }
+  100%{ left:200%; }
+}
+.donate-badge-bar:hover{
+  transform:translateY(-2px) scale(1.02);
+  border-color:rgba(234,196,53,.55);
+  box-shadow:0 8px 24px rgba(0,0,0,.22),0 0 28px rgba(234,74,170,.22);
+}
+.donate-heart-beacon{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle, rgba(234,74,170,.32) 0%, rgba(234,74,170,.1) 100%);
+  border:1.5px solid rgba(234,74,170,.5);
+  box-shadow:0 0 12px rgba(234,74,170,.4);
+  color:#ea4aaa;
+  flex-shrink:0;
+  animation:heartPulse 2.2s ease-in-out infinite;
+}
+.donate-heart-beacon svg.icon{
+  width:14px;
+  height:14px;
+  display:block;
+}
+@keyframes heartPulse{
+  0%,100%{ transform:scale(1); box-shadow:0 0 8px rgba(234,74,170,.3); }
+  14%{ transform:scale(1.22); box-shadow:0 0 16px rgba(234,74,170,.6); }
+  28%{ transform:scale(1); box-shadow:0 0 8px rgba(234,74,170,.3); }
+  42%{ transform:scale(1.14); box-shadow:0 0 14px rgba(234,74,170,.5); }
+}
+.donate-badge-title{
+  font-family:var(--font);
+  font-size:13px;
   font-weight:700;
   color:var(--gold);
   letter-spacing:.02em;
   display:inline-flex;
   align-items:center;
-  gap:7px;
 }
-.donate-badge-bar .badge-tag{
+.donate-badge-pill{
   display:inline-flex;
   align-items:center;
   gap:5px;
-  padding:3px 10px;
+  padding:3px 11px;
   border-radius:50px;
-  background:rgba(200,168,48,.24);
+  background:rgba(234,196,53,.18);
+  border:1px solid rgba(234,196,53,.3);
   color:var(--on-surf);
-  font-size:10.5px;
-  font-weight:800;
-  letter-spacing:.08em;
-  text-transform:uppercase;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.03em;
 }
-.donate-badge-bar .badge-tag svg.icon{
-  width:12px;
-  height:12px;
-  color:#EA4335;
+.donate-sparkle{
+  color:var(--gold);
+  font-size:11px;
 }
 .donate-headline{
   font-family:var(--font);
@@ -1289,18 +1339,18 @@ a{color:var(--gold);text-decoration:none;}
 .donate-sub{
   font-size:13.5px;
   color:var(--sub);
-  max-width:520px;
+  max-width:560px;
   margin:0 auto 24px;
   line-height:1.65;
 }
 .donate-grid{
   display:grid;
-  grid-template-columns:1fr 1fr;
+  grid-template-columns:repeat(3, 1fr);
   gap:18px;
   align-items:stretch;
   text-align:center;
 }
-@media(max-width:880px){
+@media(max-width:960px){
   .donate-grid{
     grid-template-columns:1fr;
     gap:16px;
@@ -1440,6 +1490,87 @@ a{color:var(--gold);text-decoration:none;}
   display:block;
   background:transparent;
 }
+.gh-qr-wrapper{
+  position:relative;
+  margin:6px 0 16px;
+  padding:10px;
+  background:transparent;
+  border:none;
+  border-radius:16px;
+  box-shadow:0 6px 20px rgba(0,0,0,.25),0 0 18px rgba(234,74,170,.25);
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  width:180px;
+  height:180px;
+  box-sizing:border-box;
+  transition:transform .3s cubic-bezier(.34,1.4,.64,1),box-shadow .3s ease;
+}
+.gh-qr-wrapper:hover{
+  transform:scale(1.03);
+  box-shadow:0 10px 28px rgba(0,0,0,.3),0 0 28px rgba(234,74,170,.35);
+}
+#gh-qrcode{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:156px;
+  height:156px;
+  background:transparent;
+}
+#gh-qrcode canvas,
+#gh-qrcode img{
+  width:100% !important;
+  height:100% !important;
+  object-fit:contain;
+  border-radius:8px;
+  display:block;
+  background:transparent;
+}
+.gh-badge-chip,
+a.gh-badge-chip,
+.upi-badge-chip.gh-badge-chip,
+a.upi-badge-chip.gh-badge-chip{
+  background:rgba(234,74,170,.15) !important;
+  color:#ea4aaa !important;
+  border:1.5px solid rgba(234,74,170,.5) !important;
+  box-shadow:0 2px 14px rgba(234,74,170,.25) !important;
+}
+.gh-badge-chip:hover,
+a.gh-badge-chip:hover,
+.upi-badge-chip.gh-badge-chip:hover,
+a.upi-badge-chip.gh-badge-chip:hover{
+  background:rgba(234,74,170,.28) !important;
+  border-color:#ea4aaa !important;
+  color:#ffffff !important;
+  box-shadow:0 6px 22px rgba(234,74,170,.45) !important;
+  transform:translateY(-2px) scale(1.02);
+}
+.btn-gh-sponsor{
+  background:linear-gradient(135deg,#EA4AAA 0%,#db2777 100%);
+  color:#ffffff !important;
+  border:none;
+  box-shadow:0 6px 20px rgba(234,74,170,.35);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px 20px;
+  border-radius:50px;
+  font-family:var(--font);
+  font-size:13px;
+  font-weight:700;
+  text-decoration:none;
+  cursor:pointer;
+  transition:all .3s cubic-bezier(.34,1.4,.64,1);
+}
+.btn-gh-sponsor:hover{
+  background:linear-gradient(135deg,#f472b6 0%,#ec4899 100%);
+  color:#ffffff !important;
+  transform:translateY(-2px) scale(1.03);
+  box-shadow:0 10px 28px rgba(234,74,170,.5);
+}
 .upi-badge-chip{
   display:inline-flex;
   align-items:center;
@@ -1575,12 +1706,46 @@ a.upi-badge-chip:hover{
   box-shadow:0 8px 28px rgba(0,0,0,.06),0 0 16px rgba(180,135,0,.1);
 }
 :root[data-theme="light"] .donate-badge-bar{
-  background:rgba(180,135,0,.1);
-  border:none;
+  background:linear-gradient(135deg, rgba(180,135,0,.12) 0%, rgba(219,39,119,.08) 100%);
+  border-color:rgba(180,135,0,.35);
+  box-shadow:0 4px 16px rgba(180,135,0,.15);
 }
-:root[data-theme="light"] .donate-badge-bar .badge-tag{
-  background:rgba(180,135,0,.15);
-  color:var(--on-surf);
+:root[data-theme="light"] .donate-heart-beacon{
+  background:radial-gradient(circle, rgba(219,39,119,.25) 0%, rgba(219,39,119,.08) 100%);
+  border-color:rgba(219,39,119,.45);
+  box-shadow:0 0 12px rgba(219,39,119,.3);
+  color:#be185d;
+}
+:root[data-theme="light"] .donate-badge-title{
+  color:#855e00;
+}
+:root[data-theme="light"] .donate-badge-pill{
+  background:rgba(180,135,0,.16);
+  border-color:rgba(180,135,0,.3);
+  color:#423000;
+}
+:root[data-theme="light"] .gh-qr-wrapper{
+  background:transparent;
+  box-shadow:0 6px 20px rgba(0,0,0,.08),0 0 18px rgba(219,39,119,.2);
+}
+:root[data-theme="light"] .gh-badge-chip,
+:root[data-theme="light"] a.gh-badge-chip,
+:root[data-theme="light"] .upi-badge-chip.gh-badge-chip,
+:root[data-theme="light"] a.upi-badge-chip.gh-badge-chip{
+  background:rgba(219,39,119,.12) !important;
+  color:#be185d !important;
+  border:1.5px solid rgba(219,39,119,.45) !important;
+  box-shadow:0 2px 14px rgba(219,39,119,.2) !important;
+}
+:root[data-theme="light"] .btn-gh-sponsor{
+  background:linear-gradient(135deg,#db2777 0%,#be185d 100%);
+  color:#ffffff !important;
+  box-shadow:0 6px 20px rgba(219,39,119,.3);
+}
+:root[data-theme="light"] .btn-gh-sponsor:hover{
+  background:linear-gradient(135deg,#be185d 0%,#9d174d 100%);
+  color:#ffffff !important;
+  box-shadow:0 10px 28px rgba(219,39,119,.45);
 }
 :root[data-theme="light"] .donate-box{
   box-shadow:0 2px 10px rgba(0,0,0,.05);
@@ -2444,15 +2609,42 @@ div[style*="Avenir Book"]{
       </div>
 
       <div class="donate-card reveal">
-        <div class="donate-badge-bar">
-          <span class="pulse-beacon"></span>
-          <span class="live-text">Support Independent Open Source</span>
-          <span class="badge-tag"><svg class="icon"><use href="#ico-heart"/></svg> Donate &amp; Support</span>
-        </div>
-        <h2 class="donate-headline">Fuel the Craft</h2>
-        <p class="donate-sub">If you love my open-source apps, developer tools, or customizations, consider supporting via Buy Me a Coffee or donating via UPI / BHIM to support continuous development.</p>
+        <h2 class="donate-headline">Fuel the craft and support by donation</h2>
+        <p class="donate-sub">If you love my open-source apps, developer tools, or customizations, consider sponsoring via GitHub Sponsors, donating via UPI / BHIM, or supporting via Buy Me a Coffee to support continuous development.</p>
 
         <div class="donate-grid">
+          <!-- GitHub Sponsors Card -->
+          <div class="donate-box">
+            <div>
+              <div class="donate-box-title">
+                <span class="gh-heart-emoji" style="font-size:24px;filter:drop-shadow(0 0 8px rgba(234,74,170,.6));">💖</span>
+                GitHub Sponsors
+              </div>
+              <p class="donate-box-desc">Scan to sponsor on GitHub or tap below to visit my sponsors profile.</p>
+            </div>
+
+            <div class="gh-qr-wrapper">
+              <div id="gh-qrcode"></div>
+            </div>
+
+            <a href="https://github.com/sponsors/hari161008" target="_blank" rel="noopener noreferrer" class="upi-badge-chip gh-badge-chip" style="margin-bottom:18px" title="Visit GitHub Sponsors Profile">
+              <span class="gh-heart-emoji" style="font-size:14px;margin-right:2px;">💖</span>
+              <span>github.com/sponsors/hari161008</span>
+              <svg class="icon" style="width:12px;height:12px;opacity:0.85;color:#ea4aaa;"><use href="#ico-arrow-ne"/></svg>
+            </a>
+
+            <div class="donate-btn-group">
+              <a href="https://github.com/sponsors/hari161008" target="_blank" rel="noopener noreferrer" class="btn btn-gh-sponsor" id="btn-gh-page">
+                <span class="gh-heart-emoji" style="font-size:16px;">💖</span>
+                <span>GitHub Sponsors</span>
+              </a>
+              <button type="button" class="copy-upi-btn" id="copy-gh-btn" data-url="https://github.com/sponsors/hari161008" title="Copy Link">
+                <svg class="icon"><use href="#ico-copy"/></svg>
+                <span class="copy-btn-text">Copy Link</span>
+              </button>
+            </div>
+          </div>
+
           <!-- UPI / Direct Payment Card -->
           <div class="donate-box">
             <div>
@@ -5253,33 +5445,47 @@ _loadGhStars();
 
 // ── DONATE & BUY ME A COFFEE SCRIPTS ──
 (function(){
-  // Initialize Buy Me a Coffee QRCode using qrcodejs
+  // Initialize GitHub Sponsors & Buy Me a Coffee QRCode using qrcodejs
+  const ghQrEl = document.getElementById("gh-qrcode");
   const bmcQrEl = document.getElementById("bmc-qrcode");
-  if (bmcQrEl) {
-    function initBmcQr() {
+  if (ghQrEl || bmcQrEl) {
+    function initDonateQrs() {
       if (typeof QRCode !== 'undefined') {
-        bmcQrEl.innerHTML = '';
         const root = document.documentElement;
         const explicit = root.getAttribute('data-theme');
         const isDark = explicit === 'dark' || (!explicit && !window.matchMedia('(prefers-color-scheme: light)').matches);
-        new QRCode(bmcQrEl, {
-          text: "https://buymeacoffee.com/hariprabhu",
-          width: 240,
-          height: 240,
-          colorDark: isDark ? "#FFD21C" : "#856404",
-          colorLight: "rgba(0,0,0,0)",
-          correctLevel: QRCode.CorrectLevel.H
-        });
+        if (ghQrEl) {
+          ghQrEl.innerHTML = '';
+          new QRCode(ghQrEl, {
+            text: "https://github.com/sponsors/hari161008",
+            width: 240,
+            height: 240,
+            colorDark: isDark ? "#EA4AAA" : "#BF125D",
+            colorLight: "rgba(0,0,0,0)",
+            correctLevel: QRCode.CorrectLevel.H
+          });
+        }
+        if (bmcQrEl) {
+          bmcQrEl.innerHTML = '';
+          new QRCode(bmcQrEl, {
+            text: "https://buymeacoffee.com/hariprabhu",
+            width: 240,
+            height: 240,
+            colorDark: isDark ? "#FFD21C" : "#856404",
+            colorLight: "rgba(0,0,0,0)",
+            correctLevel: QRCode.CorrectLevel.H
+          });
+        }
       } else {
-        setTimeout(initBmcQr, 80);
+        setTimeout(initDonateQrs, 80);
       }
     }
-    initBmcQr();
+    initDonateQrs();
 
     const themeObserver = new MutationObserver(mutations => {
       mutations.forEach(m => {
         if (m.attributeName === 'data-theme') {
-          initBmcQr();
+          initDonateQrs();
         }
       });
     });
@@ -5289,7 +5495,7 @@ _loadGhStars();
     if (sysLightMq.addEventListener) {
       sysLightMq.addEventListener('change', () => {
         if (!document.documentElement.getAttribute('data-theme')) {
-          initBmcQr();
+          initDonateQrs();
         }
       });
     }
