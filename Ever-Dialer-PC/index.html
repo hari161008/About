@@ -166,12 +166,12 @@ a{color:var(--gold);text-decoration:none;}
 .hero-top{display:flex;align-items:center;gap:16px;margin-bottom:14px;}
 .app-icon{
   width:72px;height:72px;border-radius:20px;flex-shrink:0;
-  background:linear-gradient(145deg,#2d1f00,#5a3e00);
-  border:2px solid rgba(200,168,48,.3);overflow:hidden;
-  box-shadow:0 6px 24px rgba(0,0,0,.5),0 0 0 1px rgba(200,168,48,.1);
+  background:none;
+  border:none;overflow:hidden;
+  box-shadow:0 6px 24px rgba(0,0,0,.5);
   display:flex;align-items:center;justify-content:center;
 }
-.app-icon img{width:100%;height:100%;object-fit:cover;border-radius:18px;display:block;}
+.app-icon img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block;}
 
 /* Desktop hero-top: icon centered, full-width card */
 @media(min-width:960px){
@@ -182,7 +182,7 @@ a{color:var(--gold);text-decoration:none;}
   }
   .app-icon{
     width:88px;height:88px;border-radius:24px;
-    box-shadow:0 8px 32px rgba(0,0,0,.6),0 0 0 3px var(--surface),0 0 0 4px rgba(200,168,48,.25);
+    box-shadow:0 8px 32px rgba(0,0,0,.6);
   }
 }
 
@@ -195,12 +195,12 @@ a{color:var(--gold);text-decoration:none;}
 @media(min-width:960px){.hero-badges{justify-content:center;}}
 .badge{
   padding:3px 9px;border-radius:20px;font-size:10.5px;font-weight:600;
-  background:var(--gold-dim);color:var(--gold);border:1px solid var(--gold-border);
+  background:var(--gold-dim);color:var(--gold);border:none;
   display:inline-flex;align-items:center;gap:3px;
 }
 .badge .material-icons{font-size:12px;line-height:1;}
-.badge.green{background:rgba(76,175,80,.15);color:#81C784;border-color:rgba(76,175,80,.25);}
-.badge.blue{background:rgba(33,150,243,.15);color:#64B5F6;border-color:rgba(33,150,243,.25);}
+.badge.green{background:rgba(76,175,80,.15);color:#81C784;border:none;}
+.badge.blue{background:rgba(33,150,243,.15);color:#64B5F6;border:none;}
 
 .hero-desc{font-size:13px;color:var(--on-surf);opacity:.85;line-height:1.65;margin-bottom:16px;}
 @media(min-width:960px){.hero-desc{font-size:12.5px;}}
@@ -215,7 +215,7 @@ a{color:var(--gold);text-decoration:none;}
   padding:9px 18px;border-radius:50px;
   background:var(--btn-primary-bg,#FFE082);color:#1C1500;
   font-size:13px;font-weight:700;cursor:pointer;
-  border:1px solid rgba(200,168,48,.35);font-family:var(--font);
+  border:none;font-family:var(--font);
   transition:transform .18s cubic-bezier(.34,1.4,.64,1),box-shadow .18s ease,filter .15s ease;
   text-decoration:none;
   box-shadow:0 2px 10px rgba(255,224,130,.28);
@@ -250,7 +250,7 @@ a{color:var(--gold);text-decoration:none;}
   padding:8px 14px;border-radius:50px;
   background:var(--gold-dim);color:var(--gold);
   font-size:12px;font-weight:600;cursor:pointer;
-  border:1px solid var(--gold-border);font-family:var(--font);
+  border:none;font-family:var(--font);
   transition:background .15s;text-decoration:none;
 }
 .btn-secondary:hover,.btn-ghost:hover,.btn-demo:hover,.btn-source:hover{background:rgba(200,168,48,.28);}
@@ -317,7 +317,7 @@ a{color:var(--gold);text-decoration:none;}
   padding:5px 12px;border-radius:50px;
   background:var(--gold-dim);color:var(--gold);
   font-size:11px;font-weight:600;cursor:pointer;
-  border:1px solid var(--gold-border);font-family:var(--font);transition:background .15s;
+  border:none;font-family:var(--font);transition:background .15s;
 }
 .view-all-pill:hover{background:rgba(200,168,48,.28);}
 .view-all-pill .material-icons{font-size:13px;}
@@ -333,12 +333,12 @@ a{color:var(--gold);text-decoration:none;}
 @media(min-width:960px){.chips-row{padding:0 28px 14px;}}
 .chip{
   flex-shrink:0;padding:6px 14px;border-radius:50px;
-  background:var(--chip-bg);border:1px solid transparent;
+  background:var(--chip-bg);border:none;
   font-size:12px;font-weight:500;color:var(--on-surf);
   cursor:pointer;transition:all .15s;font-family:var(--font);white-space:nowrap;
 }
-.chip:hover{border-color:var(--gold-border);}
-.chip.on{background:var(--chip-on);border-color:var(--gold);color:var(--gold);font-weight:700;}
+.chip:hover{background:var(--surf3);}
+.chip.on{background:var(--chip-on);border:none;color:var(--gold);font-weight:700;}
 .chip.on::before{content:'';display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold);margin-right:5px;vertical-align:middle;box-shadow:0 0 5px rgba(200,168,48,.6);}
 
 /* ════════════════════════════════════
@@ -567,7 +567,7 @@ a{color:var(--gold);text-decoration:none;}
 .read-more-btn{
   display:flex;align-items:center;justify-content:center;gap:8px;
   margin:0 20px 20px;padding:11px;
-  border-radius:11px;border:1px dashed var(--gold-border);
+  border-radius:11px;border:none;
   background:var(--gold-dim);color:var(--gold);
   font-size:13px;font-weight:600;cursor:pointer;
   font-family:var(--font);transition:background .15s;
@@ -643,7 +643,7 @@ a{color:var(--gold);text-decoration:none;}
 .state-ico svg{width:26px;height:26px;}
 .state-title{font-size:14px;font-weight:600;color:var(--on-surf);}
 .state-sub{font-size:12.5px;color:var(--sub);}
-.retry-btn{margin-top:6px;padding:7px 18px;border-radius:50px;background:var(--gold-dim);color:var(--gold);border:1px solid var(--gold-border);font-size:12.5px;font-weight:600;cursor:pointer;font-family:var(--font);}
+.retry-btn{margin-top:6px;padding:7px 18px;border-radius:50px;background:var(--gold-dim);color:var(--gold);border:none;font-size:12.5px;font-weight:600;cursor:pointer;font-family:var(--font);}
 #refreshRevBtn svg{transition:transform .65s cubic-bezier(.4,0,.2,1),opacity .2s;}
 #refreshRevBtn:disabled svg{opacity:.45;}
 
@@ -855,9 +855,9 @@ a{color:var(--gold);text-decoration:none;}
 /* Top action bar */
 .gh-topbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--divider);background:var(--surf2);flex-shrink:0;}
 @media(min-width:600px){.gh-topbar{padding:12px 22px;}}
-.gh-branch-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:7px;background:var(--surf3);border:1px solid var(--gold-border);font-size:12.5px;font-weight:600;color:var(--on-surf);}
+.gh-branch-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:7px;background:var(--surf3);border:none;font-size:12.5px;font-weight:600;color:var(--on-surf);}
 .gh-branch-pill .material-icons{font-size:15px;color:var(--gold);}
-.gh-meta-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:7px;background:var(--surf3);border:1px solid var(--divider);font-size:12px;color:var(--sub);}
+.gh-meta-pill{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:7px;background:var(--surf3);border:none;font-size:12px;color:var(--sub);}
 .gh-meta-pill .material-icons{font-size:14px;}
 .gh-meta-pill strong{color:var(--on-surf);}
 .gh-spacer{flex:1;}
@@ -907,7 +907,7 @@ a{color:var(--gold);text-decoration:none;}
 @media(min-width:600px){.gh-file-wrap{margin:0 22px 24px;}}
 .gh-file-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;background:var(--surf2);border-bottom:1px solid var(--divider);}
 .gh-file-meta{font-size:12px;color:var(--sub);}
-.gh-raw-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:6px;background:var(--gold-dim);color:var(--gold);border:1px solid var(--gold-border);font-size:11.5px;font-weight:600;text-decoration:none;}
+.gh-raw-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:6px;background:var(--gold-dim);color:var(--gold);border:none;font-size:11.5px;font-weight:600;text-decoration:none;}
 .gh-raw-btn:hover{background:rgba(200,168,48,.28);}
 .gh-raw-btn .material-icons{font-size:13px;}
 .gh-raw-btns{display:flex;gap:6px;}
@@ -956,10 +956,10 @@ a{color:var(--gold);text-decoration:none;}
 .gh-error-box .material-icons{font-size:42px;color:#f44336;display:block;margin-bottom:10px;}
 .gh-error-box .gh-err-title{font-size:14px;font-weight:600;color:var(--on-surf);margin-bottom:6px;}
 .gh-error-box .gh-err-msg{font-size:12.5px;color:var(--sub);margin-bottom:14px;}
-.gh-retry-btn{padding:7px 20px;border-radius:50px;background:var(--gold-dim);color:var(--gold);border:1px solid var(--gold-border);font-size:12.5px;font-weight:600;cursor:pointer;font-family:var(--font);}
+.gh-retry-btn{padding:7px 20px;border-radius:50px;background:var(--gold-dim);color:var(--gold);border:none;font-size:12.5px;font-weight:600;cursor:pointer;font-family:var(--font);}
 
 /* ZIP download button in source popup */
-.gh-zip-btn{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:7px;background:var(--surf3);border:1px solid var(--gold-border);color:var(--gold);font-size:12px;font-weight:600;cursor:pointer;font-family:var(--font);flex-shrink:0;}
+.gh-zip-btn{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:7px;background:var(--surf3);border:none;color:var(--gold);font-size:12px;font-weight:600;cursor:pointer;font-family:var(--font);flex-shrink:0;}
 .gh-zip-btn:hover{background:rgba(200,168,48,.22);}
 .gh-zip-btn .material-icons{font-size:14px;}
 
@@ -990,9 +990,9 @@ a{color:var(--gold);text-decoration:none;}
   padding:5px 13px 5px 10px;border-radius:50px;
   background:rgba(200,168,48,.18);
   color:var(--gold);
-  border:1.5px solid rgba(200,168,48,.42);
+  border:none;
   font-size:12px;font-weight:700;letter-spacing:.3px;
-  box-shadow:0 0 0 1px rgba(200,168,48,.08),inset 0 1px 0 rgba(200,168,48,.12);
+  box-shadow:none;
 }
 .releases-strip-pill .material-icons{font-size:14px;}
 .releases-view-all{
@@ -1023,10 +1023,10 @@ a{color:var(--gold);text-decoration:none;}
   padding:5px 16px 5px 11px;border-radius:50px;
   background:rgba(200,168,48,.22);
   color:var(--gold) !important;
-  border:1.5px solid rgba(200,168,48,.5);
+  border:none;
   font-size:15px;font-weight:700;
   letter-spacing:.01em;
-  box-shadow:0 0 0 1px rgba(200,168,48,.12),inset 0 1px 0 rgba(200,168,48,.15);
+  box-shadow:none;
 }
 .rel-header-pill .material-icons{font-size:17px;color:var(--gold) !important;}
 
@@ -1046,13 +1046,13 @@ a{color:var(--gold);text-decoration:none;}
 .rel-tag-badge{
   display:inline-flex;align-items:center;gap:4px;
   padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700;flex-shrink:0;
-  background:var(--gold-dim);color:var(--gold);border:1px solid var(--gold-border);
+  background:var(--gold-dim);color:var(--gold);border:none;
 }
 .rel-tag-badge .material-icons{font-size:12px;}
 .rel-latest-badge{
   display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;
   font-size:10px;font-weight:700;background:rgba(76,175,80,.15);color:#81C784;
-  border:1px solid rgba(76,175,80,.25);flex-shrink:0;
+  border:none;flex-shrink:0;
 }
 .rel-card-title{font-size:14px;font-weight:700;color:var(--on-surf);margin-bottom:3px;flex:1;}
 .rel-card-meta{font-size:11.5px;color:var(--sub);flex-shrink:0;white-space:nowrap;padding-top:2px;}
@@ -1107,7 +1107,7 @@ a{color:var(--gold);text-decoration:none;}
   font-weight:700;
   background:var(--gold-dim);
   color:var(--gold) !important;
-  border:1px solid var(--gold-border);
+  border:none;
   letter-spacing:.2px;
   white-space:nowrap;
   flex-shrink:0;
@@ -1117,13 +1117,13 @@ a{color:var(--gold);text-decoration:none;}
   :root:not([data-theme="dark"]) .rel-distro-badge{
     color:#7A5C00 !important;
     background:rgba(200,168,48,.18);
-    border-color:rgba(200,168,48,.4);
+    border:none;
   }
 }
 :root[data-theme="light"] .rel-distro-badge{
   color:#7A5C00 !important;
   background:rgba(200,168,48,.18);
-  border-color:rgba(200,168,48,.4);
+  border:none;
 }
 .rel-asset-name{
   font-size:12.5px;
@@ -1244,7 +1244,7 @@ a{color:var(--gold);text-decoration:none;}
   padding:5px 8px 5px 14px;
   border-radius:50px;
   background:var(--gold-dim);
-  border:1px solid var(--gold-border);
+  border:none;
   margin-bottom:20px;
   box-shadow:0 3px 12px rgba(0,0,0,.12);
   max-width:100%;
@@ -1453,14 +1453,13 @@ a{color:var(--gold);text-decoration:none;}
   font-weight:600;
   margin-bottom:12px;
   word-break:break-all;
-  border:1px dashed var(--gold-border);
+  border:none;
   text-decoration:none;
   transition:all .25s ease;
 }
 a.upi-badge-chip{cursor:pointer;}
 a.upi-badge-chip:hover{
   background:var(--gold-dim);
-  border-color:var(--gold);
   color:var(--gold);
   transform:translateY(-1px);
   box-shadow:0 4px 14px rgba(200,168,48,.2);
@@ -1537,7 +1536,7 @@ a.upi-badge-chip:hover{
   font-weight:600;
   cursor:pointer;
   transition:all .2s ease;
-  border:1px solid var(--divider);
+  border:none;
   background:var(--surf3);
   color:var(--on-surf);
   box-shadow:0 2px 8px rgba(0,0,0,.12);
@@ -1545,7 +1544,6 @@ a.upi-badge-chip:hover{
 }
 .copy-upi-btn:hover{
   background:var(--gold-dim);
-  border-color:var(--gold-border);
   color:var(--gold);
   transform:translateY(-1px);
   box-shadow:0 4px 14px rgba(200,168,48,.18);
@@ -1578,7 +1576,7 @@ a.upi-badge-chip:hover{
 }
 :root[data-theme="light"] .donate-badge-bar{
   background:rgba(180,135,0,.1);
-  border-color:rgba(180,135,0,.22);
+  border:none;
 }
 :root[data-theme="light"] .donate-badge-bar .badge-tag{
   background:rgba(180,135,0,.15);
@@ -1594,11 +1592,10 @@ a.upi-badge-chip:hover{
 :root[data-theme="light"] .copy-upi-btn{
   background:#ffffff;
   color:var(--on-surf);
-  border-color:var(--divider);
+  border:none;
 }
 :root[data-theme="light"] .copy-upi-btn:hover{
   background:var(--gold-dim);
-  border-color:var(--gold-border);
   color:var(--gold);
 }
 :root[data-theme="light"] .upi-badge-chip{
@@ -1868,7 +1865,7 @@ div[style*="Avenir Book"]{
 }
 .inst-version-badge{
   font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:99px;
-  background:var(--gold-dim);color:var(--gold);border:1px solid var(--gold-border);
+  background:var(--gold-dim);color:var(--gold);border:none;
   font-family:'JetBrains Mono',monospace;
 }
 .inst-close-btn{
@@ -1945,7 +1942,7 @@ div[style*="Avenir Book"]{
   background:rgba(255,255,255,.08);color:var(--sub);
 }
 .inst-pill.rec{
-  background:var(--gold-dim);color:var(--gold);border:1px solid var(--gold-border);
+  background:var(--gold-dim);color:var(--gold);border:none;
 }
 .inst-item-sub{
   font-size:11px;color:var(--sub);margin-top:2px;
@@ -2300,6 +2297,11 @@ div[style*="Avenir Book"]{
             <svg class="dl-caret" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
           </button>
         </div>
+
+        <a class="btn-secondary" href="https://hariprabhu.com/Ever-Dialer/" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
+          Ever Dialer Mobile
+        </a>
 
         <a class="btn-secondary" href="https://hariprabhu.com/" target="_blank">
           <svg viewBox="0 0 24 24"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg>
@@ -2936,63 +2938,63 @@ function downloadAPK(){
 const FEATURES=[
   {
     "cat": "Cross-Platform Native Desktop Architecture",
-    "icon": "computer",
-    "color": "#2196F3",
-    "bg": "rgba(33,150,243,.15)",
+    "icon": "terminal",
+    "color": "#FF9800",
+    "bg": "rgba(255,152,0,0.15)",
     "title": "Universal Linux Distribution Support",
     "sub": "Built and packaged natively for Fedora, Ubuntu, Debian, Arch L…",
     "desc": "Built and packaged natively for Fedora, Ubuntu, Debian, Arch Linux, Manjaro, openSUSE, and other modern distributions."
   },
   {
     "cat": "Cross-Platform Native Desktop Architecture",
-    "icon": "computer",
-    "color": "#2196F3",
-    "bg": "rgba(33,150,243,.15)",
+    "icon": "laptop_windows",
+    "color": "#0078D7",
+    "bg": "rgba(0,120,215,0.15)",
     "title": "Native Windows 10 & 11 Support",
     "sub": "High-performance native Win32/WinRT application executable opt…",
     "desc": "High-performance native Win32/WinRT application executable optimized for modern 64-bit Windows installations."
   },
   {
     "cat": "Cross-Platform Native Desktop Architecture",
-    "icon": "computer",
-    "color": "#2196F3",
-    "bg": "rgba(33,150,243,.15)",
+    "icon": "speed",
+    "color": "#00B0FF",
+    "bg": "rgba(0,176,255,0.15)",
     "title": "Lightweight Flutter & Dart Core",
     "sub": "Smooth 60/120 FPS desktop rendering pipeline with low CPU and …",
     "desc": "Smooth 60/120 FPS desktop rendering pipeline with low CPU and memory footprint."
   },
   {
     "cat": "Cross-Platform Native Desktop Architecture",
-    "icon": "computer",
-    "color": "#2196F3",
-    "bg": "rgba(33,150,243,.15)",
+    "icon": "crop_free",
+    "color": "#9C27B0",
+    "bg": "rgba(156,39,176,0.15)",
     "title": "Frameless Modern Window with Custom Resize Frame",
     "sub": "Clean edge-to-edge frameless aesthetic featuring interactive c…",
     "desc": "Clean edge-to-edge frameless aesthetic featuring interactive custom resize boundaries with visual cursors for North, South, East, West, and corner dragging."
   },
   {
     "cat": "Cross-Platform Native Desktop Architecture",
-    "icon": "computer",
-    "color": "#2196F3",
-    "bg": "rgba(33,150,243,.15)",
+    "icon": "open_with",
+    "color": "#4CAF50",
+    "bg": "rgba(76,175,80,0.15)",
     "title": "Fluid Window Dragging & Double-Tap Maximize",
     "sub": "Smooth window title bar dragging (`WindowDragArea`) with doubl…",
     "desc": "Smooth window title bar dragging (`WindowDragArea`) with double-tap gesture to maximize, restore, or tile windows."
   },
   {
     "cat": "Cross-Platform Native Desktop Architecture",
-    "icon": "computer",
-    "color": "#2196F3",
-    "bg": "rgba(33,150,243,.15)",
+    "icon": "web_asset",
+    "color": "#E91E63",
+    "bg": "rgba(233,30,99,0.15)",
     "title": "Native Window Header Controls",
     "sub": "Sleek embedded window minimize, maximize/restore, and close bu…",
     "desc": "Sleek embedded window minimize, maximize/restore, and close buttons seamlessly integrated into the Material 3 app bar."
   },
   {
     "cat": "Cross-Platform Native Desktop Architecture",
-    "icon": "computer",
-    "color": "#2196F3",
-    "bg": "rgba(33,150,243,.15)",
+    "icon": "storage",
+    "color": "#009688",
+    "bg": "rgba(0,150,136,0.15)",
     "title": "Shared Dual-Boot Disk Compatibility",
     "sub": "Built-in self-healing scripts (`heal",
     "desc": "Built-in self-healing scripts (`heal.sh`, `heal.bat`, `sync_platform.dart`) for seamless cross-compilation across shared NTFS partitions between Windows and Linux."
@@ -3000,98 +3002,98 @@ const FEATURES=[
   {
     "cat": "Wireless Bluetooth Phone Sync Engine",
     "icon": "bluetooth",
-    "color": "#0288D1",
-    "bg": "rgba(2,136,209,.15)",
+    "color": "#2196F3",
+    "bg": "rgba(33,150,243,0.15)",
     "title": "Zero-Cloud Local Bluetooth Sync",
     "sub": "Directly links PC and Android phone over local Bluetooth RFCOM…",
     "desc": "Directly links PC and Android phone over local Bluetooth RFCOMM sockets; zero servers, zero accounts, and zero internet dependency."
   },
   {
     "cat": "Wireless Bluetooth Phone Sync Engine",
-    "icon": "bluetooth",
-    "color": "#0288D1",
-    "bg": "rgba(2,136,209,.15)",
+    "icon": "sync_alt",
+    "color": "#673AB7",
+    "bg": "rgba(103,58,183,0.15)",
     "title": "Background RFCOMM Daemon Architecture",
     "sub": "Resilient background Python daemon (`bt_sync_daemon",
     "desc": "Resilient background Python daemon (`bt_sync_daemon.py`) and native controllers managing persistent RFCOMM communication channels."
   },
   {
     "cat": "Wireless Bluetooth Phone Sync Engine",
-    "icon": "bluetooth",
-    "color": "#0288D1",
-    "bg": "rgba(2,136,209,.15)",
+    "icon": "toggle_on",
+    "color": "#4CAF50",
+    "bg": "rgba(76,175,80,0.15)",
     "title": "One-Toggle Unified Bluetooth & Sync Activation",
     "sub": "Toggle \"Bluetooth Connection & Sync\" once to automatically pow…",
     "desc": "Toggle \"Bluetooth Connection & Sync\" once to automatically power on Bluetooth, configure discovery, and launch data synchronization."
   },
   {
     "cat": "Wireless Bluetooth Phone Sync Engine",
-    "icon": "bluetooth",
-    "color": "#0288D1",
-    "bg": "rgba(2,136,209,.15)",
+    "icon": "cell_tower",
+    "color": "#FF9800",
+    "bg": "rgba(255,152,0,0.15)",
     "title": "Automatic Broadcast & Pairability",
     "sub": "Automatically sets desktop Bluetooth alias to **\"Ever Dialer P…",
     "desc": "Automatically sets desktop Bluetooth alias to **\"Ever Dialer PC\"** and configures discoverability without timeouts for hassle-free pairing."
   },
   {
     "cat": "Wireless Bluetooth Phone Sync Engine",
-    "icon": "bluetooth",
-    "color": "#0288D1",
-    "bg": "rgba(2,136,209,.15)",
+    "icon": "content_copy",
+    "color": "#00BCD4",
+    "bg": "rgba(0,188,212,0.15)",
     "title": "One-Tap Desktop Bluetooth Alias Copy",
     "sub": "Quickly copy your PC's Bluetooth broadcast name to clipboard w…",
     "desc": "Quickly copy your PC's Bluetooth broadcast name to clipboard with one click from the setup card."
   },
   {
     "cat": "Wireless Bluetooth Phone Sync Engine",
-    "icon": "bluetooth",
-    "color": "#0288D1",
-    "bg": "rgba(2,136,209,.15)",
+    "icon": "handshake",
+    "color": "#8BC34A",
+    "bg": "rgba(139,195,74,0.15)",
     "title": "Real-Time Device Handshake & Status Detection",
     "sub": "Instantly detects phone connection state, displaying paired de…",
     "desc": "Instantly detects phone connection state, displaying paired device name, MAC address, and active streaming badges."
   },
   {
     "cat": "Wireless Bluetooth Phone Sync Engine",
-    "icon": "bluetooth",
-    "color": "#0288D1",
-    "bg": "rgba(2,136,209,.15)",
+    "icon": "cached",
+    "color": "#FF5722",
+    "bg": "rgba(255,87,34,0.15)",
     "title": "Multi-Tier Local Offline Cache",
     "sub": "Caches contacts, call logs, SMS threads, and notes in persiste…",
     "desc": "Caches contacts, call logs, SMS threads, and notes in persistent local desktop storage (`shared_preferences`) so your data is instantly accessible even when disconnected."
   },
   {
     "cat": "Wireless Bluetooth Phone Sync Engine",
-    "icon": "bluetooth",
-    "color": "#0288D1",
-    "bg": "rgba(2,136,209,.15)",
+    "icon": "security",
+    "color": "#3F51B5",
+    "bg": "rgba(63,81,181,0.15)",
     "title": "Safe Phone Data Segregation",
     "sub": "Automatically detects when a different phone connects and clea…",
     "desc": "Automatically detects when a different phone connects and cleanly manages distinct device cache profiles without data contamination."
   },
   {
     "cat": "Wireless Bluetooth Audio Sink & PC Speaker Streaming",
-    "icon": "volume_up",
+    "icon": "bluetooth_audio",
     "color": "#FF9800",
-    "bg": "rgba(255,152,0,.15)",
+    "bg": "rgba(255,152,0,0.15)",
     "title": "Wireless A2DP Audio Sink",
     "sub": "Turns your computer's high-fidelity speakers or connected desk…",
     "desc": "Turns your computer's high-fidelity speakers or connected desktop headphones into a wireless Bluetooth media speaker for your Android phone."
   },
   {
     "cat": "Wireless Bluetooth Audio Sink & PC Speaker Streaming",
-    "icon": "volume_up",
-    "color": "#FF9800",
-    "bg": "rgba(255,152,0,.15)",
+    "icon": "headset",
+    "color": "#E91E63",
+    "bg": "rgba(233,30,99,0.15)",
     "title": "Universal Media & Call Audio Playback",
     "sub": "Stream incoming and outgoing phone calls, YouTube, Spotify, po…",
     "desc": "Stream incoming and outgoing phone calls, YouTube, Spotify, podcasts, voice notes, and games directly through your PC's audio system."
   },
   {
     "cat": "Wireless Bluetooth Audio Sink & PC Speaker Streaming",
-    "icon": "volume_up",
-    "color": "#FF9800",
-    "bg": "rgba(255,152,0,.15)",
+    "icon": "settings_input_component",
+    "color": "#9C27B0",
+    "bg": "rgba(156,39,176,0.15)",
     "title": "PipeWire & PulseAudio Subsystem Integration",
     "sub": "Native Linux multimedia routing with automatic sink endpoint c…",
     "desc": "Native Linux multimedia routing with automatic sink endpoint configuration and real-time audio volume inspection."
@@ -3099,44 +3101,44 @@ const FEATURES=[
   {
     "cat": "Wireless Bluetooth Audio Sink & PC Speaker Streaming",
     "icon": "volume_up",
-    "color": "#FF9800",
-    "bg": "rgba(255,152,0,.15)",
+    "color": "#0288D1",
+    "bg": "rgba(2,136,209,0.15)",
     "title": "Windows Core Audio COM Subsystem Integration",
     "sub": "Direct low-latency Windows master speaker control, volume quer…",
     "desc": "Direct low-latency Windows master speaker control, volume querying, and unmute triggers via native PowerShell/COM."
   },
   {
     "cat": "Wireless Bluetooth Audio Sink & PC Speaker Streaming",
-    "icon": "volume_up",
-    "color": "#FF9800",
-    "bg": "rgba(255,152,0,.15)",
+    "icon": "volume_off",
+    "color": "#F44336",
+    "bg": "rgba(244,67,54,0.15)",
     "title": "Integrated Master Speaker Unmute Button",
     "sub": "Displays an alert card and an instant **Unmute** button whenev…",
     "desc": "Displays an alert card and an instant **Unmute** button whenever your PC's master audio output is muted."
   },
   {
     "cat": "Wireless Bluetooth Audio Sink & PC Speaker Streaming",
-    "icon": "volume_up",
-    "color": "#FF9800",
-    "bg": "rgba(255,152,0,.15)",
+    "icon": "tune",
+    "color": "#4CAF50",
+    "bg": "rgba(76,175,80,0.15)",
     "title": "Desktop Speaker Volume Slider",
     "sub": "Real-time interactive volume slider inside Settings allowing y…",
     "desc": "Real-time interactive volume slider inside Settings allowing you to tune PC speaker levels without leaving the app."
   },
   {
     "cat": "Wireless Bluetooth Audio Sink & PC Speaker Streaming",
-    "icon": "volume_up",
-    "color": "#FF9800",
-    "bg": "rgba(255,152,0,.15)",
+    "icon": "build_circle",
+    "color": "#00BCD4",
+    "bg": "rgba(0,188,212,0.15)",
     "title": "Audio Routing Auto-Repair Engine",
     "sub": "One-tap \"Repair Audio Routing\" button that dynamically restart…",
     "desc": "One-tap \"Repair Audio Routing\" button that dynamically restarts PipeWire/PulseAudio loopbacks or resets Windows audio endpoints to clear glitches."
   },
   {
     "cat": "Real-Time Phone Telemetry & Status Hub",
-    "icon": "battery_charging_full",
+    "icon": "battery_std",
     "color": "#4CAF50",
-    "bg": "rgba(76,175,80,.15)",
+    "bg": "rgba(76,175,80,0.15)",
     "title": "Live Phone Battery Indicator",
     "sub": "Displays your mobile phone's real-time battery level percentag…",
     "desc": "Displays your mobile phone's real-time battery level percentage with a dynamic battery gauge in the window header."
@@ -3144,188 +3146,188 @@ const FEATURES=[
   {
     "cat": "Real-Time Phone Telemetry & Status Hub",
     "icon": "battery_charging_full",
-    "color": "#4CAF50",
-    "bg": "rgba(76,175,80,.15)",
+    "color": "#FFC107",
+    "bg": "rgba(255,193,7,0.15)",
     "title": "Phone Charging Glyph & Status",
     "sub": "Displays an authentic charging lightning bolt icon and tooltip…",
     "desc": "Displays an authentic charging lightning bolt icon and tooltip when your connected phone is plugged into a charger."
   },
   {
     "cat": "Real-Time Phone Telemetry & Status Hub",
-    "icon": "battery_charging_full",
-    "color": "#4CAF50",
-    "bg": "rgba(76,175,80,.15)",
+    "icon": "wifi",
+    "color": "#2196F3",
+    "bg": "rgba(33,150,243,0.15)",
     "title": "Dynamic Wi-Fi Signal Strength Indicator",
     "sub": "Precision bottom-up animated clipping widget showing actual Wi…",
     "desc": "Precision bottom-up animated clipping widget showing actual Wi-Fi reception levels (0–4 bars) on your connected phone."
   },
   {
     "cat": "Real-Time Phone Telemetry & Status Hub",
-    "icon": "battery_charging_full",
-    "color": "#4CAF50",
-    "bg": "rgba(76,175,80,.15)",
+    "icon": "signal_cellular_alt",
+    "color": "#009688",
+    "bg": "rgba(0,150,136,0.15)",
     "title": "Live Cellular Radio Signal Meter",
     "sub": "Left-to-right animated 4-bar cellular reception indicator refl…",
     "desc": "Left-to-right animated 4-bar cellular reception indicator reflecting real-time mobile network signal strength."
   },
   {
     "cat": "Real-Time Phone Telemetry & Status Hub",
-    "icon": "battery_charging_full",
-    "color": "#4CAF50",
-    "bg": "rgba(76,175,80,.15)",
+    "icon": "network_check",
+    "color": "#9C27B0",
+    "bg": "rgba(156,39,176,0.15)",
     "title": "Mobile Data Network Badge (5G / 4G / LTE)",
     "sub": "High-visibility network badge showing your phone's active data…",
     "desc": "High-visibility network badge showing your phone's active data radio technology (*5G*, *4G*, *LTE*, etc.)."
   },
   {
     "cat": "Real-Time Phone Telemetry & Status Hub",
-    "icon": "battery_charging_full",
-    "color": "#4CAF50",
-    "bg": "rgba(76,175,80,.15)",
+    "icon": "wifi_tethering",
+    "color": "#FF5722",
+    "bg": "rgba(255,87,34,0.15)",
     "title": "Mobile Hotspot Active Indicator",
     "sub": "Real-time visual indicator alerting you when your phone's Wi-F…",
     "desc": "Real-time visual indicator alerting you when your phone's Wi-Fi hotspot is currently broadcasting."
   },
   {
     "cat": "Real-Time Phone Telemetry & Status Hub",
-    "icon": "battery_charging_full",
-    "color": "#4CAF50",
-    "bg": "rgba(76,175,80,.15)",
+    "icon": "info",
+    "color": "#3F51B5",
+    "bg": "rgba(63,81,181,0.15)",
     "title": "One-Click Connection Status Popover",
     "sub": "Tap the header status indicators to view detailed telemetry st…",
     "desc": "Tap the header status indicators to view detailed telemetry statistics and connected device information."
   },
   {
     "cat": "Remote Phone Volume Studio",
-    "icon": "tune",
+    "icon": "equalizer",
     "color": "#9C27B0",
-    "bg": "rgba(156,39,176,.15)",
+    "bg": "rgba(156,39,176,0.15)",
     "title": "Interactive Remote Volume Control Popup",
     "sub": "Clean floating slider panel in the window header allowing full…",
     "desc": "Clean floating slider panel in the window header allowing full remote management of your phone's volume streams."
   },
   {
     "cat": "Remote Phone Volume Studio",
-    "icon": "tune",
-    "color": "#9C27B0",
-    "bg": "rgba(156,39,176,.15)",
+    "icon": "ring_volume",
+    "color": "#FF9800",
+    "bg": "rgba(255,152,0,0.15)",
     "title": "Remote Ring Volume Slider",
     "sub": "Adjust your phone's incoming call ringtone volume from your PC…",
     "desc": "Adjust your phone's incoming call ringtone volume from your PC keyboard and mouse."
   },
   {
     "cat": "Remote Phone Volume Studio",
-    "icon": "tune",
-    "color": "#9C27B0",
-    "bg": "rgba(156,39,176,.15)",
+    "icon": "notifications",
+    "color": "#00BCD4",
+    "bg": "rgba(0,188,212,0.15)",
     "title": "Remote Notification Volume Slider",
     "sub": "Fine-tune your phone's message and notification alert loudness",
     "desc": "Fine-tune your phone's message and notification alert loudness."
   },
   {
     "cat": "Remote Phone Volume Studio",
-    "icon": "tune",
-    "color": "#9C27B0",
-    "bg": "rgba(156,39,176,.15)",
+    "icon": "phone_in_talk",
+    "color": "#4CAF50",
+    "bg": "rgba(76,175,80,0.15)",
     "title": "Remote Voice Call Volume Slider",
     "sub": "Adjust earpiece/call audio volume while placing or receiving c…",
     "desc": "Adjust earpiece/call audio volume while placing or receiving calls."
   },
   {
     "cat": "Remote Phone Volume Studio",
-    "icon": "tune",
-    "color": "#9C27B0",
-    "bg": "rgba(156,39,176,.15)",
+    "icon": "alarm",
+    "color": "#E91E63",
+    "bg": "rgba(233,30,99,0.15)",
     "title": "Remote Alarm Volume Slider",
     "sub": "Control phone wake-up alarm volume levels remotely",
     "desc": "Control phone wake-up alarm volume levels remotely."
   },
   {
     "cat": "Remote Phone Volume Studio",
-    "icon": "tune",
-    "color": "#9C27B0",
-    "bg": "rgba(156,39,176,.15)",
+    "icon": "music_note",
+    "color": "#3F51B5",
+    "bg": "rgba(63,81,181,0.15)",
     "title": "Remote Media Volume Slider",
     "sub": "Adjust phone media playback loudness in real time",
     "desc": "Adjust phone media playback loudness in real time."
   },
   {
     "cat": "Material You, Dynamic Color Sync & Appearance Engine",
-    "icon": "palette",
+    "icon": "auto_awesome",
     "color": "#E91E63",
-    "bg": "rgba(233,30,99,.15)",
+    "bg": "rgba(233,30,99,0.15)",
     "title": "Material Design 3 Architecture",
     "sub": "Built from the ground up following Google's latest Material 3 …",
     "desc": "Built from the ground up following Google's latest Material 3 Expressive desktop guidelines."
   },
   {
     "cat": "Material You, Dynamic Color Sync & Appearance Engine",
-    "icon": "palette",
-    "color": "#E91E63",
-    "bg": "rgba(233,30,99,.15)",
+    "icon": "wallpaper",
+    "color": "#9C27B0",
+    "bg": "rgba(156,39,176,0.15)",
     "title": "Live Dynamic Wallpaper Color Sync from Phone",
     "sub": "Synchronizes your Android phone's Monet wallpaper theme color …",
     "desc": "Synchronizes your Android phone's Monet wallpaper theme color palette over Bluetooth and applies it to the PC interface in real time."
   },
   {
     "cat": "Material You, Dynamic Color Sync & Appearance Engine",
-    "icon": "palette",
-    "color": "#E91E63",
-    "bg": "rgba(233,30,99,.15)",
+    "icon": "colorize",
+    "color": "#2196F3",
+    "bg": "rgba(33,150,243,0.15)",
     "title": "Desktop System Accent Extraction Fallback",
     "sub": "Automatically extracts your Windows 10/11 system accent or Lin…",
     "desc": "Automatically extracts your Windows 10/11 system accent or Linux KDE/GNOME wallpaper palette when phone sync is inactive."
   },
   {
     "cat": "Material You, Dynamic Color Sync & Appearance Engine",
-    "icon": "palette",
-    "color": "#E91E63",
-    "bg": "rgba(233,30,99,.15)",
+    "icon": "brightness_6",
+    "color": "#FF9800",
+    "bg": "rgba(255,152,0,0.15)",
     "title": "Six Appearance Theme Modes",
     "sub": "Choose between *Auto (System)*, *Light*, *Dark*, *Pure White*,…",
     "desc": "Choose between *Auto (System)*, *Light*, *Dark*, *Pure White*, *AMOLED Black*, and *Auto Black/White*."
   },
   {
     "cat": "Material You, Dynamic Color Sync & Appearance Engine",
-    "icon": "palette",
-    "color": "#E91E63",
-    "bg": "rgba(233,30,99,.15)",
+    "icon": "gradient",
+    "color": "#00BCD4",
+    "bg": "rgba(0,188,212,0.15)",
     "title": "2D Interactive HSV Custom Color Picker",
     "sub": "Freely dial in any custom primary accent color with real-time …",
     "desc": "Freely dial in any custom primary accent color with real-time Hue, Saturation, and Value controls."
   },
   {
     "cat": "Material You, Dynamic Color Sync & Appearance Engine",
-    "icon": "palette",
-    "color": "#E91E63",
-    "bg": "rgba(233,30,99,.15)",
+    "icon": "view_comfy",
+    "color": "#4CAF50",
+    "bg": "rgba(76,175,80,0.15)",
     "title": "18 Curated Expressive Color Presets",
     "sub": "Instant one-tap selection of 18 designer Material accent swatches",
     "desc": "Instant one-tap selection of 18 designer Material accent swatches."
   },
   {
     "cat": "Material You, Dynamic Color Sync & Appearance Engine",
-    "icon": "palette",
-    "color": "#E91E63",
-    "bg": "rgba(233,30,99,.15)",
+    "icon": "tag",
+    "color": "#673AB7",
+    "bg": "rgba(103,58,183,0.15)",
     "title": "Custom HEX Color Input & Validation",
     "sub": "Input any 6-digit HEX color code (`#RRGGBB`) with instant real…",
     "desc": "Input any 6-digit HEX color code (`#RRGGBB`) with instant real-time live preview and error validation."
   },
   {
     "cat": "Material You, Dynamic Color Sync & Appearance Engine",
-    "icon": "palette",
-    "color": "#E91E63",
-    "bg": "rgba(233,30,99,.15)",
+    "icon": "opacity",
+    "color": "#FF5722",
+    "bg": "rgba(255,87,34,0.15)",
     "title": "Saturated Colors Engine",
     "sub": "Toggle rich saturated colors for vibrant UI styling",
     "desc": "Toggle rich saturated colors for vibrant UI styling."
   },
   {
     "cat": "Material You, Dynamic Color Sync & Appearance Engine",
-    "icon": "palette",
-    "color": "#E91E63",
-    "bg": "rgba(233,30,99,.15)",
+    "icon": "track_changes",
+    "color": "#009688",
+    "bg": "rgba(0,150,136,0.15)",
     "title": "Saturated Color Target Selector",
     "sub": "Selectively apply saturated color palettes behind *Containers*…",
     "desc": "Selectively apply saturated color palettes behind *Containers* or *Backgrounds*."
@@ -3334,133 +3336,133 @@ const FEATURES=[
     "cat": "Liquid Glass, Window Transparency & Desktop Physics",
     "icon": "blur_on",
     "color": "#00BCD4",
-    "bg": "rgba(0,188,212,.15)",
+    "bg": "rgba(0,188,212,0.15)",
     "title": "Adjustable Window Transparency Glass Slider",
     "sub": "Adjust window background transparency continuously from 0% (so…",
     "desc": "Adjust window background transparency continuously from 0% (solid) to 100% (translucent frosted glass)."
   },
   {
     "cat": "Liquid Glass, Window Transparency & Desktop Physics",
-    "icon": "blur_on",
-    "color": "#00BCD4",
-    "bg": "rgba(0,188,212,.15)",
+    "icon": "animation",
+    "color": "#673AB7",
+    "bg": "rgba(103,58,183,0.15)",
     "title": "Smooth Desktop Page Transitions",
     "sub": "Lightweight custom page transition builder (`SmoothDesktopPage…",
     "desc": "Lightweight custom page transition builder (`SmoothDesktopPageTransitionsBuilder`) eliminating offscreen compositing jank."
   },
   {
     "cat": "Liquid Glass, Window Transparency & Desktop Physics",
-    "icon": "blur_on",
-    "color": "#00BCD4",
-    "bg": "rgba(0,188,212,.15)",
+    "icon": "touch_app",
+    "color": "#FF9800",
+    "bg": "rgba(255,152,0,0.15)",
     "title": "Kinetic Digit Physics",
     "sub": "Animated bounce, scale, and alpha transitions for each entered…",
     "desc": "Animated bounce, scale, and alpha transitions for each entered or cleared digit in the dialpad."
   },
   {
     "cat": "Liquid Glass, Window Transparency & Desktop Physics",
-    "icon": "blur_on",
-    "color": "#00BCD4",
-    "bg": "rgba(0,188,212,.15)",
+    "icon": "backspace",
+    "color": "#F44336",
+    "bg": "rgba(244,67,54,0.15)",
     "title": "Smooth Spring Backspace Animation",
     "sub": "Animated interactive backspace icon that physically reacts to …",
     "desc": "Animated interactive backspace icon that physically reacts to user taps and holds."
   },
   {
     "cat": "Liquid Glass, Window Transparency & Desktop Physics",
-    "icon": "blur_on",
-    "color": "#00BCD4",
-    "bg": "rgba(0,188,212,.15)",
+    "icon": "rounded_corner",
+    "color": "#4CAF50",
+    "bg": "rgba(76,175,80,0.15)",
     "title": "Material Squircle & Rounded Geometry",
     "sub": "28dp rounded container cards, full-pill action buttons, and fl…",
     "desc": "28dp rounded container cards, full-pill action buttons, and fluid adaptive list rows."
   },
   {
     "cat": "Designer Typography Engine",
-    "icon": "text_fields",
+    "icon": "font_download",
     "color": "#3F51B5",
-    "bg": "rgba(63,81,181,.15)",
+    "bg": "rgba(63,81,181,0.15)",
     "title": "Curated Built-in Designer Fonts",
     "sub": "Choose between 5 bundled expressive typography families: *Play…",
     "desc": "Choose between 5 bundled expressive typography families: *Playwrite USA Modern*, *Comfortaa*, *Patrick Hand*, *Gochi Hand*, and *Advent Pro*."
   },
   {
     "cat": "Designer Typography Engine",
-    "icon": "text_fields",
-    "color": "#3F51B5",
-    "bg": "rgba(63,81,181,.15)",
+    "icon": "text_format",
+    "color": "#607D8B",
+    "bg": "rgba(96,125,139,0.15)",
     "title": "System Default Font Fallback",
     "sub": "Toggle standard platform system typography for a clean native …",
     "desc": "Toggle standard platform system typography for a clean native desktop feel."
   },
   {
     "cat": "Designer Typography Engine",
-    "icon": "text_fields",
-    "color": "#3F51B5",
-    "bg": "rgba(63,81,181,.15)",
+    "icon": "format_size",
+    "color": "#009688",
+    "bg": "rgba(0,150,136,0.15)",
     "title": "Independent Font Scaling Slider",
     "sub": "Fine-tune text size scaling from 0",
     "desc": "Fine-tune text size scaling from 0.7x to 1.8x with live typography rendering."
   },
   {
     "cat": "Designer Typography Engine",
-    "icon": "text_fields",
-    "color": "#3F51B5",
-    "bg": "rgba(63,81,181,.15)",
+    "icon": "view_compact",
+    "color": "#FF9800",
+    "bg": "rgba(255,152,0,0.15)",
     "title": "Display Density Tuning Slider",
     "sub": "Scale overall UI elements, icons, paddings, and button sizes f…",
     "desc": "Scale overall UI elements, icons, paddings, and button sizes from 0.4x to 2.0x for 1080p, 2K, 4K, or high-DPI displays."
   },
   {
     "cat": "Designer Typography Engine",
-    "icon": "text_fields",
-    "color": "#3F51B5",
-    "bg": "rgba(63,81,181,.15)",
+    "icon": "restart_alt",
+    "color": "#E91E63",
+    "bg": "rgba(233,30,99,0.15)",
     "title": "One-Tap Scale Reset Buttons",
     "sub": "Dedicated reset shortcuts to instantly revert font and display…",
     "desc": "Dedicated reset shortcuts to instantly revert font and display scale back to standard 1.0x defaults."
   },
   {
     "cat": "Dual Desktop Experience & Landscape Dashboard",
-    "icon": "dashboard_customize",
+    "icon": "space_dashboard",
     "color": "#795548",
-    "bg": "rgba(121,85,72,.15)",
+    "bg": "rgba(121,85,72,0.15)",
     "title": "Clean Dashboard Mode (Sync OFF)",
     "sub": "Minimalist setup interface showing Bluetooth state, connection…",
     "desc": "Minimalist setup interface showing Bluetooth state, connection instructions, audio status, and quick settings."
   },
   {
     "cat": "Dual Desktop Experience & Landscape Dashboard",
-    "icon": "dashboard_customize",
-    "color": "#795548",
-    "bg": "rgba(121,85,72,.15)",
+    "icon": "screen_rotation",
+    "color": "#2196F3",
+    "bg": "rgba(33,150,243,0.15)",
     "title": "Full Mobile Landscape Mode (Sync ON)",
     "sub": "Comprehensive desktop dialer experience replicating Ever Diale…",
     "desc": "Comprehensive desktop dialer experience replicating Ever Dialer's widescreen mobile layout with side navigation rail."
   },
   {
     "cat": "Dual Desktop Experience & Landscape Dashboard",
-    "icon": "dashboard_customize",
-    "color": "#795548",
-    "bg": "rgba(121,85,72,.15)",
+    "icon": "tab",
+    "color": "#9C27B0",
+    "bg": "rgba(156,39,176,0.15)",
     "title": "5-Tab Desktop Navigation Rail",
     "sub": "Quick-access vertical navigation rail: *Favourites*, *Calls*, …",
     "desc": "Quick-access vertical navigation rail: *Favourites*, *Calls*, *Contacts*, *SMS*, and *Notes*."
   },
   {
     "cat": "Dual Desktop Experience & Landscape Dashboard",
-    "icon": "dashboard_customize",
-    "color": "#795548",
-    "bg": "rgba(121,85,72,.15)",
+    "icon": "visibility",
+    "color": "#4CAF50",
+    "bg": "rgba(76,175,80,0.15)",
     "title": "Modular Section Visibility Sync",
     "sub": "Automatically respects which categories you enabled in your ph…",
     "desc": "Automatically respects which categories you enabled in your phone's PC Connect settings (Favourites, Calls, Contacts, SMS, Notes)."
   },
   {
     "cat": "Dual Desktop Experience & Landscape Dashboard",
-    "icon": "dashboard_customize",
-    "color": "#795548",
-    "bg": "rgba(121,85,72,.15)",
+    "icon": "splitscreen",
+    "color": "#00BCD4",
+    "bg": "rgba(0,188,212,0.15)",
     "title": "Responsive Split-View Layout",
     "sub": "Adapts seamlessly between compact laptop windows and ultrawide…",
     "desc": "Adapts seamlessly between compact laptop windows and ultrawide dual-pane widescreen monitors."
@@ -3469,43 +3471,43 @@ const FEATURES=[
     "cat": "Synced Favourites & VIP Contact Manager",
     "icon": "star",
     "color": "#FFB300",
-    "bg": "rgba(255,179,0,.15)",
+    "bg": "rgba(255,179,0,0.15)",
     "title": "Synchronized VIP & Starred Contacts",
     "sub": "Live two-way synchronization of favorite contacts starred in y…",
     "desc": "Live two-way synchronization of favorite contacts starred in your Android phone."
   },
   {
     "cat": "Synced Favourites & VIP Contact Manager",
-    "icon": "star",
-    "color": "#FFB300",
-    "bg": "rgba(255,179,0,.15)",
+    "icon": "grid_view",
+    "color": "#00BCD4",
+    "bg": "rgba(0,188,212,0.15)",
     "title": "Dual Favourites Layout (Card Grid vs Vertical List)",
     "sub": "Switch between modern card grid with large avatars and a clean…",
     "desc": "Switch between modern card grid with large avatars and a clean vertical list with one click."
   },
   {
     "cat": "Synced Favourites & VIP Contact Manager",
-    "icon": "star",
-    "color": "#FFB300",
-    "bg": "rgba(255,179,0,.15)",
+    "icon": "account_circle",
+    "color": "#E91E63",
+    "bg": "rgba(233,30,99,0.15)",
     "title": "High-Resolution Contact Avatars & Monograms",
     "sub": "Renders synced contact profile pictures with smooth squircle c…",
     "desc": "Renders synced contact profile pictures with smooth squircle clipping and smart fallback initials."
   },
   {
     "cat": "Synced Favourites & VIP Contact Manager",
-    "icon": "star",
-    "color": "#FFB300",
-    "bg": "rgba(255,179,0,.15)",
+    "icon": "phone_forwarded",
+    "color": "#4CAF50",
+    "bg": "rgba(76,175,80,0.15)",
     "title": "One-Click Direct Dialing",
     "sub": "Tap any favorite contact card to immediately place a phone cal…",
     "desc": "Tap any favorite contact card to immediately place a phone call through your mobile device."
   },
   {
     "cat": "Synced Favourites & VIP Contact Manager",
-    "icon": "star",
-    "color": "#FFB300",
-    "bg": "rgba(255,179,0,.15)",
+    "icon": "chat",
+    "color": "#2196F3",
+    "bg": "rgba(33,150,243,0.15)",
     "title": "Instant SMS Chat Shortcut",
     "sub": "Jump directly into an SMS conversation with any favorite conta…",
     "desc": "Jump directly into an SMS conversation with any favorite contact with a single tap."
@@ -3514,61 +3516,61 @@ const FEATURES=[
     "cat": "Synchronized Call Logs & History Management",
     "icon": "history",
     "color": "#607D8B",
-    "bg": "rgba(96,125,139,.15)",
+    "bg": "rgba(96,125,139,0.15)",
     "title": "Chronological Real-Time Call History",
     "sub": "Complete call logs synchronized from your phone with incoming,…",
     "desc": "Complete call logs synchronized from your phone with incoming, outgoing, and missed call entries."
   },
   {
     "cat": "Synchronized Call Logs & History Management",
-    "icon": "history",
-    "color": "#607D8B",
-    "bg": "rgba(96,125,139,.15)",
+    "icon": "filter_alt",
+    "color": "#FF9800",
+    "bg": "rgba(255,152,0,0.15)",
     "title": "Quick Call Filter Chips",
     "sub": "Instant header filters to view *All*, *Missed*, *Incoming*, or…",
     "desc": "Instant header filters to view *All*, *Missed*, *Incoming*, or *Outgoing* calls."
   },
   {
     "cat": "Synchronized Call Logs & History Management",
-    "icon": "history",
-    "color": "#607D8B",
-    "bg": "rgba(96,125,139,.15)",
+    "icon": "search",
+    "color": "#2196F3",
+    "bg": "rgba(33,150,243,0.15)",
     "title": "Instant Call Search Bar",
     "sub": "Search call history in real time by contact name, phone number…",
     "desc": "Search call history in real time by contact name, phone number, or timestamp."
   },
   {
     "cat": "Synchronized Call Logs & History Management",
-    "icon": "history",
-    "color": "#607D8B",
-    "bg": "rgba(96,125,139,.15)",
+    "icon": "timer",
+    "color": "#9C27B0",
+    "bg": "rgba(156,39,176,0.15)",
     "title": "Call Duration & Timestamp Details",
     "sub": "Displays exact call duration (minutes/seconds), relative time (e",
     "desc": "Displays exact call duration (minutes/seconds), relative time (e.g. \"2 hours ago\"), and formatted time."
   },
   {
     "cat": "Synchronized Call Logs & History Management",
-    "icon": "history",
-    "color": "#607D8B",
-    "bg": "rgba(96,125,139,.15)",
+    "icon": "sim_card",
+    "color": "#4CAF50",
+    "bg": "rgba(76,175,80,0.15)",
     "title": "Color-Coded SIM Slot Badges",
     "sub": "Displays SIM 1 and SIM 2 badges matching your custom SIM color…",
     "desc": "Displays SIM 1 and SIM 2 badges matching your custom SIM colors and labels configured on your phone."
   },
   {
     "cat": "Synchronized Call Logs & History Management",
-    "icon": "history",
-    "color": "#607D8B",
-    "bg": "rgba(96,125,139,.15)",
+    "icon": "call_made",
+    "color": "#00BCD4",
+    "bg": "rgba(0,188,212,0.15)",
     "title": "One-Click Callback Action",
     "sub": "Tap any call log entry or phone icon to instantly redial that …",
     "desc": "Tap any call log entry or phone icon to instantly redial that contact."
   },
   {
     "cat": "Synchronized Call Logs & History Management",
-    "icon": "history",
-    "color": "#607D8B",
-    "bg": "rgba(96,125,139,.15)",
+    "icon": "delete_sweep",
+    "color": "#F44336",
+    "bg": "rgba(244,67,54,0.15)",
     "title": "Call Log Entry Deletion",
     "sub": "Delete unwanted call log items directly from your PC with back…",
     "desc": "Delete unwanted call log items directly from your PC with background sync."
@@ -3577,160 +3579,160 @@ const FEATURES=[
     "cat": "Phone Contacts Directory & Contact Groups",
     "icon": "contacts",
     "color": "#009688",
-    "bg": "rgba(0,150,136,.15)",
+    "bg": "rgba(0,150,136,0.15)",
     "title": "Complete Phone Contacts List",
     "sub": "Full address book synchronized from your device with instant a…",
     "desc": "Full address book synchronized from your device with instant alphabetical browsing."
   },
   {
     "cat": "Phone Contacts Directory & Contact Groups",
-    "icon": "contacts",
-    "color": "#009688",
-    "bg": "rgba(0,150,136,.15)",
+    "icon": "person_search",
+    "color": "#2196F3",
+    "bg": "rgba(33,150,243,0.15)",
     "title": "Live As-You-Type Contact Search",
     "sub": "Instant contact matching across names, phone numbers, and notes",
     "desc": "Instant contact matching across names, phone numbers, and notes."
   },
   {
     "cat": "Phone Contacts Directory & Contact Groups",
-    "icon": "contacts",
-    "color": "#009688",
-    "bg": "rgba(0,150,136,.15)",
+    "icon": "groups",
+    "color": "#FF9800",
+    "bg": "rgba(255,152,0,0.15)",
     "title": "Contact Groups Integration",
     "sub": "Filter contacts by system and Google groups (*All*, *Family*, …",
     "desc": "Filter contacts by system and Google groups (*All*, *Family*, *Friends*, *Work*, or *Ungrouped*)."
   },
   {
     "cat": "Phone Contacts Directory & Contact Groups",
-    "icon": "contacts",
-    "color": "#009688",
-    "bg": "rgba(0,150,136,.15)",
+    "icon": "badge",
+    "color": "#9C27B0",
+    "bg": "rgba(156,39,176,0.15)",
     "title": "Rich Contact Details Drawer",
     "sub": "View multiple phone numbers (Mobile, Home, Work), emails, addr…",
     "desc": "View multiple phone numbers (Mobile, Home, Work), emails, addresses, accounts, and contact notes."
   },
   {
     "cat": "Phone Contacts Directory & Contact Groups",
-    "icon": "contacts",
-    "color": "#009688",
-    "bg": "rgba(0,150,136,.15)",
+    "icon": "person_add",
+    "color": "#4CAF50",
+    "bg": "rgba(76,175,80,0.15)",
     "title": "Create Contact Dialog",
     "sub": "Add new contacts with Name and Phone number directly from PC; …",
     "desc": "Add new contacts with Name and Phone number directly from PC; syncs instantly back to your Android device."
   },
   {
     "cat": "Phone Contacts Directory & Contact Groups",
-    "icon": "contacts",
-    "color": "#009688",
-    "bg": "rgba(0,150,136,.15)",
+    "icon": "photo_camera",
+    "color": "#E91E63",
+    "bg": "rgba(233,30,99,0.15)",
     "title": "Contact Avatar Photo Caching",
     "sub": "High-resolution contact photos are cached locally in desktop c…",
     "desc": "High-resolution contact photos are cached locally in desktop cache for instantaneous zero-lag loading."
   },
   {
     "cat": "Ever SMS Desktop Messaging Suite & OTP Engine",
-    "icon": "sms",
+    "icon": "textsms",
     "color": "#1E88E5",
-    "bg": "rgba(30,136,229,.15)",
+    "bg": "rgba(30,136,229,0.15)",
     "title": "Full Desktop SMS Conversations Client",
     "sub": "View, read, and search all SMS conversation threads synchroniz…",
     "desc": "View, read, and search all SMS conversation threads synchronized from your phone."
   },
   {
     "cat": "Ever SMS Desktop Messaging Suite & OTP Engine",
-    "icon": "sms",
-    "color": "#1E88E5",
-    "bg": "rgba(30,136,229,.15)",
+    "icon": "send",
+    "color": "#4CAF50",
+    "bg": "rgba(76,175,80,0.15)",
     "title": "Desktop Message Composer",
     "sub": "Type and send text messages via your mobile phone directly fro…",
     "desc": "Type and send text messages via your mobile phone directly from your computer keyboard."
   },
   {
     "cat": "Ever SMS Desktop Messaging Suite & OTP Engine",
-    "icon": "sms",
-    "color": "#1E88E5",
-    "bg": "rgba(30,136,229,.15)",
+    "icon": "category",
+    "color": "#9C27B0",
+    "bg": "rgba(156,39,176,0.15)",
     "title": "6 Smart SMS Category Tabs",
     "sub": "Filter conversations by *All*, *Favourites*, *Starred*, *Conta…",
     "desc": "Filter conversations by *All*, *Favourites*, *Starred*, *Contacts*, *Unknown*, and *OTP*."
   },
   {
     "cat": "Ever SMS Desktop Messaging Suite & OTP Engine",
-    "icon": "sms",
-    "color": "#1E88E5",
-    "bg": "rgba(30,136,229,.15)",
+    "icon": "password",
+    "color": "#FF9800",
+    "bg": "rgba(255,152,0,0.15)",
     "title": "Automated OTP Detection & Quick Copy",
     "sub": "Automatically detects One-Time Passwords (OTPs) and verificati…",
     "desc": "Automatically detects One-Time Passwords (OTPs) and verification codes with a dedicated \"Copy OTP\" action button."
   },
   {
     "cat": "Ever SMS Desktop Messaging Suite & OTP Engine",
-    "icon": "sms",
-    "color": "#1E88E5",
-    "bg": "rgba(30,136,229,.15)",
+    "icon": "push_pin",
+    "color": "#E91E63",
+    "bg": "rgba(233,30,99,0.15)",
     "title": "Pinned Chats & Starred Messages",
     "sub": "Pin important conversations to the top and star specific SMS m…",
     "desc": "Pin important conversations to the top and star specific SMS messages for rapid reference."
   },
   {
     "cat": "Ever SMS Desktop Messaging Suite & OTP Engine",
-    "icon": "sms",
-    "color": "#1E88E5",
-    "bg": "rgba(30,136,229,.15)",
+    "icon": "mark_email_read",
+    "color": "#00BCD4",
+    "bg": "rgba(0,188,212,0.15)",
     "title": "Mark as Read / Unread",
     "sub": "Toggle unread status for SMS conversation threads directly fro…",
     "desc": "Toggle unread status for SMS conversation threads directly from the desktop UI."
   },
   {
     "cat": "Ever SMS Desktop Messaging Suite & OTP Engine",
-    "icon": "sms",
-    "color": "#1E88E5",
-    "bg": "rgba(30,136,229,.15)",
+    "icon": "delete",
+    "color": "#F44336",
+    "bg": "rgba(244,67,54,0.15)",
     "title": "Delete Messages & Threads",
     "sub": "Remove individual messages or entire SMS conversation threads …",
     "desc": "Remove individual messages or entire SMS conversation threads with two-way sync."
   },
   {
     "cat": "Ever SMS Desktop Messaging Suite & OTP Engine",
-    "icon": "sms",
-    "color": "#1E88E5",
-    "bg": "rgba(30,136,229,.15)",
+    "icon": "add_comment",
+    "color": "#3F51B5",
+    "bg": "rgba(63,81,181,0.15)",
     "title": "New Conversation Composer",
     "sub": "Start a new message to any saved contact or typed phone number…",
     "desc": "Start a new message to any saved contact or typed phone number without touching your phone."
   },
   {
     "cat": "Synchronized Contact & Personal Notes",
-    "icon": "note_alt",
+    "icon": "description",
     "color": "#FB8C00",
-    "bg": "rgba(251,140,0,.15)",
+    "bg": "rgba(251,140,0,0.15)",
     "title": "Dedicated Desktop Notes Workspace",
     "sub": "Browse all contact notes and personal notebook entries created…",
     "desc": "Browse all contact notes and personal notebook entries created on your phone."
   },
   {
     "cat": "Synchronized Contact & Personal Notes",
-    "icon": "note_alt",
-    "color": "#FB8C00",
-    "bg": "rgba(251,140,0,.15)",
+    "icon": "edit_note",
+    "color": "#4CAF50",
+    "bg": "rgba(76,175,80,0.15)",
     "title": "Create & Edit Notes on Desktop",
     "sub": "Compose new notes or modify existing ones using your physical …",
     "desc": "Compose new notes or modify existing ones using your physical PC keyboard."
   },
   {
     "cat": "Synchronized Contact & Personal Notes",
-    "icon": "note_alt",
-    "color": "#FB8C00",
-    "bg": "rgba(251,140,0,.15)",
+    "icon": "manage_search",
+    "color": "#2196F3",
+    "bg": "rgba(33,150,243,0.15)",
     "title": "Full-Text Notes Search",
     "sub": "Instantly search through note titles, descriptions, and contac…",
     "desc": "Instantly search through note titles, descriptions, and contact associations."
   },
   {
     "cat": "Synchronized Contact & Personal Notes",
-    "icon": "note_alt",
-    "color": "#FB8C00",
-    "bg": "rgba(251,140,0,.15)",
+    "icon": "delete_forever",
+    "color": "#F44336",
+    "bg": "rgba(244,67,54,0.15)",
     "title": "Notes Deletion",
     "sub": "Remove obsolete notes directly from PC with synchronized delet…",
     "desc": "Remove obsolete notes directly from PC with synchronized deletion on the phone."
@@ -3739,115 +3741,115 @@ const FEATURES=[
     "cat": "Smart T9 Dialpad & Dual-SIM Call Placement",
     "icon": "dialpad",
     "color": "#43A047",
-    "bg": "rgba(67,160,71,.15)",
+    "bg": "rgba(67,160,71,0.15)",
     "title": "Slide-Up Smart Desktop T9 Dialpad",
     "sub": "Interactive numeric dialpad with responsive layout for quick d…",
     "desc": "Interactive numeric dialpad with responsive layout for quick digit dialing."
   },
   {
     "cat": "Smart T9 Dialpad & Dual-SIM Call Placement",
-    "icon": "dialpad",
-    "color": "#43A047",
-    "bg": "rgba(67,160,71,.15)",
+    "icon": "sim_card",
+    "color": "#00BCD4",
+    "bg": "rgba(0,188,212,0.15)",
     "title": "Dual SIM Call Placement Buttons",
     "sub": "Dedicated SIM 1 and SIM 2 call buttons with synchronized carri…",
     "desc": "Dedicated SIM 1 and SIM 2 call buttons with synchronized carrier names, numbers, and accent colors."
   },
   {
     "cat": "Smart T9 Dialpad & Dual-SIM Call Placement",
-    "icon": "dialpad",
-    "color": "#43A047",
-    "bg": "rgba(67,160,71,.15)",
+    "icon": "check_circle",
+    "color": "#FF9800",
+    "bg": "rgba(255,152,0,0.15)",
     "title": "Confirm Placing Call Dialog Support",
     "sub": "Optional confirmation sheet displaying contact photo, name, nu…",
     "desc": "Optional confirmation sheet displaying contact photo, name, number, and SIM details before placing calls."
   },
   {
     "cat": "Smart T9 Dialpad & Dual-SIM Call Placement",
-    "icon": "dialpad",
-    "color": "#43A047",
-    "bg": "rgba(67,160,71,.15)",
+    "icon": "keyboard",
+    "color": "#9C27B0",
+    "bg": "rgba(156,39,176,0.15)",
     "title": "Keyboard Number Dialing",
     "sub": "Type phone numbers directly using your PC's physical numeric k…",
     "desc": "Type phone numbers directly using your PC's physical numeric keypad or top row number keys."
   },
   {
     "cat": "Smart T9 Dialpad & Dual-SIM Call Placement",
-    "icon": "dialpad",
-    "color": "#43A047",
-    "bg": "rgba(67,160,71,.15)",
+    "icon": "phonelink_ring",
+    "color": "#E91E63",
+    "bg": "rgba(233,30,99,0.15)",
     "title": "Bluetooth RFCOMM Call Trigger with ADB Fallback",
     "sub": "Dispatches phone call placement via wireless Bluetooth RFCOMM …",
     "desc": "Dispatches phone call placement via wireless Bluetooth RFCOMM socket with automatic ADB fallback command."
   },
   {
     "cat": "System Audio Subsystem & Desktop Integration",
-    "icon": "settings_suggest",
+    "icon": "login",
     "color": "#8E24AA",
-    "bg": "rgba(142,36,170,.15)",
+    "bg": "rgba(142,36,170,0.15)",
     "title": "Autostart on Login",
     "sub": "Option to automatically launch Ever Dialer PC on system startu…",
     "desc": "Option to automatically launch Ever Dialer PC on system startup (Windows Registry / Linux `.config/autostart`)."
   },
   {
     "cat": "System Audio Subsystem & Desktop Integration",
-    "icon": "settings_suggest",
-    "color": "#8E24AA",
-    "bg": "rgba(142,36,170,.15)",
+    "icon": "system_update_alt",
+    "color": "#2196F3",
+    "bg": "rgba(33,150,243,0.15)",
     "title": "System Tray Background Operation",
     "sub": "Option to minimize to system tray on close instead of terminat…",
     "desc": "Option to minimize to system tray on close instead of terminating, keeping Bluetooth audio and sync active."
   },
   {
     "cat": "System Audio Subsystem & Desktop Integration",
-    "icon": "settings_suggest",
-    "color": "#8E24AA",
-    "bg": "rgba(142,36,170,.15)",
+    "icon": "power_settings_new",
+    "color": "#F44336",
+    "bg": "rgba(244,67,54,0.15)",
     "title": "Exit on Close Mode",
     "sub": "Option to terminate all background daemons and close the app c…",
     "desc": "Option to terminate all background daemons and close the app completely upon clicking the window close button."
   },
   {
     "cat": "System Audio Subsystem & Desktop Integration",
-    "icon": "settings_suggest",
-    "color": "#8E24AA",
-    "bg": "rgba(142,36,170,.15)",
+    "icon": "troubleshoot",
+    "color": "#009688",
+    "bg": "rgba(0,150,136,0.15)",
     "title": "Audio Sinks Diagnostic Tool",
     "sub": "Deep inspection of available system audio sinks, volume levels…",
     "desc": "Deep inspection of available system audio sinks, volume levels, mute states, and loopback endpoints."
   },
   {
     "cat": "Universal Linux & Windows Release Packaging",
-    "icon": "inventory_2",
-    "color": "#D81B60",
-    "bg": "rgba(216,27,96,.15)",
+    "icon": "code",
+    "color": "#FF9800",
+    "bg": "rgba(255,152,0,0.15)",
     "title": "Multi-Distro Linux Release Script (`app_release.sh`)",
     "sub": "Automated builder generating AppImage, DEB (Ubuntu/Debian), RP…",
     "desc": "Automated builder generating AppImage, DEB (Ubuntu/Debian), RPM (Fedora/RHEL), Arch PKGBUILD, and standalone tarballs."
   },
   {
     "cat": "Universal Linux & Windows Release Packaging",
-    "icon": "inventory_2",
-    "color": "#D81B60",
-    "bg": "rgba(216,27,96,.15)",
+    "icon": "desktop_windows",
+    "color": "#0078D7",
+    "bg": "rgba(0,120,215,0.15)",
     "title": "Automated Windows Release Script (`app_release_win.ps1`)",
     "sub": "Automated PowerShell release workflow compiling optimized rele…",
     "desc": "Automated PowerShell release workflow compiling optimized release binaries and packaging portable `.exe` archives."
   },
   {
     "cat": "Universal Linux & Windows Release Packaging",
-    "icon": "inventory_2",
-    "color": "#D81B60",
-    "bg": "rgba(216,27,96,.15)",
+    "icon": "archive",
+    "color": "#4CAF50",
+    "bg": "rgba(76,175,80,0.15)",
     "title": "Built-in Setup & Installer Wizard (`--installer` / `--setup`)",
     "sub": "Built-in guided installation screen to register desktop shortc…",
     "desc": "Built-in guided installation screen to register desktop shortcuts, start menu entries, and icons."
   },
   {
     "cat": "Universal Linux & Windows Release Packaging",
-    "icon": "inventory_2",
-    "color": "#D81B60",
-    "bg": "rgba(216,27,96,.15)",
+    "icon": "delete_outline",
+    "color": "#E91E63",
+    "bg": "rgba(233,30,99,0.15)",
     "title": "Native Uninstaller Integration (`uninstall.sh`)",
     "sub": "Complete uninstallation script removing desktop shortcuts, aut…",
     "desc": "Complete uninstallation script removing desktop shortcuts, autostart configs, and local cache cleanly."
@@ -4212,7 +4214,7 @@ function appendRevBatch(){
   chunk.forEach((r,i)=>area.insertAdjacentHTML('beforeend',reviewItemHTML(r,revRendered+i)));
   revRendered+=chunk.length;
   if(revRendered<revCurrentList.length){
-    area.insertAdjacentHTML('beforeend',`<div id="revLoadMore" style="padding:10px 16px 8px;"><button onclick="appendRevBatch()" style="width:100%;padding:10px;border-radius:10px;border:1px dashed var(--gold-border);background:var(--gold-dim);color:var(--gold);font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font);">Load ${Math.min(REV_BATCH,revCurrentList.length-revRendered)} more reviews</button></div>`);
+    area.insertAdjacentHTML('beforeend',`<div id="revLoadMore" style="padding:10px 16px 8px;"><button onclick="appendRevBatch()" style="width:100%;padding:10px;border-radius:10px;border:none;background:var(--gold-dim);color:var(--gold);font-size:13px;font-weight:600;cursor:pointer;font-family:var(--font);">Load ${Math.min(REV_BATCH,revCurrentList.length-revRendered)} more reviews</button></div>`);
   }
 }
 function renderHomeReviews(){
