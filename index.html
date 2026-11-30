@@ -1497,51 +1497,112 @@ nav a:hover,nav a.active{
 .donate-badge-bar{
   display:inline-flex;
   align-items:center;
-  gap:10px;
-  padding:6px 8px 6px 16px;
-  border-radius:var(--r-pill);
-  background:var(--gold-dim);
-  border:1px solid rgba(234,196,53,.25);
+  gap:12px;
+  padding:6px 18px 6px 12px;
+  border-radius:var(--r-pill, 9999px);
+  background:linear-gradient(135deg, rgba(234,196,53,.12) 0%, rgba(234,74,170,.08) 100%);
+  border:1px solid rgba(234,196,53,.32);
   margin-bottom:24px;
-  box-shadow:0 4px 16px rgba(0,0,0,.15);
+  box-shadow:0 4px 18px rgba(0,0,0,.15),0 0 18px rgba(234,196,53,.1);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  position:relative;
+  overflow:hidden;
+  transition:all .35s cubic-bezier(.34,1.4,.64,1);
   max-width:100%;
   flex-wrap:wrap;
   justify-content:center;
 }
-.donate-badge-bar .live-text{
-  font-size:12.5px;
+.donate-badge-bar::before{
+  content:'';
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:60%;
+  height:100%;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.14), transparent);
+  transform:skewX(-20deg);
+  animation:donateShimmer 5s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes donateShimmer{
+  0%,55%{ left:-100%; }
+  100%{ left:200%; }
+}
+.donate-badge-bar:hover{
+  transform:translateY(-2px) scale(1.02);
+  border-color:rgba(234,196,53,.55);
+  box-shadow:0 8px 24px rgba(0,0,0,.22),0 0 28px rgba(234,74,170,.22);
+}
+.donate-heart-beacon{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:radial-gradient(circle, rgba(234,74,170,.32) 0%, rgba(234,74,170,.1) 100%);
+  border:1.5px solid rgba(234,74,170,.5);
+  box-shadow:0 0 12px rgba(234,74,170,.4);
+  color:#ea4aaa;
+  flex-shrink:0;
+  animation:heartPulse 2.2s ease-in-out infinite;
+}
+.donate-heart-beacon svg.icon{
+  width:14px;
+  height:14px;
+  display:block;
+}
+@keyframes heartPulse{
+  0%,100%{ transform:scale(1); box-shadow:0 0 8px rgba(234,74,170,.3); }
+  14%{ transform:scale(1.22); box-shadow:0 0 16px rgba(234,74,170,.6); }
+  28%{ transform:scale(1); box-shadow:0 0 8px rgba(234,74,170,.3); }
+  42%{ transform:scale(1.14); box-shadow:0 0 14px rgba(234,74,170,.5); }
+}
+.donate-badge-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:13px;
   font-weight:700;
   color:var(--gold);
   letter-spacing:.02em;
   display:inline-flex;
   align-items:center;
-  gap:8px;
 }
-.donate-badge-bar .badge-tag{
+.donate-badge-pill{
   display:inline-flex;
   align-items:center;
-  gap:6px;
-  padding:4px 12px;
-  border-radius:var(--r-pill);
-  background:rgba(234,196,53,.22);
-  color:var(--text1);
+  gap:5px;
+  padding:3px 11px;
+  border-radius:var(--r-pill, 9999px);
+  background:rgba(234,196,53,.18);
+  border:1px solid rgba(234,196,53,.3);
+  color:var(--text, #fff);
   font-size:11px;
-  font-weight:800;
-  letter-spacing:.08em;
-  text-transform:uppercase;
+  font-weight:700;
+  letter-spacing:.03em;
 }
-.donate-badge-bar .badge-tag svg.icon{
-  width:12px;
-  height:12px;
-  color:#EA4335;
+.donate-sparkle{
+  color:var(--gold);
+  font-size:11px;
 }
 :root[data-theme="light"] .donate-badge-bar{
-  background:rgba(180,135,0,.12);
-  border-color:rgba(180,135,0,.25);
+  background:linear-gradient(135deg, rgba(180,135,0,.12) 0%, rgba(219,39,119,.08) 100%);
+  border-color:rgba(180,135,0,.35);
+  box-shadow:0 4px 16px rgba(180,135,0,.15);
 }
-:root[data-theme="light"] .donate-badge-bar .badge-tag{
-  background:rgba(180,135,0,.18);
-  color:#1c1700;
+:root[data-theme="light"] .donate-heart-beacon{
+  background:radial-gradient(circle, rgba(219,39,119,.25) 0%, rgba(219,39,119,.08) 100%);
+  border-color:rgba(219,39,119,.45);
+  box-shadow:0 0 12px rgba(219,39,119,.3);
+  color:#be185d;
+}
+:root[data-theme="light"] .donate-badge-title{
+  color:#855e00;
+}
+:root[data-theme="light"] .donate-badge-pill{
+  background:rgba(180,135,0,.16);
+  border-color:rgba(180,135,0,.3);
+  color:#423000;
 }
 .donate-card h2{
   font-family:'Space Grotesk',sans-serif;
@@ -3356,6 +3417,9 @@ footer span{color:var(--gold)}
   scroll-snap-align:start;
   transition:transform .35s var(--spring),box-shadow .35s var(--ease);
 }
+.app-ss-img.landscape{
+  aspect-ratio:16/10;
+}
 .app-ss-img:hover{
   transform:scale(1.05) translateY(-3px);
   box-shadow:0 16px 36px var(--sh-75),0 0 20px var(--gold-glow);
@@ -4903,14 +4967,14 @@ footer span{color:var(--gold)}
   </div>
   <div class="showcase-grid">
 
-    <!-- 1. Ever Dialer -->
+    <!-- 1. Ever Dialer SMS -->
     <a class="app-showcase-card rv-left d1 scroll-fx" href="https://hariprabhu.com/Ever-Dialer" target="_blank" rel="noopener noreferrer">
       <div class="app-sc-header">
         <div class="app-sc-title-group">
-          <img class="app-sc-icon" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Assets/Banner%20and%20Icon/Ever%20Dialer%20icon.png" alt="Ever Dialer"/>
+          <img class="app-sc-icon" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Assets/Banner%20and%20Icon/Ever%20Dialer%20icon.png" alt="Ever Dialer SMS"/>
           <div>
-            <div class="app-sc-name">Ever Dialer</div>
-            <div class="app-sc-subtitle">Open-Source Google Dialer Replacement</div>
+            <div class="app-sc-name">Ever Dialer SMS</div>
+            <div class="app-sc-subtitle">Open-Source Google Dialer &amp; SMS Replacement</div>
           </div>
         </div>
         <div class="app-sc-badge-col">
@@ -4923,20 +4987,54 @@ footer span{color:var(--gold)}
         <span class="app-mini-chip">Dynamic Colors</span>
       </div>
       <div class="ss-scroll-strip" title="Drag or scroll to view screenshots">
-        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Screenshots/1.png" alt="Ever Dialer Screenshot 1" loading="lazy"/>
-        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Screenshots/2.png" alt="Ever Dialer Screenshot 2" loading="lazy"/>
-        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Screenshots/3.png" alt="Ever Dialer Screenshot 3" loading="lazy"/>
-        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Screenshots/4.png" alt="Ever Dialer Screenshot 4" loading="lazy"/>
-        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Screenshots/5.png" alt="Ever Dialer Screenshot 5" loading="lazy"/>
+        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Screenshots/1.png" alt="Ever Dialer SMS Screenshot 1" loading="lazy"/>
+        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Screenshots/2.png" alt="Ever Dialer SMS Screenshot 2" loading="lazy"/>
+        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Screenshots/3.png" alt="Ever Dialer SMS Screenshot 3" loading="lazy"/>
+        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Screenshots/4.png" alt="Ever Dialer SMS Screenshot 4" loading="lazy"/>
+        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Screenshots/5.png" alt="Ever Dialer SMS Screenshot 5" loading="lazy"/>
       </div>
       <div class="app-sc-footer">
-        <span class="app-sc-desc">Fluid Material You dialer with in-call popup notes and adaptive Android theming.</span>
+        <span class="app-sc-desc">Fluid Material You dialer and SMS client with in-call popup notes and adaptive Android theming.</span>
         <span class="app-sc-cta-btn">Explore App <svg class="icon"><use href="#ico-arrow-ne"/></svg></span>
       </div>
     </a>
 
-    <!-- 2. Ever Haptics -->
-    <a class="app-showcase-card rv-right d2 scroll-fx" href="https://hariprabhu.com/Ever-Haptics" target="_blank" rel="noopener noreferrer">
+    <!-- 2. Ever Dialer PC -->
+    <a class="app-showcase-card rv-right d2 scroll-fx" href="https://hariprabhu.com/Ever-Dialer-PC" target="_blank" rel="noopener noreferrer">
+      <div class="app-sc-header">
+        <div class="app-sc-title-group">
+          <img class="app-sc-icon" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer%20PC/Assets/Ever%20Dialer%20PC%20icon.png" alt="Ever Dialer PC"/>
+          <div>
+            <div class="app-sc-name">Ever Dialer PC</div>
+            <div class="app-sc-subtitle">Native Desktop Companion for Windows &amp; Linux</div>
+          </div>
+        </div>
+        <div class="app-sc-badge-col">
+          <span class="app-sc-num">#02 Flagship</span>
+        </div>
+      </div>
+      <div class="app-mini-chips">
+        <span class="app-mini-chip">Windows &amp; Linux</span>
+        <span class="app-mini-chip">Bluetooth Sync</span>
+        <span class="app-mini-chip">A2DP Audio Sink</span>
+      </div>
+      <div class="ss-scroll-strip" title="Drag or scroll to view screenshots">
+        <img class="app-ss-img landscape" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer%20PC/Screenshots/1.jpg" alt="Ever Dialer PC Screenshot 1" loading="lazy"/>
+        <img class="app-ss-img landscape" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer%20PC/Screenshots/2.jpg" alt="Ever Dialer PC Screenshot 2" loading="lazy"/>
+        <img class="app-ss-img landscape" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer%20PC/Screenshots/3.jpg" alt="Ever Dialer PC Screenshot 3" loading="lazy"/>
+        <img class="app-ss-img landscape" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer%20PC/Screenshots/4.jpg" alt="Ever Dialer PC Screenshot 4" loading="lazy"/>
+        <img class="app-ss-img landscape" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer%20PC/Screenshots/5.png" alt="Ever Dialer PC Screenshot 5" loading="lazy"/>
+        <img class="app-ss-img landscape" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer%20PC/Screenshots/6.png" alt="Ever Dialer PC Screenshot 6" loading="lazy"/>
+        <img class="app-ss-img landscape" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer%20PC/Screenshots/7.png" alt="Ever Dialer PC Screenshot 7" loading="lazy"/>
+      </div>
+      <div class="app-sc-footer">
+        <span class="app-sc-desc">Desktop companion syncing contacts, SMS, call logs, live telemetry, and wireless A2DP audio speaker.</span>
+        <span class="app-sc-cta-btn">Explore App <svg class="icon"><use href="#ico-arrow-ne"/></svg></span>
+      </div>
+    </a>
+
+    <!-- 3. Ever Haptics -->
+    <a class="app-showcase-card rv-left d3 scroll-fx" href="https://hariprabhu.com/Ever-Haptics" target="_blank" rel="noopener noreferrer">
       <div class="app-sc-header">
         <div class="app-sc-title-group">
           <img class="app-sc-icon" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Haptics/Assets/Ever%20Haptics%20Icon.png" alt="Ever Haptics"/>
@@ -4946,7 +5044,7 @@ footer span{color:var(--gold)}
           </div>
         </div>
         <div class="app-sc-badge-col">
-          <span class="app-sc-num">#02 Flagship</span>
+          <span class="app-sc-num">#03 Flagship</span>
         </div>
       </div>
       <div class="app-mini-chips">
@@ -4967,8 +5065,8 @@ footer span{color:var(--gold)}
       </div>
     </a>
 
-    <!-- 3. Ever Call Recorder -->
-    <a class="app-showcase-card rv-left d3 scroll-fx" href="https://hariprabhu.com/Ever-Call-Recorder" target="_blank" rel="noopener noreferrer">
+    <!-- 4. Ever Call Recorder -->
+    <a class="app-showcase-card rv-right d4 scroll-fx" href="https://hariprabhu.com/Ever-Call-Recorder" target="_blank" rel="noopener noreferrer">
       <div class="app-sc-header">
         <div class="app-sc-title-group">
           <img class="app-sc-icon" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Call%20Recorder/Assets/Ever%20Call%20Recorder%20icon.png" alt="Ever Call Recorder"/>
@@ -4978,7 +5076,7 @@ footer span{color:var(--gold)}
           </div>
         </div>
         <div class="app-sc-badge-col">
-          <span class="app-sc-num">#03 Flagship</span>
+          <span class="app-sc-num">#04 Flagship</span>
         </div>
       </div>
       <div class="app-mini-chips">
@@ -4999,8 +5097,8 @@ footer span{color:var(--gold)}
       </div>
     </a>
 
-    <!-- 4. Ever Wall -->
-    <a class="app-showcase-card rv-right d4 scroll-fx" href="https://hariprabhu.com/Ever-Wall/" target="_blank" rel="noopener noreferrer">
+    <!-- 5. Ever Wall -->
+    <a class="app-showcase-card rv-left d5 scroll-fx" href="https://hariprabhu.com/Ever-Wall/" target="_blank" rel="noopener noreferrer">
       <div class="app-sc-header">
         <div class="app-sc-title-group">
           <img class="app-sc-icon" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Wall/Assets/Ever%20Wall%20App%20Icon.png" alt="Ever Wall"/>
@@ -5010,7 +5108,7 @@ footer span{color:var(--gold)}
           </div>
         </div>
         <div class="app-sc-badge-col">
-          <span class="app-sc-num">#04 Flagship</span>
+          <span class="app-sc-num">#05 Flagship</span>
         </div>
       </div>
       <div class="app-mini-chips">
@@ -5054,7 +5152,7 @@ footer span{color:var(--gold)}
           </div>
           <div class="about-stat-row">
             <div class="about-stat">
-              <div class="about-stat-n" data-count="5" data-suffix="">0</div>
+              <div class="about-stat-n" data-count="6" data-suffix="">0</div>
               <div class="about-stat-l">Apps</div>
             </div>
             <div class="about-stat">
@@ -5108,14 +5206,14 @@ footer span{color:var(--gold)}
     </div>
     <div class="projects-grid">
 
-      <!-- Ever Dialer -->
+      <!-- Ever Dialer SMS -->
       <a href="https://hariprabhu.com/Ever-Dialer" target="_blank" class="proj rv-left d1" data-app="dialer">
         <div class="banner-wrap">
-          <img class="proj-banner" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Assets/Banner%20and%20Icon/Ever%20Dialer%20Banner.png" alt="Banner"/>
+          <img class="proj-banner" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Assets/Banner%20and%20Icon/Ever%20Dialer%20Banner.png" alt="Ever Dialer SMS Banner"/>
           <div class="banner-fade"></div>
         </div>
         <div class="proj-body">
-          <p class="proj-desc">The best open-source Google Dialer replacement. Material You, dynamic colors, contact notes, and a quick-note popup right during your calls — aesthetic and functional.</p>
+          <p class="proj-desc">The best open-source Google Dialer &amp; SMS replacement. Material You, dynamic colors, contact notes, and a quick-note popup right during your calls — aesthetic and functional.</p>
           <div class="proj-foot">
             <div class="tags">
               <span class="tag">Material You</span>
@@ -5127,8 +5225,27 @@ footer span{color:var(--gold)}
         </div>
       </a>
 
+      <!-- Ever Dialer PC -->
+      <a href="https://hariprabhu.com/Ever-Dialer-PC" target="_blank" class="proj rv-right d2" data-app="dialer-pc">
+        <div class="banner-wrap">
+          <img class="proj-banner" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer%20PC/Assets/Ever%20Dialer%20PC%20Banner.png" alt="Ever Dialer PC Banner"/>
+          <div class="banner-fade"></div>
+        </div>
+        <div class="proj-body">
+          <p class="proj-desc">Native desktop companion for Windows 10/11 &amp; Linux. Wireless Bluetooth sync for contacts, SMS messaging, call logs, live telemetry, and wireless A2DP audio sink streaming.</p>
+          <div class="proj-foot">
+            <div class="tags">
+              <span class="tag">Flutter</span>
+              <span class="tag">Windows &amp; Linux</span>
+              <span class="tag">Bluetooth</span>
+            </div>
+            <div class="proj-arr"><svg class="icon"><use href="#ico-arrow-ne"/></svg></div>
+          </div>
+        </div>
+      </a>
+
       <!-- Ever Call Recorder -->
-      <a href="https://hariprabhu.com/Ever-Call-Recorder" target="_blank" class="proj rv-right d2" data-app="recorder">
+      <a href="https://hariprabhu.com/Ever-Call-Recorder" target="_blank" class="proj rv-left d3" data-app="recorder">
         <div class="banner-wrap">
           <img class="proj-banner" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Call%20Recorder/Assets/Ever%20Call%20Recorder%20Banner.png" alt="Banner"/>
           <div class="banner-fade"></div>
@@ -5147,7 +5264,7 @@ footer span{color:var(--gold)}
       </a>
 
       <!-- Ever Haptics -->
-      <a href="https://hariprabhu.com/Ever-Haptics" target="_blank" class="proj rv-left d3" data-app="haptics">
+      <a href="https://hariprabhu.com/Ever-Haptics" target="_blank" class="proj rv-right d4" data-app="haptics">
         <div class="banner-wrap">
           <img class="proj-banner" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Haptics/Assets/Ever%20Haptics%20Banner.png" alt="Banner"/>
           <div class="banner-fade"></div>
@@ -5166,7 +5283,7 @@ footer span{color:var(--gold)}
       </a>
 
       <!-- Ever Wall -->
-      <a href="https://hariprabhu.com/Ever-Wall/" target="_blank" class="proj rv-right d4" data-app="wall">
+      <a href="https://hariprabhu.com/Ever-Wall/" target="_blank" class="proj rv-left d5" data-app="wall">
         <div class="banner-wrap">
           <img class="proj-banner" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Wall/Assets/Ever%20Wall%20Banner.png" alt="Banner"/>
           <div class="banner-fade"></div>
@@ -5185,7 +5302,7 @@ footer span{color:var(--gold)}
       </a>
 
       <!-- Everlasting Android Tweak -->
-      <a href="https://hariprabhu.com/Everlasting-Android-Tweak" target="_blank" class="proj rv-left d5" data-app="eat">
+      <a href="https://hariprabhu.com/Everlasting-Android-Tweak" target="_blank" class="proj rv-right d6" data-app="eat">
         <div class="banner-wrap">
           <img class="proj-banner" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Everlasting%20Android%20Tweak/Assets/Everlasting%20Android%20Tweak%20Banner.png" alt="Banner"/>
           <div class="banner-fade"></div>
@@ -5588,12 +5705,7 @@ footer span{color:var(--gold)}
 <section class="section" id="donate" style="padding-top:0">
   <div class="wrap">
     <div class="donate-card rv-scale">
-      <div class="donate-badge-bar">
-        <span class="pulse-beacon"></span>
-        <span class="live-text">Support Independent Open Source</span>
-        <span class="badge-tag"><svg class="icon"><use href="#ico-heart"/></svg> Donate &amp; Support</span>
-      </div>
-      <h2>Fuel the Craft</h2>
+      <h2>Fuel the craft and support by donation</h2>
       <p class="donate-sub">If you love my open-source apps, developer tools, or customizations, consider sponsoring via GitHub Sponsors, donating via UPI / BHIM, or supporting via Buy Me a Coffee to support continuous development.</p>
 
       <div class="donate-grid">
@@ -5640,7 +5752,7 @@ footer span{color:var(--gold)}
           </div>
 
           <div class="upi-qr-wrapper">
-            <img src="bhim_upi_qr.png" alt="UPI QR Code - 8446443108@upi" class="upi-qr-img" width="196" height="196" loading="lazy" />
+            <img src="bhim_upi_qr.png" alt="UPI QR Code - 8446443108@upi" class="upi-qr-img" width="196" height="196" loading="lazy" onerror="this.onerror=null; this.src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&amp;data=upi%3A%2F%2Fpay%3Fpa%3D8446443108%40upi%26pn%3DHari%2BPrabhu%26cu%3DINR';" />
           </div>
 
           <div class="donate-actions-grid">
