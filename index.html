@@ -5806,6 +5806,9 @@ footer span{color:var(--gold)}
   }
   .mtn-group,
   .sky-cloud,
+  .sky-celestial{
+    will-change:transform;
+  }
   .fuji-smoke-container,
   .smoke-puff{
     will-change:auto;
@@ -5912,7 +5915,7 @@ footer span{color:var(--gold)}
   :root[data-bg-scene="river"] #river-layer-far,
   :root[data-bg-scene="river"] #river-layer-mid,
   :root[data-bg-scene="river"] #river-layer-fore{
-    will-change:auto;
+    will-change:transform;
   }
   .section{
     padding:40px 0;
@@ -11203,6 +11206,8 @@ if(!window.matchMedia('(hover:none)').matches){
 
   let mouseX = 0.5, mouseY = 0.5;
   let curMX = 0.5, curMY = 0.5;
+  let velMX = 0, velMY = 0;
+  let sensorActive = false;
 
   let planePos = { x: -220, speed: 0.22, baseY: 7 };
 
@@ -11213,11 +11218,177 @@ if(!window.matchMedia('(hover:none)').matches){
     baseY: parseFloat(c.dataset.baseY) || (8 + i * 6)
   }));
 
-  if(!window.matchMedia('(hover:none)').matches){
+  if(!isTouchOnly){
     window.addEventListener('mousemove', e => {
       mouseX = e.clientX / window.innerWidth;
       mouseY = e.clientY / window.innerHeight;
     }, { passive: true });
+  } else if('DeviceOrientationEvent' in window || 'RelativeOrientationSensor' in window){
+    // High-FPS smooth, slow critically-damped sensor pipeline for any display refresh rate (60–240Hz+)
+    const RAD2DEG = 180 / Math.PI;
+    let baseTiltX = null;
+    let baseTiltY = null;
+    let baseQuat = null;
+    let lastOriTime = performance.now();
+    let lastQuatTime = performance.now();
+    let useGenericSensor = false;
+
+    function angleDelta(deg, base){
+      return ((deg - base + 540) % 360) - 180;
+    }
+
+    function setTiltTarget(relX, relY){
+      const normX = Math.max(-1, Math.min(1, relX / 22));
+      const normY = Math.max(-1, Math.min(1, relY / 22));
+      mouseX = 0.5 + normX * 0.24;
+      mouseY = 0.5 + normY * 0.25;
+      sensorActive = true;
+    }
+
+    function onDeviceOrientation(e){
+      if(useGenericSensor || document.hidden || e.beta == null || e.gamma == null) return;
+
+      const now = performance.now();
+      const sDt = Math.min(Math.max((now - lastOriTime) / 1000, 0.001), 0.25);
+      lastOriTime = now;
+
+      const orient = (window.screen && window.screen.orientation && typeof window.screen.orientation.angle === 'number')
+        ? window.screen.orientation.angle
+        : (typeof window.orientation === 'number' ? window.orientation : 0);
+
+      let rawX = e.gamma;
+      let rawY = e.beta;
+      if(orient === 90){
+        rawX = e.beta;
+        rawY = -e.gamma;
+      } else if(orient === -90 || orient === 270){
+        rawX = -e.beta;
+        rawY = e.gamma;
+      } else if(orient === 180){
+        rawX = -e.gamma;
+        rawY = -e.beta;
+      }
+
+      if(baseTiltX === null || baseTiltY === null){
+        baseTiltX = rawX;
+        baseTiltY = rawY;
+        sensorActive = true;
+        return;
+      }
+
+      const relX = angleDelta(rawX, baseTiltX);
+      const relY = angleDelta(rawY, baseTiltY);
+
+      // Rate-independent posture drift centering so holding angle feels natural at any sensor rate
+      const drift = 1 - Math.exp(-0.22 * sDt);
+      if(Math.abs(relX) < 35) baseTiltX += relX * drift;
+      if(Math.abs(relY) < 35) baseTiltY += relY * drift;
+
+      setTiltTarget(relX, relY);
+    }
+
+    function resetTiltCalibration(){
+      baseTiltX = null;
+      baseTiltY = null;
+      baseQuat = null;
+      mouseX = 0.5;
+      mouseY = 0.5;
+    }
+
+    function startGenericSensor(){
+      if(!('RelativeOrientationSensor' in window)) return;
+      let sensor = null;
+      try {
+        sensor = new RelativeOrientationSensor({ frequency: 120, referenceFrame: 'screen' });
+      } catch(e1) {
+        try {
+          sensor = new RelativeOrientationSensor({ frequency: 60, referenceFrame: 'screen' });
+        } catch(e2) {
+          return;
+        }
+      }
+
+      sensor.addEventListener('reading', () => {
+        const q = sensor.quaternion;
+        if(document.hidden || !q || q.length < 4) return;
+        useGenericSensor = true;
+
+        const now = performance.now();
+        const sDt = Math.min(Math.max((now - lastQuatTime) / 1000, 0.001), 0.25);
+        lastQuatTime = now;
+
+        let qx = q[0], qy = q[1], qz = q[2], qw = q[3];
+        if(!baseQuat){
+          baseQuat = [qx, qy, qz, qw];
+          sensorActive = true;
+          return;
+        }
+
+        // Shortest-path quaternion alignment against baseline
+        const dot = baseQuat[0]*qx + baseQuat[1]*qy + baseQuat[2]*qz + baseQuat[3]*qw;
+        if(dot < 0){ qx = -qx; qy = -qy; qz = -qz; qw = -qw; }
+
+        // Screen-local relative rotation dq = conj(baseQuat) * q
+        const bx = -baseQuat[0], by = -baseQuat[1], bz = -baseQuat[2], bw = baseQuat[3];
+        let dqw = bw*qw - bx*qx - by*qy - bz*qz;
+        let dqx = bw*qx + bx*qw + by*qz - bz*qy;
+        let dqy = bw*qy - bx*qz + by*qw + bz*qx;
+        if(dqw < 0){ dqx = -dqx; dqy = -dqy; dqw = -dqw; }
+
+        const relX = 2 * Math.atan2(dqy, dqw) * RAD2DEG;
+        const relY = 2 * Math.atan2(dqx, dqw) * RAD2DEG;
+
+        if(Math.abs(relX) < 35 && Math.abs(relY) < 35){
+          const drift = 1 - Math.exp(-0.22 * sDt);
+          const nx = baseQuat[0] + (qx - baseQuat[0]) * drift;
+          const ny = baseQuat[1] + (qy - baseQuat[1]) * drift;
+          const nz = baseQuat[2] + (qz - baseQuat[2]) * drift;
+          const nw = baseQuat[3] + (qw - baseQuat[3]) * drift;
+          const len = Math.hypot(nx, ny, nz, nw) || 1;
+          baseQuat[0] = nx / len;
+          baseQuat[1] = ny / len;
+          baseQuat[2] = nz / len;
+          baseQuat[3] = nw / len;
+        }
+
+        setTiltTarget(relX, relY);
+      });
+
+      sensor.addEventListener('error', () => {
+        useGenericSensor = false;
+      });
+
+      try { sensor.start(); } catch(err) { useGenericSensor = false; }
+    }
+
+    function bindMobileSensor(){
+      window.addEventListener('deviceorientation', onDeviceOrientation, { passive: true });
+      window.addEventListener('orientationchange', resetTiltCalibration, { passive: true });
+      document.addEventListener('visibilitychange', () => {
+        if(!document.hidden) resetTiltCalibration();
+      });
+      startGenericSensor();
+    }
+
+    if('DeviceOrientationEvent' in window && typeof DeviceOrientationEvent.requestPermission === 'function'){
+      // iOS 13+ requires sensor permission inside a user tap/click gesture
+      let iosAsked = false;
+      const requestIosSensor = () => {
+        if(iosAsked) return;
+        iosAsked = true;
+        window.removeEventListener('touchend', requestIosSensor);
+        window.removeEventListener('click', requestIosSensor);
+        try {
+          DeviceOrientationEvent.requestPermission().then(state => {
+            if(state === 'granted') bindMobileSensor();
+          }).catch(() => {});
+        } catch(err) {}
+      };
+      window.addEventListener('touchend', requestIosSensor, { passive: true });
+      window.addEventListener('click', requestIosSensor, { passive: true });
+    } else {
+      try { bindMobileSensor(); } catch(err) {}
+    }
   }
 
   let lastTime = performance.now();
@@ -11273,7 +11444,7 @@ if(!window.matchMedia('(hover:none)').matches){
       masterRafId = null;
       return;
     }
-    const dt = Math.min((now - lastTime) / 1000, 0.1);
+    const dt = Math.min(Math.max((now - lastTime) / 1000, 0.0005), 0.1);
     lastTime = now;
 
     const scrollY = window.scrollY;
@@ -11286,15 +11457,6 @@ if(!window.matchMedia('(hover:none)').matches){
       progressBar.style.width = ((scrollY / maxScroll) * 100) + '%';
     }
 
-    if(!isTouchOnly){
-      if(Math.abs(mouseX - curMX) < 0.0002) curMX = mouseX;
-      else curMX += (mouseX - curMX) * 0.09;
-      if(Math.abs(mouseY - curMY) < 0.0002) curMY = mouseY;
-      else curMY += (mouseY - curMY) * 0.09;
-    }
-
-    const dx = (curMX - 0.5);
-    const dy = (curMY - 0.5);
     const activeScene = document.documentElement.getAttribute('data-bg-scene') || 'default';
     if(activeScene !== prevAnimScene){
       prevAnimScene = activeScene;
@@ -11304,6 +11466,44 @@ if(!window.matchMedia('(hover:none)').matches){
     const runAmbient = !isMobilePerf || ambientDt >= 0.032;
     const stepDt = runAmbient ? ambientDt : 0;
     if(runAmbient) ambientDt = 0;
+
+    // Tilt/cursor smoothing at uncapped display refresh rate (60/90/120/144/240Hz+)
+    if(!isTouchOnly || sensorActive){
+      if(isTouchOnly){
+        // Analytical critically-damped spring (dt-invariant across all refresh rates)
+        // omega = 4.2 rad/s delivers a slow, liquid glide that bridges low-Hz sensor ticks
+        const omega = 4.2;
+        const exp = Math.exp(-omega * dt);
+
+        const ox = curMX - mouseX;
+        const tx = (velMX + omega * ox) * dt;
+        curMX = mouseX + (ox + tx) * exp;
+        velMX = (velMX - tx * omega) * exp;
+
+        const oy = curMY - mouseY;
+        const ty = (velMY + omega * oy) * dt;
+        curMY = mouseY + (oy + ty) * exp;
+        velMY = (velMY - ty * omega) * exp;
+
+        if(Math.abs(mouseX - curMX) < 0.00001 && Math.abs(velMX) < 0.00005){
+          curMX = mouseX;
+          velMX = 0;
+        }
+        if(Math.abs(mouseY - curMY) < 0.00001 && Math.abs(velMY) < 0.00005){
+          curMY = mouseY;
+          velMY = 0;
+        }
+      } else {
+        const follow = 1 - Math.exp(-8.0 * dt);
+        if(Math.abs(mouseX - curMX) < 0.00005) curMX = mouseX;
+        else curMX += (mouseX - curMX) * follow;
+        if(Math.abs(mouseY - curMY) < 0.00005) curMY = mouseY;
+        else curMY += (mouseY - curMY) * follow;
+      }
+    }
+
+    const dx = (curMX - 0.5);
+    const dy = (curMY - 0.5);
 
     const parChanged = (dx !== lastParX || dy !== lastParY || scrollY !== lastScrollPar || activeScene !== lastParScene);
     if(parChanged){
@@ -11344,12 +11544,12 @@ if(!window.matchMedia('(hover:none)').matches){
         plane.style.transform = `translate3d(${renderPlaneX}px, ${renderPlaneY}px, 0)`;
       }
 
-      // 5. Sky Clouds Drift (Skip hidden cloud-4/5 on mobile; preserve scroll parallax responsiveness)
-      if(parChanged || runAmbient){
+      // 5. Sky Clouds Drift (Full-FPS GPU translate3d; skip hidden cloud-4/5 on mobile)
+      if(parChanged || dt > 0){
         for(let i = 0; i < cloudData.length; i++){
           if(compactMobile && i >= 3) continue;
           const cd = cloudData[i];
-          if(stepDt > 0) cd.x += cd.speed * 22 * stepDt;
+          if(dt > 0) cd.x += cd.speed * 22 * dt;
           const cDepth = 0.85 + (i % 3) * 0.6;
           const totalX = cd.x % (winW + 380);
           const renderX = totalX - 290 + (dx * 65 * cDepth);
