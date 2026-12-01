@@ -1803,7 +1803,6 @@ nav a:hover,nav a.active{
   opacity:var(--pfp-blur-op);
   z-index:0;
   transform:translateZ(0);
-  transition:background-image .75s cubic-bezier(.2,0,0,1);
 }
 .hero-pfp-frame{
   position:relative;
@@ -1818,6 +1817,7 @@ nav a:hover,nav a.active{
   height:100%;
   object-fit:cover;
   display:block;
+  will-change:opacity;
   transition:opacity .75s cubic-bezier(.2,0,0,1);
 }
 .hero-pfp-layer-a{
@@ -9751,7 +9751,7 @@ footer span{color:var(--gold)}
           </div>
         </a>
       </div>
-      <script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="hariprabhu" data-description="Support me on Buy me a coffee!" data-message="" data-color="#FFDD00" data-position="Right" data-x_margin="18" data-y_margin="18"></script>
+      <script data-name="BMC-Widget" data-cfasync="false" defer src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="hariprabhu" data-description="Support me on Buy me a coffee!" data-message="" data-color="#FFDD00" data-position="Right" data-x_margin="18" data-y_margin="18"></script>
     </div>
   </div>
 </section>
@@ -10713,6 +10713,19 @@ if(!window.matchMedia('(hover:none)').matches){
         const root = document.documentElement;
         const explicit = root.getAttribute('data-theme');
         const isDark = explicit === 'dark' || (!explicit && !window.matchMedia('(prefers-color-scheme: light)').matches);
+        const renderBmcQr = () => {
+          if (bmcQrEl) {
+            bmcQrEl.innerHTML = '';
+            new QRCode(bmcQrEl, {
+              text: "https://buymeacoffee.com/hariprabhu",
+              width: 240,
+              height: 240,
+              colorDark: isDark ? "#FFD21C" : "#6e5200",
+              colorLight: "rgba(0,0,0,0)",
+              correctLevel: QRCode.CorrectLevel.H
+            });
+          }
+        };
         if (ghQrEl) {
           ghQrEl.innerHTML = '';
           new QRCode(ghQrEl, {
@@ -10723,17 +10736,9 @@ if(!window.matchMedia('(hover:none)').matches){
             colorLight: "rgba(0,0,0,0)",
             correctLevel: QRCode.CorrectLevel.H
           });
-        }
-        if (bmcQrEl) {
-          bmcQrEl.innerHTML = '';
-          new QRCode(bmcQrEl, {
-            text: "https://buymeacoffee.com/hariprabhu",
-            width: 240,
-            height: 240,
-            colorDark: isDark ? "#FFD21C" : "#6e5200",
-            colorLight: "rgba(0,0,0,0)",
-            correctLevel: QRCode.CorrectLevel.H
-          });
+          requestAnimationFrame(renderBmcQr);
+        } else {
+          renderBmcQr();
         }
       } else {
         setTimeout(initDonateQrs, 120);
@@ -10744,12 +10749,15 @@ if(!window.matchMedia('(hover:none)').matches){
       const qrIo = new IntersectionObserver((entries) => {
         if (entries.some(e => e.isIntersecting)) {
           qrIo.disconnect();
-          initDonateQrs();
+          requestAnimationFrame(initDonateQrs);
         }
       }, { rootMargin: '500px 0px' });
       qrIo.observe(donateSec);
     } else {
-      window.addEventListener('load', () => setTimeout(initDonateQrs, 1500), { once: true });
+      window.addEventListener('load', () => {
+        if ('requestIdleCallback' in window) requestIdleCallback(initDonateQrs, { timeout: 4000 });
+        else setTimeout(initDonateQrs, 2200);
+      }, { once: true });
     }
 
     const themeObserver = new MutationObserver(mutations => {
@@ -11491,6 +11499,11 @@ if(!window.matchMedia('(hover:none)').matches){
       updateSmokePosition();
     }
   }, { passive: true });
+  if(document.fonts && document.fonts.ready){
+    document.fonts.ready.then(() => {
+      maxScroll = Math.max(0, document.documentElement.scrollHeight - (stableWinH || window.innerHeight));
+    }).catch(() => {});
+  }
   updateSmokePosition();
 
   function masterLoop(now){
@@ -12408,16 +12421,20 @@ if(!window.matchMedia('(hover:none)').matches){
     const img = new Image();
     img.decoding = 'async';
     img.src = url;
+    if(typeof img.decode === 'function'){
+      img.decode().catch(() => {});
+    }
   }
   function preloadNextSlide(){
     if(pfpList.length <= 1) return;
     preloadUrl(pfpList[(currentIndex + 1) % pfpList.length]);
   }
 
-  // Probe single image existence using Image object
+  // Probe single image existence using Image object (async decode without main-thread stall)
   function checkImage(url){
     return new Promise((resolve) => {
       const img = new Image();
+      img.decoding = 'async';
       let settled = false;
       img.onload = () => {
         if(!settled){
@@ -12550,13 +12567,13 @@ if(!window.matchMedia('(hover:none)').matches){
       (dirItems || []).forEach(addFound);
       (ghItems || []).forEach(addFound);
 
-      // 2. Only fall back to sequential probing if neither directory nor GitHub API returned results
+      // 2. Only fall back to gentle probing if neither directory nor GitHub API returned results
       if(foundMap.size === 0){
         const zeroItem = await probeNumber(0);
         if(zeroItem) addFound(zeroItem);
 
-        const BATCH_SIZE = 5;
-        const MAX_NUMBER = 50;
+        const BATCH_SIZE = 2;
+        const MAX_NUMBER = 16;
         let consecutiveEmpty = 0;
         let startNum = 1;
 
@@ -12578,11 +12595,12 @@ if(!window.matchMedia('(hover:none)').matches){
             consecutiveEmpty = 0;
           } else {
             consecutiveEmpty++;
-            if(foundMap.size > 0 && consecutiveEmpty >= 2){
+            if(consecutiveEmpty >= 2){
               break;
             }
           }
           startNum += BATCH_SIZE;
+          await new Promise(r => setTimeout(r, 120));
         }
       }
 
@@ -12611,16 +12629,20 @@ if(!window.matchMedia('(hover:none)').matches){
     }
   }
 
-  // Defer background PFP probing until after initial page settle
+  // Defer background PFP probing until after initial page settle & browser idle
   const schedulePfpDiscovery = () => {
     if(window.location && window.location.protocol === 'file:') return;
     if('requestIdleCallback' in window){
-      requestIdleCallback(() => discoverPfps(), { timeout: 5000 });
+      requestIdleCallback(() => discoverPfps(), { timeout: 12000 });
     } else {
       discoverPfps();
     }
   };
-  setTimeout(schedulePfpDiscovery, 4500);
+  if(document.readyState === 'complete'){
+    setTimeout(schedulePfpDiscovery, 6500);
+  } else {
+    window.addEventListener('load', () => setTimeout(schedulePfpDiscovery, 5500), { once: true });
+  }
 
   // Re-discover when user returns to tab (only after initial discovery settled)
   window.addEventListener('focus', () => {
@@ -12635,27 +12657,39 @@ if(!window.matchMedia('(hover:none)').matches){
     if(initialDiscoveryDone && !document.hidden && window.location && window.location.protocol !== 'file:') discoverPfps();
   }, 30000);
 
+  let slideToken = 0;
   function nextSlide(){
     if(pfpList.length <= 1) return;
     currentIndex = (currentIndex + 1) % pfpList.length;
     const nextUrl = pfpList[currentIndex];
+    const token = ++slideToken;
+    const targetIsB = (activeLayer === 'a');
+    const showLayer = targetIsB ? layerB : layerA;
+    const hideLayer = targetIsB ? layerA : layerB;
+    if(!showLayer || !hideLayer) return;
 
-    if(activeLayer === 'a'){
-      layerB.src = nextUrl;
-      layerB.style.opacity = '1';
-      layerA.style.opacity = '0';
-      activeLayer = 'b';
+    showLayer.decoding = 'async';
+    showLayer.src = nextUrl;
+
+    const commitSwap = () => {
+      if(token !== slideToken) return;
+      requestAnimationFrame(() => {
+        if(token !== slideToken) return;
+        showLayer.style.opacity = '1';
+        hideLayer.style.opacity = '0';
+        activeLayer = targetIsB ? 'b' : 'a';
+        if(blurBg){
+          blurBg.style.backgroundImage = `url('${nextUrl}')`;
+        }
+        preloadNextSlide();
+      });
+    };
+
+    if(typeof showLayer.decode === 'function'){
+      showLayer.decode().then(commitSwap, commitSwap);
     } else {
-      layerA.src = nextUrl;
-      layerA.style.opacity = '1';
-      layerB.style.opacity = '0';
-      activeLayer = 'a';
+      commitSwap();
     }
-
-    if(blurBg){
-      blurBg.style.backgroundImage = `url('${nextUrl}')`;
-    }
-    preloadNextSlide();
   }
 
   function isMobileMode(){
