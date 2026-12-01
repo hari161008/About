@@ -281,7 +281,7 @@
   --s3:#2b2237;
   --s4:#372c46;
   --text:#faf4f7;
-  --text2:rgba(250,244,247,.70);
+  --text2:rgba(250,244,247,.78);
   --text3:rgba(250,244,247,.44);
   --bd-06:transparent;
   --bd-05:transparent;
@@ -347,8 +347,8 @@
   --fuji-fuji-1:#3f3d6b;
   --fuji-fuji-2:#252547;
   --fuji-fuji-hi:rgba(255,182,214,.24);
-  --fuji-snow-1:#fbf2f7;
-  --fuji-snow-2:#d3cae6;
+  --fuji-snow-1:#7b6f9a;
+  --fuji-snow-2:#574d73;
   --fuji-mtn-mid-1:#233344;
   --fuji-mtn-mid-2:#172330;
   --fuji-pine:#152630;
@@ -931,6 +931,19 @@ body::after{
 :root[data-ui-hidden="true"] #scene-toggle:hover,
 :root[data-ui-hidden="true"] #theme-toggle:hover{
   opacity:1;
+}
+
+:root[data-theme-preload="true"] *,
+:root[data-theme-preload="true"] *::before,
+:root[data-theme-preload="true"] *::after{
+  transition:none!important;
+}
+:root[data-theme-preload="true"] .sky-clouds-wrap,
+:root[data-theme-preload="true"] .sky-balloons-wrap,
+:root[data-theme-preload="true"] .sky-plane,
+:root[data-theme-preload="true"] .sky-space-fleet,
+:root[data-theme-preload="true"] .fuji-smoke-container{
+  opacity:0!important;
 }
 
 :root:not([data-scene-framed="true"]) .site-village-backdrop,
@@ -6064,6 +6077,7 @@ footer span{color:var(--gold)}
   } catch(e) {}
   if(next === 'default') document.documentElement.removeAttribute('data-bg-scene');
   else document.documentElement.setAttribute('data-bg-scene', next);
+  document.documentElement.setAttribute('data-theme-preload', 'true');
   document.documentElement.setAttribute('data-about-offscreen', 'true');
 })();
 </script>
@@ -10880,7 +10894,14 @@ if(!window.matchMedia('(hover:none)').matches){
 
 // ── UNIFIED MASTER 60/120FPS GPU RENDER ENGINE (OPTIMIZED PARALLAX & SCROLL FX) ──
 (function(){
-  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        document.documentElement.removeAttribute('data-theme-preload');
+      });
+    });
+    return;
+  }
 
   const vessels = document.querySelectorAll('.space-vessel');
   const vesselData = Array.from(vessels).map((v, i) => ({
@@ -11449,7 +11470,14 @@ if(!window.matchMedia('(hover:none)').matches){
       masterRafId = requestAnimationFrame(masterLoop);
     }
   });
-  masterRafId = requestAnimationFrame(masterLoop);
+  ambientDt = 0.04;
+  lastTime = performance.now();
+  masterLoop(lastTime);
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      document.documentElement.removeAttribute('data-theme-preload');
+    });
+  });
 })();
 
 // ── PHYSICALLY-ACCURATE SHOOTING METEOR & METEOROID PHYSICS SIMULATION ──
