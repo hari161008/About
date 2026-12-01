@@ -2430,8 +2430,12 @@ nav a:hover,nav a.active{
 .about-fuji-sun{opacity:var(--fuji-sun-op);transition:opacity .45s var(--ease)}
 .about-fuji-moon{opacity:var(--fuji-moon-op);transition:opacity .45s var(--ease)}
 .about-fuji-star{opacity:var(--fuji-star-op);transition:opacity .45s var(--ease)}
-.about-fuji-rotor{transform-box:fill-box;transform-origin:50% 50%;animation:spinTurbine 4.6s linear infinite}
-.about-fuji-sunspin{transform-box:fill-box;transform-origin:50% 50%;animation:spinTurbine 32s linear infinite}
+.about-fuji-sunspin{transform-box:fill-box;transform-origin:50% 50%;animation:sunRaysSpin 40s linear infinite}
+.about-dream-svg .mtn-layer-far{fill:url(#about-fuji-far-mtn-grad)}
+.about-dream-svg .mtn-fuji-body{fill:url(#about-fuji-peak-grad)}
+.about-dream-svg .mtn-fuji-snow{fill:url(#about-fuji-snow-grad)}
+.about-dream-svg .mtn-layer-mid{fill:url(#about-fuji-mid-mtn-grad)}
+.about-dream-svg .mtn-layer-fore{fill:url(#about-fuji-fore-hill-grad)}
 .drm-twinkle{transform-box:fill-box;transform-origin:50% 50%;animation:drmTwinkle 3.8s ease-in-out infinite alternate}
 .drm-twinkle-2{animation-delay:-1.4s}
 .drm-twinkle-3{animation-delay:-2.6s}
@@ -2440,7 +2444,7 @@ nav a:hover,nav a.active{
   100%{opacity:.95}
 }
 @media(prefers-reduced-motion:reduce){
-  .drm-twinkle,.about-fuji-rotor,.about-fuji-sunspin{animation:none!important}
+  .drm-twinkle,.about-fuji-sunspin{animation:none!important}
 }
 .about-village-svg{
   position:absolute;inset:0;width:100%;height:100%;
@@ -5098,7 +5102,14 @@ footer span{color:var(--gold)}
   letter-spacing:-.03em;
 }
 .footer-tagline{
-  font-size:13px;color:var(--text2);max-width:300px;line-height:1.5;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(18px,2.5vw,24px);
+  font-weight:700;
+  letter-spacing:-.02em;
+  color:var(--text);
+  max-width:640px;
+  line-height:1.38;
+  margin-top:4px;
 }
 .footer-links{
   display:flex;gap:8px;flex-wrap:wrap;justify-content:center;
@@ -8116,256 +8127,335 @@ footer span{color:var(--gold)}
     </div>
     <div class="about-wrap rv-scale d2 scroll-fx">
       <div class="about-dream-bg" aria-hidden="true">
-        <svg class="about-dream-svg" viewBox="0 0 900 420" preserveAspectRatio="xMidYMax slice">
-          <!-- Soft Warm Horizon Band -->
-          <rect x="0" y="190" width="900" height="145" fill="var(--fuji-horizon)" opacity="0.55"/>
+        <svg class="about-dream-svg" viewBox="280 -95 1240 615" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <radialGradient id="about-fuji-horizon-grad" cx="50%" cy="62%" r="55%">
+              <stop offset="0%" stop-color="var(--fuji-horizon)" stop-opacity="0.9"/>
+              <stop offset="68%" stop-color="var(--fuji-horizon)" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="about-fire-ambient-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ff7a00" stop-opacity="0.48"/>
+              <stop offset="50%" stop-color="#ff9900" stop-opacity="0.16"/>
+              <stop offset="100%" stop-color="#ff7a00" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="about-fuji-hut-win-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffe27a" stop-opacity="0.65"/>
+              <stop offset="100%" stop-color="#ffe27a" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="about-fuji-far-mtn-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--fuji-mtn-far-1)"/>
+              <stop offset="100%" stop-color="var(--fuji-mtn-far-2)"/>
+            </linearGradient>
+            <linearGradient id="about-fuji-peak-grad" x1="0" y1="0" x2="0.25" y2="1">
+              <stop offset="0%" stop-color="var(--fuji-fuji-1)"/>
+              <stop offset="100%" stop-color="var(--fuji-fuji-2)"/>
+            </linearGradient>
+            <linearGradient id="about-fuji-snow-grad" x1="0" y1="0" x2="0.4" y2="1">
+              <stop offset="0%" stop-color="var(--fuji-snow-1)"/>
+              <stop offset="100%" stop-color="var(--fuji-snow-2)"/>
+            </linearGradient>
+            <linearGradient id="about-fuji-mid-mtn-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--fuji-mtn-mid-1)"/>
+              <stop offset="100%" stop-color="var(--fuji-mtn-mid-2)"/>
+            </linearGradient>
+            <linearGradient id="about-fuji-fore-hill-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--fuji-mtn-fore-1)"/>
+              <stop offset="100%" stop-color="var(--fuji-mtn-fore-2)"/>
+            </linearGradient>
+            <linearGradient id="about-fuji-valley-mist" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--fuji-mist)" stop-opacity="0"/>
+              <stop offset="55%" stop-color="var(--fuji-mist)" stop-opacity="0.16"/>
+              <stop offset="100%" stop-color="var(--fuji-mist)" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
 
-          <!-- Twinkling Twilight Stars -->
+          <!-- Atmospheric Twilight Horizon Haze Behind Mount Fuji -->
+          <ellipse cx="960" cy="185" rx="680" ry="260" fill="url(#about-fuji-horizon-grad)"/>
+
+          <!-- Night Stars (Exact Match to Theme) -->
           <g class="about-fuji-star" fill="var(--fuji-snow-1)">
-            <circle class="drm-twinkle" cx="315" cy="40" r="1.5"/>
-            <circle class="drm-twinkle drm-twinkle-2" cx="418" cy="64" r="1.9"/>
-            <circle class="drm-twinkle drm-twinkle-3" cx="506" cy="34" r="1.4"/>
-            <circle class="drm-twinkle" cx="628" cy="46" r="1.8"/>
-            <circle class="drm-twinkle drm-twinkle-2" cx="764" cy="36" r="1.5"/>
-            <circle class="drm-twinkle drm-twinkle-3" cx="848" cy="70" r="1.8"/>
-            <circle class="drm-twinkle" cx="352" cy="112" r="1.3"/>
-            <circle class="drm-twinkle drm-twinkle-2" cx="468" cy="102" r="1.6"/>
-            <circle class="drm-twinkle drm-twinkle-3" cx="710" cy="104" r="1.4"/>
-            <circle class="drm-twinkle" cx="220" cy="52" r="1.4"/>
+            <circle class="drm-twinkle" cx="430" cy="-28" r="1.8"/>
+            <circle class="drm-twinkle drm-twinkle-2" cx="565" cy="-54" r="2.2"/>
+            <circle class="drm-twinkle drm-twinkle-3" cx="695" cy="-12" r="1.7"/>
+            <circle class="drm-twinkle" cx="820" cy="-48" r="2.1"/>
+            <circle class="drm-twinkle drm-twinkle-2" cx="945" cy="-64" r="1.9"/>
+            <circle class="drm-twinkle drm-twinkle-3" cx="1110" cy="-38" r="2.2"/>
+            <circle class="drm-twinkle" cx="1225" cy="18" r="1.7"/>
+            <circle class="drm-twinkle drm-twinkle-2" cx="1455" cy="-42" r="2"/>
+            <circle class="drm-twinkle drm-twinkle-3" cx="635" cy="52" r="1.6"/>
+            <circle class="drm-twinkle" cx="765" cy="84" r="1.9"/>
           </g>
 
-          <!-- Day Sun (Solid 2D Google Storybook Pinkish-Orange, Zero Gradients) -->
-          <g class="about-fuji-sun" transform="translate(768, 86)">
-            <circle cx="0" cy="0" r="46" fill="#ff8ea3" opacity="0.16"/>
-            <circle cx="0" cy="0" r="35" fill="#ffa177" opacity="0.22"/>
+          <!-- Whimsical Breeze Curl -->
+          <path d="M560,64 Q650,42 745,62 T905,52 C924,50 930,62 918,66 C908,69 902,60 910,56" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2" stroke-linecap="round"/>
+
+          <!-- Celestial Day Sun (Solid Coral-Pink-Orange Storybook Sun — Exact Match) -->
+          <g class="about-fuji-sun" transform="translate(1375, -16)">
+            <circle cx="0" cy="0" r="64" fill="#ff8ea3" opacity="0.16"/>
+            <circle cx="0" cy="0" r="50" fill="#ffa177" opacity="0.22"/>
             <g class="about-fuji-sunspin">
-              <circle cx="0" cy="0" r="38" fill="none"/>
-              <path d="M0,-38 C2.4,-32 2.4,-28 0,-25 C-2.4,-28 -2.4,-32 0,-38 Z" fill="#ff9472" opacity="0.88"/>
-              <path d="M0,38 C2.4,32 2.4,28 0,25 C-2.4,28 -2.4,32 0,38 Z" fill="#ff9472" opacity="0.88"/>
-              <path d="M-38,0 C-32,2.4 -28,2.4 -25,0 C-28,-2.4 -32,-2.4 -38,0 Z" fill="#ff9472" opacity="0.88"/>
-              <path d="M38,0 C32,2.4 28,2.4 25,0 C28,-2.4 32,-2.4 38,0 Z" fill="#ff9472" opacity="0.88"/>
-              <path d="M-27,-27 C-21,-24 -19,-21 -18,-18 C-21,-19 -24,-21 -27,-27 Z" fill="#ffa178" opacity="0.82"/>
-              <path d="M27,27 C21,24 19,21 18,18 C21,19 24,21 27,27 Z" fill="#ffa178" opacity="0.82"/>
-              <path d="M-27,27 C-24,21 -21,19 -18,18 C-19,21 -21,24 -27,27 Z" fill="#ffa178" opacity="0.82"/>
-              <path d="M27,-27 C24,-21 21,-19 18,-18 C19,-21 21,-24 27,-27 Z" fill="#ffa178" opacity="0.82"/>
-              <circle cx="0" cy="0" r="30" fill="none" stroke="#ffac88" stroke-width="1.6" stroke-dasharray="3.5 7.5" stroke-linecap="round" opacity="0.72"/>
+              <circle cx="0" cy="0" r="62" fill="none"/>
+              <path d="M0,-62 C3,-54 3,-49 0,-45 C-3,-49 -3,-54 0,-62 Z" fill="#ff9472" opacity="0.88"/>
+              <path d="M0,62 C3,54 3,49 0,45 C-3,49 -3,54 0,62 Z" fill="#ff9472" opacity="0.88"/>
+              <path d="M-62,0 C-54,3 -49,3 -45,0 C-49,-3 -54,-3 -62,0 Z" fill="#ff9472" opacity="0.88"/>
+              <path d="M62,0 C54,3 49,3 45,0 C49,-3 54,-3 62,0 Z" fill="#ff9472" opacity="0.88"/>
+              <path d="M-44,-44 C-36,-41 -33,-37 -32,-32 C-37,-33 -41,-36 -44,-44 Z" fill="#ffa178" opacity="0.82"/>
+              <path d="M44,44 C36,41 33,37 32,32 C37,33 41,36 44,44 Z" fill="#ffa178" opacity="0.82"/>
+              <path d="M-44,44 C-41,36 -37,33 -32,32 C-33,37 -36,41 -44,44 Z" fill="#ffa178" opacity="0.82"/>
+              <path d="M44,-44 C41,-36 37,-33 32,-32 C33,-37 36,-41 44,-44 Z" fill="#ffa178" opacity="0.82"/>
+              <circle cx="0" cy="0" r="46" fill="none" stroke="#ffac88" stroke-width="2" stroke-dasharray="4 10" stroke-linecap="round" opacity="0.72"/>
             </g>
-            <circle cx="0" cy="0" r="22" fill="#ff9170"/>
-            <circle cx="-2.5" cy="-2.5" r="17" fill="#ffa77d" opacity="0.45"/>
-            <path d="M-11,-9 Q-4,-17 6,-14" fill="none" stroke="#ffd8c7" stroke-width="2" stroke-linecap="round" opacity="0.78"/>
+            <circle cx="0" cy="0" r="34" fill="#ff9170"/>
+            <circle cx="-4" cy="-4" r="27" fill="#ffa77d" opacity="0.45"/>
+            <path d="M-20,-15 Q-8,-28 8,-24" fill="none" stroke="#ffd8c7" stroke-width="2.6" stroke-linecap="round" opacity="0.78"/>
           </g>
 
-          <!-- Night Crescent Moon (Solid 2D Earthshine & Crescent, Zero Gradients) -->
-          <g class="about-fuji-moon" transform="translate(768, 86)">
-            <circle cx="0" cy="0" r="34" fill="#d9cef5" opacity="0.06"/>
-            <circle cx="0" cy="0" r="27" fill="#8b7eb8" opacity="0.14"/>
-            <path d="M7,-22 C-9,-23 -23,-12 -24,3 C-25,18 -13,29 2,29 C11,29 19,25 23,18 C10,20 -2,13 -4,1 C-7,-10 0,-19 7,-22 Z" fill="#fff5d6"/>
-            <path d="M4,-20 C-9,-19 -20,-9 -21,3 C-21,15 -11,25 1,27 C-8,23 -14,14 -13,2 C-12,-9 -5,-17 4,-20 Z" fill="#ffffff" opacity="0.5"/>
-            <circle cx="-15" cy="0" r="2.2" fill="#e4cfa0" opacity="0.32"/>
-            <circle cx="-10" cy="14" r="1.8" fill="#e4cfa0" opacity="0.28"/>
-            <path d="M19,-14 L20.2,-9.8 L24.4,-8.6 L20.2,-7.4 L19,-3.2 L17.8,-7.4 L13.6,-8.6 L17.8,-9.8 Z" fill="#fff7d6"/>
-            <path d="M26,4 L26.9,6.9 L29.8,7.8 L26.9,8.7 L26,11.6 L25.1,8.7 L22.2,7.8 L25.1,6.9 Z" fill="#ffe699"/>
+          <!-- Celestial Night Crescent Moon (Exact Match) -->
+          <g class="about-fuji-moon" transform="translate(1375, -16)">
+            <circle cx="2" cy="0" r="45" fill="#d9cef5" opacity="0.06"/>
+            <circle cx="2" cy="0" r="38" fill="#8b7eb8" opacity="0.14"/>
+            <path d="M14,-40 C-12,-42 -36,-24 -38,2 C-40,28 -20,48 6,48 C20,48 32,41 39,30 C18,34 -2,22 -6,2 C-10,-17 0,-34 14,-40 Z" fill="#fff5d6"/>
+            <path d="M8,-37 C-14,-36 -32,-19 -33,3 C-34,24 -18,42 4,44 C-11,38 -21,22 -20,2 C-19,-18 -8,-31 8,-37 Z" fill="#ffffff" opacity="0.52"/>
+            <ellipse cx="-24" cy="-2" rx="3.4" ry="4.2" transform="rotate(-12 -24 -2)" fill="#e4cfa0" opacity="0.32"/>
+            <circle cx="-17" cy="20" r="2.6" fill="#e4cfa0" opacity="0.28"/>
+            <circle cx="-26" cy="13" r="1.6" fill="#e4cfa0" opacity="0.26"/>
+            <path d="M30,-30 L31.8,-23.8 L38,-22 L31.8,-20.2 L30,-14 L28.2,-20.2 L22,-22 L28.2,-23.8 Z" fill="#fff7d6"/>
+            <path d="M42,0 L43.2,4.2 L47.4,5.4 L43.2,6.6 L42,10.8 L40.8,6.6 L36.6,5.4 L40.8,4.2 Z" fill="#ffe699"/>
           </g>
 
-          <!-- Pillowy Storybook Clouds -->
-          <g class="vil-mist-drift" opacity="0.88">
-            <g transform="translate(360, 88)">
-              <path d="M-36,8 Q-36,-4 -22,-5 Q-16,-18 -2,-17 Q14,-18 20,-6 Q35,-5 36,8 Z" fill="var(--fuji-cloud-2)"/>
-              <path d="M-32,6 Q-32,-5 -19,-6 Q-13,-17 0,-16 Q13,-17 19,-7 Q31,-5 32,6 Z" fill="var(--fuji-cloud-1)"/>
-              <path d="M-20,-4 Q-10,-15 4,-14 Q14,-12 20,-4" fill="none" stroke="var(--fuji-cloud-hi)" stroke-width="2" stroke-linecap="round"/>
+          <!-- Pillowy Layered 2D Storybook Clouds (Exact Theme Shapes & CSS Classes) -->
+          <g class="vil-mist-drift" opacity="0.92">
+            <g transform="translate(650, -34) scale(0.95)">
+              <path class="cloud-body" d="M26,72 C12,72 6,62 8,50 C10,38 22,33 32,35 C38,17 56,12 72,20 C84,8 112,6 130,18 C144,10 166,16 172,32 C188,30 202,42 200,56 C198,67 188,72 174,72 Z"/>
+              <path class="cloud-inner-puff" d="M30,72 C20,72 16,65 18,58 C34,62 64,61 98,61 C140,61 174,60 192,55 C195,66 186,72 174,72 Z"/>
+              <path class="cloud-arc-line" d="M48,26 Q62,18 76,25 M94,16 Q112,11 128,21"/>
             </g>
-            <g transform="translate(656, 118) scale(0.84)">
-              <path d="M-34,8 Q-34,-4 -20,-5 Q-14,-17 0,-16 Q14,-17 20,-5 Q34,-4 34,8 Z" fill="var(--fuji-cloud-2)"/>
-              <path d="M-30,6 Q-30,-4 -18,-5 Q-12,-15 0,-14 Q12,-15 18,-6 Q29,-4 30,6 Z" fill="var(--fuji-cloud-1)"/>
-              <path d="M-18,-3 Q-8,-13 5,-12 Q13,-10 18,-3" fill="none" stroke="var(--fuji-cloud-hi)" stroke-width="2" stroke-linecap="round"/>
+            <g transform="translate(1155, 22) scale(0.86)">
+              <path class="cloud-body" d="M22,64 C10,64 5,55 8,44 C10,33 20,28 29,30 C35,14 52,10 66,18 C78,7 102,7 118,18 C132,11 152,18 156,32 C170,31 178,42 175,54 C172,61 164,64 152,64 Z"/>
+              <path class="cloud-inner-puff" d="M28,64 C18,64 14,58 16,52 C34,56 62,55 96,55 C132,55 156,54 170,49 C170,59 162,64 152,64 Z"/>
+              <path class="cloud-arc-line" d="M44,22 Q56,15 68,22 M84,15 Q100,10 116,20"/>
             </g>
           </g>
 
-          <!-- Far Mountain Silhouette Range -->
-          <path d="M0,256 Q95,212 185,232 Q280,192 385,236 Q485,216 585,244 Q690,196 798,224 Q856,208 910,238 L910,330 L0,330 Z" fill="var(--fuji-mtn-far-2)" opacity="0.72"/>
-          <path d="M0,264 Q120,224 236,246 Q336,214 435,248 Q640,214 776,242 Q845,222 910,252 L910,330 L0,330 Z" fill="var(--fuji-mtn-far-1)" opacity="0.82"/>
+          <!-- Pastel Storybook Hot Air Balloon -->
+          <g class="vil-sway" transform="translate(1285, 86) scale(0.9)">
+            <path class="balloon-body" d="M32,4 C14,4 4,20 4,38 C4,52 18,66 26,72 L38,72 C46,66 60,52 60,38 C60,20 50,4 32,4 Z"/>
+            <path class="balloon-stripe" d="M32,4 C22,4 15,20 15,38 C15,52 24,66 28,72 L36,72 C40,66 49,52 49,38 C49,20 42,4 32,4 Z"/>
+            <path class="balloon-stripe-center" d="M32,4 C28,4 25,20 25,38 C25,52 29,66 31,72 L33,72 C35,66 39,52 39,38 C39,20 36,4 32,4 Z"/>
+            <path d="M5,39 Q14,45 23,39 Q32,45 41,39 Q50,45 59,39" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="1.6" stroke-linecap="round"/>
+            <ellipse cx="22" cy="22" rx="4" ry="8" transform="rotate(-18 22 22)" fill="rgba(255,255,255,0.22)"/>
+            <line x1="26" y1="72" x2="28" y2="80" class="balloon-rope"/>
+            <line x1="38" y1="72" x2="36" y2="80" class="balloon-rope"/>
+            <rect x="27" y="80" width="10" height="7" rx="2" class="balloon-basket"/>
+            <polygon points="32,71 29.5,76 34.5,76" class="balloon-flame"/>
+          </g>
 
-          <!-- Volcanic Smoke Puffs Rising from Mount Fuji Summit -->
+          <!-- Grand Mount Fuji Volcanic Crater Smoke Billows -->
           <g fill="var(--fuji-smoke)">
-            <ellipse class="vil-smoke" cx="566" cy="110" rx="10" ry="6"/>
-            <ellipse class="vil-smoke vil-smoke-2" cx="576" cy="106" rx="13" ry="7.5"/>
-            <ellipse class="vil-smoke vil-smoke-3" cx="570" cy="108" rx="9" ry="5.5"/>
+            <path class="vil-smoke" transform="translate(1010, -4)" d="M8,28 C2,28 1,22 3,16 C5,11 10,11 14,12 C16,4 24,3 30,7 C36,4 45,8 46,16 C48,23 44,28 38,28 Z"/>
+            <path class="vil-smoke vil-smoke-2" transform="translate(1018, -10) scale(1.1)" d="M6,26 C1,26 1,18 4,14 C7,10 11,10 14,10 C17,3 24,2 30,6 C36,4 43,9 44,16 C45,23 40,26 35,26 Z"/>
+            <path class="vil-smoke vil-smoke-3" transform="translate(1012, -8) scale(0.92)" d="M10,30 C3,30 1,22 4,16 C6,12 11,12 15,13 C18,4 28,3 34,8 C40,6 48,11 49,19 C50,26 45,30 39,30 Z"/>
           </g>
 
-          <!-- Iconic 2D Storybook Mount Fuji Peak & Fluted Snowcap -->
-          <g>
-            <!-- Fuji mountain cone -->
-            <path d="M326,282 Q458,238 544,116 Q574,125 604,116 Q690,238 824,282 Z" fill="var(--fuji-fuji-1)"/>
-            <!-- Right shaded volcanic slope -->
-            <path d="M574,121 Q590,120 604,116 Q690,238 824,282 L574,282 Z" fill="var(--fuji-fuji-2)" opacity="0.62"/>
-            <!-- Soft rim highlight along left slope -->
-            <path d="M342,277 Q462,235 544,116 L552,118 Q468,238 354,279 Z" fill="var(--fuji-fuji-hi)" opacity="0.72"/>
-            <!-- Crisp scalloped snowcap -->
-            <path d="M487,184 Q519,154 544,116 Q574,125 604,116 Q629,154 661,184 Q651,191 641,196 Q632,186 624,179 Q615,191 606,202 Q597,190 589,181 Q581,194 574,205 Q566,193 559,181 Q550,192 542,202 Q533,190 524,179 Q515,188 507,196 Z" fill="var(--fuji-snow-1)"/>
-            <!-- Right shaded snowcap facets -->
-            <path d="M574,121 Q590,120 604,116 Q629,154 661,184 Q651,191 641,196 Q632,186 624,179 Q615,191 606,202 Q597,190 589,181 Q581,194 574,205 Z" fill="var(--fuji-snow-2)" opacity="0.65"/>
-            <!-- Subtle curved volcanic caldera rim -->
-            <path d="M544,116 Q574,125 604,116" fill="none" stroke="var(--fuji-snow-1)" stroke-width="2" stroke-linecap="round"/>
+          <!-- FAR MOUNTAIN LAYER GROUP (Exact Same Mountains & Curved Fuji Theme Geometry) -->
+          <g class="mtn-group mtn-group-far">
+            <path class="mtn-layer mtn-layer-far" d="M-120,550 L-120,380 Q-75,316 -40,292 Q12,316 64,340 Q114,262 160,224 Q214,264 272,308 Q330,254 380,214 Q444,268 514,318 Q582,282 642,262 Q720,276 820,330 L820,550 Z"/>
+            <path class="mtn-layer mtn-fuji-body" d="M615,365 Q762,268 872,162 Q940,94 980,26 Q1030,36 1080,26 Q1120,94 1188,162 Q1298,268 1372,330 Q1452,250 1510,160 Q1542,114 1560,94 Q1574,99 1588,94 Q1606,114 1638,160 Q1696,250 1760,330 L1760,550 L615,550 Z"/>
+            <path d="M655,342 Q768,262 872,162 Q942,94 980,26 Q994,30 1006,33 Q950,152 835,298 Z" fill="var(--fuji-fuji-hi)"/>
+            <path d="M1382,324 Q1454,248 1510,160 Q1542,114 1560,94 Q1566,97 1572,98 Q1534,192 1472,298 Z" fill="var(--fuji-fuji-hi)" opacity="0.72"/>
+            <path class="mtn-layer mtn-fuji-snow" d="M890,142 Q942,88 980,26 Q1030,36 1080,26 Q1118,88 1170,142 Q1162,158 1154,174 Q1144,158 1135,146 Q1127,168 1120,188 Q1110,168 1100,150 Q1090,172 1080,192 Q1070,172 1060,155 Q1050,176 1040,196 Q1030,172 1020,150 Q1010,168 1000,188 Q990,166 980,146 Q970,162 960,178 Q950,162 940,146 Q930,160 920,174 Q912,160 905,146 Z M1510,160 Q1542,114 1560,94 Q1574,99 1588,94 Q1606,114 1638,160 Q1632,168 1626,175 Q1620,167 1614,158 Q1608,168 1602,177 Q1596,168 1590,158 Q1584,168 1578,178 Q1572,168 1566,158 Q1560,168 1554,177 Q1548,168 1542,158 Q1536,166 1530,174 Q1524,166 1518,158 Z"/>
+            <path class="mtn-crest-line" d="M160,224 Q176,262 198,302 M380,214 Q396,256 418,298"/>
+            <path class="mtn-crest-line" d="M884,150 Q818,220 732,296" opacity="0.52"/>
+            <path class="mtn-crest-line" d="M1174,150 Q1238,218 1316,288" opacity="0.34"/>
+            <path class="mtn-crest-line" d="M1508,164 Q1468,222 1420,278" opacity="0.45"/>
+            <rect x="-120" y="245" width="1880" height="95" fill="url(#about-fuji-valley-mist)"/>
           </g>
 
-          <!-- Valley Foothill Mist -->
-          <g class="vil-mist-drift" opacity="0.48">
-            <path d="M120,276 Q290,256 460,274 Q640,256 890,276 L890,298 L120,298 Z" fill="var(--fuji-mist)"/>
-          </g>
-
-          <!-- Midground Sage Rolling Mountains & Pine Ridge -->
-          <g>
-            <path d="M0,282 Q130,236 270,276 Q410,238 548,284 Q690,242 910,282 L910,360 L0,360 Z" fill="var(--fuji-mtn-mid-2)"/>
-            <path d="M0,294 Q180,252 360,290 Q540,248 730,288 Q825,264 910,286 L910,360 L0,360 Z" fill="var(--fuji-mtn-mid-1)"/>
-            <!-- Stylized pine ridge silhouettes -->
-            <g fill="var(--fuji-pine)" opacity="0.72">
-              <polygon points="392,286 398,266 404,286"/>
-              <polygon points="404,288 411,264 418,288"/>
-              <polygon points="418,290 424,270 430,290"/>
-              <polygon points="734,282 740,263 746,282"/>
-              <polygon points="746,284 753,259 760,284"/>
-              <polygon points="760,286 766,267 772,286"/>
+          <!-- MID MOUNTAIN LAYER GROUP (Exact Match) -->
+          <g class="mtn-group mtn-group-mid">
+            <path class="mtn-layer mtn-layer-mid" d="M-120,550 L-120,440 Q-20,385 60,340 C102,294 126,264 146,264 C168,264 202,312 246,348 C306,294 352,228 380,228 C408,228 452,292 504,334 C560,296 608,272 642,272 C682,272 722,324 764,354 C818,302 862,238 892,238 C924,238 968,304 1014,344 C1066,298 1108,264 1142,264 C1180,264 1222,318 1262,350 C1314,296 1352,238 1380,238 C1410,238 1450,298 1492,336 C1542,292 1580,248 1612,248 C1642,248 1678,302 1712,344 L1760,320 L1760,550 Z"/>
+            <path class="mtn-crest-line mtn-crest-sub" d="M146,264 Q166,306 184,348 M380,228 Q402,276 420,326 M892,238 Q914,284 932,334 M1380,238 Q1402,284 1420,334"/>
+            <g fill="var(--fuji-pine)" opacity="0.82">
+              <path d="M518,334 L525,314 L532,334 Z M515,343 L525,320 L535,343 Z"/>
+              <path d="M1018,342 L1026,320 L1034,342 Z M1014,352 L1026,326 L1038,352 Z"/>
+              <path d="M1268,346 L1275,326 L1282,346 Z M1265,355 L1275,332 L1285,355 Z"/>
             </g>
+            <rect x="-120" y="340" width="1880" height="70" fill="url(#about-fuji-valley-mist)" opacity="0.72"/>
           </g>
 
-          <!-- Crisp Storybook Wind Turbine on Right Slope -->
-          <g>
-            <polygon points="776,308 780,224 783,224 787,308" fill="var(--fuji-turbine-pole)" stroke="var(--fuji-turbine-stroke)" stroke-width="1.3" stroke-linejoin="round"/>
-            <ellipse cx="781.5" cy="224" rx="5.5" ry="3.4" fill="var(--fuji-turbine-pole)" stroke="var(--fuji-turbine-stroke)" stroke-width="1.3"/>
-            <g transform="translate(778, 224)">
-              <g class="about-fuji-rotor">
-                <circle cx="0" cy="0" r="36" fill="none"/>
-                <g transform="rotate(0)">
-                  <path d="M-2.2,0 L-1.4,-34 Q0,-36.5 1.4,-34 L2.2,0 Z" fill="var(--fuji-turbine-blade)" stroke="var(--fuji-turbine-stroke)" stroke-width="1.15" stroke-linejoin="round"/>
-                  <path d="M-1.5,-26 L-1.4,-34 Q0,-36.5 1.4,-34 L1.5,-26 Z" fill="var(--fuji-blade-accent)"/>
-                </g>
-                <g transform="rotate(120)">
-                  <path d="M-2.2,0 L-1.4,-34 Q0,-36.5 1.4,-34 L2.2,0 Z" fill="var(--fuji-turbine-blade)" stroke="var(--fuji-turbine-stroke)" stroke-width="1.15" stroke-linejoin="round"/>
-                  <path d="M-1.5,-26 L-1.4,-34 Q0,-36.5 1.4,-34 L1.5,-26 Z" fill="var(--fuji-blade-accent)"/>
-                </g>
-                <g transform="rotate(240)">
-                  <path d="M-2.2,0 L-1.4,-34 Q0,-36.5 1.4,-34 L2.2,0 Z" fill="var(--fuji-turbine-blade)" stroke="var(--fuji-turbine-stroke)" stroke-width="1.15" stroke-linejoin="round"/>
-                  <path d="M-1.5,-26 L-1.4,-34 Q0,-36.5 1.4,-34 L1.5,-26 Z" fill="var(--fuji-blade-accent)"/>
-                </g>
+          <!-- FORE MOUNTAIN LAYER GROUP (Exact Foreground Meadow, Wind Turbines, Cottage, Campfires, Large Sakura Trees & Cacti) -->
+          <g class="mtn-group mtn-group-fore">
+            <path class="mtn-layer mtn-layer-fore" d="M-120,550 L-120,470 Q140,370 380,430 Q620,360 880,440 Q1120,360 1380,430 Q1580,370 1760,450 L1760,550 Z"/>
+            <path d="M-120,470 Q140,370 380,430 Q620,360 880,440 Q1120,360 1380,430 Q1580,370 1760,450 L1760,457 Q1580,378 1380,437 Q1120,368 880,447 Q620,368 380,437 Q140,378 -120,476 Z" fill="var(--fuji-fore-hi)" opacity="0.45"/>
+
+            <!-- Left Foothill Wind Turbine -->
+            <g class="wind-turbine wt-1" transform="translate(310, 412)">
+              <rect x="-7" y="0" width="14" height="10" rx="3" class="turbine-base-pad"/>
+              <polygon points="-3.8,2 3.8,2 1.5,-75 -1.5,-75" class="turbine-tower"/>
+              <rect x="-4.5" y="-78.5" width="13" height="7" rx="3.5" class="turbine-nacelle"/>
+              <g class="turbine-rotor" style="transform-origin: 0px -75px;">
+                <g><path class="turbine-blade" d="M0,-75 L-2.8,-80 C-2.6,-98 -1.6,-118 0,-123 C1.6,-118 2.6,-98 2.8,-80 Z"/><path class="turbine-blade-tip" d="M-1.5,-111 C-1,-116 -0.4,-121 0,-123 C0.4,-121 1,-116 1.5,-111 Z"/></g>
+                <g transform="rotate(120, 0, -75)"><path class="turbine-blade" d="M0,-75 L-2.8,-80 C-2.6,-98 -1.6,-118 0,-123 C1.6,-118 2.6,-98 2.8,-80 Z"/><path class="turbine-blade-tip" d="M-1.5,-111 C-1,-116 -0.4,-121 0,-123 C0.4,-121 1,-116 1.5,-111 Z"/></g>
+                <g transform="rotate(240, 0, -75)"><path class="turbine-blade" d="M0,-75 L-2.8,-80 C-2.6,-98 -1.6,-118 0,-123 C1.6,-118 2.6,-98 2.8,-80 Z"/><path class="turbine-blade-tip" d="M-1.5,-111 C-1,-116 -0.4,-121 0,-123 C0.4,-121 1,-116 1.5,-111 Z"/></g>
+                <circle cx="0" cy="-75" r="5" class="turbine-hub"/><circle cx="0" cy="-75" r="2.1" fill="#ffffff" opacity="0.9"/>
               </g>
-              <circle cx="0" cy="0" r="3.4" fill="var(--fuji-turbine-hub)" stroke="var(--fuji-turbine-stroke)" stroke-width="1.1"/>
             </g>
-          </g>
 
-          <!-- Foreground Meadow Hills -->
-          <path d="M-10,334 Q180,298 370,322 Q560,292 745,320 Q835,302 910,322 L910,425 L-10,425 Z" fill="var(--fuji-mtn-fore-1)"/>
-          <path d="M-10,334 Q180,298 370,322 Q560,292 745,320 Q835,302 910,322 L910,330 Q835,310 745,328 Q560,300 370,330 Q180,306 -10,342 Z" fill="var(--fuji-fore-hi)" opacity="0.58"/>
-          <path d="M-10,368 Q220,342 465,362 Q705,338 910,364 L910,425 L-10,425 Z" fill="var(--fuji-mtn-fore-2)"/>
-
-          <!-- Cozy Alpine Timber Cottage with Chimney Smoke -->
-          <g transform="translate(648, 326)">
-            <g fill="var(--fuji-smoke)">
-              <circle class="vil-smoke" cx="12" cy="-30" r="4"/>
-              <circle class="vil-smoke vil-smoke-2" cx="14" cy="-36" r="5"/>
+            <!-- Right Foothill Wind Turbine -->
+            <g class="wind-turbine wt-2" transform="translate(1120, 398)">
+              <rect x="-6.5" y="0" width="13" height="9" rx="3" class="turbine-base-pad"/>
+              <polygon points="-3.6,2 3.6,2 1.4,-70 -1.4,-70" class="turbine-tower"/>
+              <rect x="-4" y="-73.5" width="12" height="6.5" rx="3.2" class="turbine-nacelle"/>
+              <g class="turbine-rotor" style="transform-origin: 0px -70px;">
+                <g><path class="turbine-blade" d="M0,-70 L-2.6,-75 C-2.4,-92 -1.4,-110 0,-115 C1.4,-110 2.4,-92 2.6,-75 Z"/><path class="turbine-blade-tip" d="M-1.4,-104 C-0.9,-109 -0.4,-113 0,-115 C0.4,-113 0.9,-109 1.4,-104 Z"/></g>
+                <g transform="rotate(120, 0, -70)"><path class="turbine-blade" d="M0,-70 L-2.6,-75 C-2.4,-92 -1.4,-110 0,-115 C1.4,-110 2.4,-92 2.6,-75 Z"/><path class="turbine-blade-tip" d="M-1.4,-104 C-0.9,-109 -0.4,-113 0,-115 C0.4,-113 0.9,-109 1.4,-104 Z"/></g>
+                <g transform="rotate(240, 0, -70)"><path class="turbine-blade" d="M0,-70 L-2.6,-75 C-2.4,-92 -1.4,-110 0,-115 C1.4,-110 2.4,-92 2.6,-75 Z"/><path class="turbine-blade-tip" d="M-1.4,-104 C-0.9,-109 -0.4,-113 0,-115 C0.4,-113 0.9,-109 1.4,-104 Z"/></g>
+                <circle cx="0" cy="-70" r="4.5" class="turbine-hub"/><circle cx="0" cy="-70" r="1.9" fill="#ffffff" opacity="0.9"/>
+              </g>
             </g>
-            <rect x="8" y="-26" width="7" height="12" rx="1.5" fill="var(--fuji-hut-roof)"/>
-            <rect x="-20" y="-12" width="40" height="24" rx="2.5" fill="var(--fuji-hut-wall)"/>
-            <path d="M-25,-10 L0,-28 L25,-10 Z" fill="var(--fuji-hut-roof)"/>
-            <path d="M-25,-10 L0,-28 L25,-10" fill="none" stroke="var(--fuji-hut-trim)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <!-- Glowing cottage window & timber door -->
-            <rect x="-13" y="-4" width="11" height="10" rx="2" fill="#ffe082"/>
-            <line x1="-7.5" y1="-4" x2="-7.5" y2="6" stroke="var(--fuji-hut-trim)" stroke-width="1.3"/>
-            <line x1="-13" y1="1" x2="-2" y2="1" stroke="var(--fuji-hut-trim)" stroke-width="1.3"/>
-            <rect x="4" y="-3" width="9" height="15" rx="4.5" fill="var(--fuji-hut-trim)"/>
-            <circle cx="10.5" cy="5" r="1.1" fill="#ffe082"/>
-          </g>
 
-          <!-- Warm Campfire on Meadow Slope -->
-          <g transform="translate(558, 354)">
-            <circle class="river-fire-glow" cx="0" cy="-6" r="22" fill="#ff944d" opacity="0.22"/>
-            <circle cx="0" cy="-6" r="12" fill="#ffb84d" opacity="0.28"/>
-            <rect x="-8" y="0" width="16" height="3.6" rx="1.6" transform="rotate(-14)" fill="#5c3a28"/>
-            <rect x="-8" y="0" width="16" height="3.6" rx="1.6" transform="rotate(14)" fill="#704832"/>
-            <path class="river-flame-outer" d="M-6,1 Q-8,-8 0,-16 Q8,-8 6,1 Z" fill="#ff7043"/>
-            <path class="river-flame-inner" d="M-3.5,1 Q-4.5,-5 0,-11 Q4.5,-5 3.5,1 Z" fill="#ffd54f"/>
-          </g>
+            <!-- Exact Large Lush Pink Sakura Blossom Trees with Centered Ground Shadows -->
+            <g class="sakura-trees-group">
+              <g transform="translate(432, 438) scale(1.4)">
+                <ellipse cx="0" cy="1.5" rx="15" ry="3.6" fill="rgba(0,0,0,0.16)"/>
+                <path d="M-2.2,1 Q-1,-14 0,-26 M0,-13 Q-9,-20 -12,-25 M0,-15 Q9,-21 12,-26" fill="none" stroke="var(--fuji-trunk)" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="-11" cy="-27" r="12" fill="var(--fuji-sakura-1)"/><circle cx="12" cy="-26" r="11.5" fill="var(--fuji-sakura-1)"/><circle cx="0" cy="-36" r="15" fill="var(--fuji-sakura-2)"/><circle cx="-3" cy="-40" r="8.5" fill="var(--fuji-sakura-hi)" opacity="0.84"/>
+              </g>
+              <g transform="translate(556, 422) scale(1.52)">
+                <ellipse cx="0" cy="1.5" rx="16.5" ry="3.8" fill="rgba(0,0,0,0.16)"/>
+                <path d="M-2.5,1 Q-1,-15 0,-29 M0,-15 Q-11,-23 -15,-29 M0,-17 Q10,-24 14,-29" fill="none" stroke="var(--fuji-trunk)" stroke-width="4.4" stroke-linecap="round"/>
+                <circle cx="-14" cy="-31" r="13.5" fill="var(--fuji-sakura-1)"/><circle cx="13" cy="-30" r="12.5" fill="var(--fuji-sakura-1)"/><circle cx="0" cy="-41" r="17.5" fill="var(--fuji-sakura-2)"/><circle cx="-4" cy="-45" r="10" fill="var(--fuji-sakura-hi)" opacity="0.86"/><circle cx="10" cy="-36" r="7" fill="var(--fuji-sakura-hi)" opacity="0.72"/>
+              </g>
+              <g transform="translate(702, 426) scale(1.42)">
+                <ellipse cx="0" cy="1.5" rx="15" ry="3.6" fill="rgba(0,0,0,0.16)"/>
+                <path d="M-2.2,1 Q0,-14 1,-26 M1,-13 Q-8,-20 -11,-25 M1,-15 Q10,-21 12,-26" fill="none" stroke="var(--fuji-trunk)" stroke-width="3.8" stroke-linecap="round"/>
+                <circle cx="-10" cy="-27" r="11.5" fill="var(--fuji-sakura-1)"/><circle cx="11" cy="-26" r="11" fill="var(--fuji-sakura-1)"/><circle cx="1" cy="-36" r="14.5" fill="var(--fuji-sakura-2)"/><circle cx="-2" cy="-39" r="8" fill="var(--fuji-sakura-hi)" opacity="0.85"/>
+              </g>
+              <g transform="translate(960, 442) scale(1.48)">
+                <ellipse cx="0" cy="1.5" rx="16" ry="3.8" fill="rgba(0,0,0,0.16)"/>
+                <path d="M-2.5,1 Q-1,-15 0,-28 M0,-14 Q-10,-22 -14,-28 M0,-16 Q11,-23 14,-28" fill="none" stroke="var(--fuji-trunk)" stroke-width="4.2" stroke-linecap="round"/>
+                <circle cx="-13" cy="-30" r="13" fill="var(--fuji-sakura-1)"/><circle cx="13" cy="-29" r="12.5" fill="var(--fuji-sakura-1)"/><circle cx="0" cy="-40" r="16.5" fill="var(--fuji-sakura-2)"/><circle cx="-4" cy="-43" r="9.5" fill="var(--fuji-sakura-hi)" opacity="0.85"/>
+              </g>
+              <g transform="translate(1192, 424) scale(1.44)">
+                <ellipse cx="0" cy="1.5" rx="15" ry="3.6" fill="rgba(0,0,0,0.16)"/>
+                <path d="M-2.2,1 Q-1,-14 0,-26 M0,-13 Q-9,-20 -12,-25 M0,-15 Q9,-21 12,-26" fill="none" stroke="var(--fuji-trunk)" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="-11" cy="-27" r="12" fill="var(--fuji-sakura-1)"/><circle cx="12" cy="-26" r="11.5" fill="var(--fuji-sakura-1)"/><circle cx="0" cy="-36" r="15" fill="var(--fuji-sakura-2)"/><circle cx="-3" cy="-40" r="8.5" fill="var(--fuji-sakura-hi)" opacity="0.84"/>
+              </g>
+              <g transform="translate(1458, 438) scale(1.5)">
+                <ellipse cx="0" cy="1.5" rx="16" ry="3.8" fill="rgba(0,0,0,0.16)"/>
+                <path d="M-2.5,1 Q-1.5,-16 0,-28 M0,-14 Q-10,-22 -14,-28 M0,-16 Q11,-23 14,-28" fill="none" stroke="var(--fuji-trunk)" stroke-width="4.4" stroke-linecap="round"/>
+                <circle cx="-13" cy="-30" r="13.5" fill="var(--fuji-sakura-1)"/><circle cx="13" cy="-29" r="12.5" fill="var(--fuji-sakura-1)"/><circle cx="0" cy="-40" r="17" fill="var(--fuji-sakura-2)"/><circle cx="-4" cy="-44" r="9.5" fill="var(--fuji-sakura-hi)" opacity="0.84"/>
+              </g>
+            </g>
 
-          <!-- Large Lush Pink Sakura Blossom Trees with Grounded Shadows -->
-          <g class="vil-sway">
-            <!-- Left Foreground Sakura -->
-            <g transform="translate(342, 346) scale(1.24)">
-              <ellipse cx="0" cy="2" rx="13" ry="3.2" fill="rgba(0,0,0,0.15)"/>
-              <rect x="-2.4" y="-22" width="4.8" height="24" rx="2" fill="var(--fuji-trunk)"/>
-              <path d="M0,-12 L-8,-19" stroke="var(--fuji-trunk)" stroke-width="2.4" stroke-linecap="round"/>
-              <circle cx="-11" cy="-24" r="11" fill="var(--fuji-sakura-1)"/>
-              <circle cx="10" cy="-22" r="10.5" fill="var(--fuji-sakura-1)"/>
-              <circle cx="0" cy="-32" r="13.5" fill="var(--fuji-sakura-2)"/>
-              <circle cx="-4" cy="-35" r="7.5" fill="var(--fuji-sakura-hi)" opacity="0.88"/>
+            <!-- Exact Cozy Storybook Alpine Cottage -->
+            <g class="landscape-hut" transform="translate(615, 362)">
+              <rect x="37" y="-17" width="8" height="20" rx="2" class="hut-chimney"/>
+              <rect x="35" y="-19.5" width="12" height="3.5" rx="1.5" class="hut-chimney"/>
+              <circle cx="41" cy="-24" r="2.6" class="hut-smoke-puff"/>
+              <circle cx="43" cy="-31" r="3.4" class="hut-smoke-puff p2"/>
+              <rect x="6" y="6" width="48" height="33" rx="3.5" class="hut-body"/>
+              <rect x="5" y="36.5" width="50" height="3.5" rx="1.5" fill="rgba(0,0,0,0.2)"/>
+              <line x1="7" y1="14" x2="53" y2="14" class="hut-plank"/>
+              <line x1="7" y1="22" x2="53" y2="22" class="hut-plank"/>
+              <line x1="7" y1="30" x2="53" y2="30" class="hut-plank"/>
+              <path d="M12,38 L12,21 A6.5,6.5 0 0,1 25,21 L25,38 Z" class="hut-door"/>
+              <circle cx="22" cy="28" r="1.2" fill="#ffe082"/>
+              <circle cx="40" cy="22" r="16" fill="url(#about-fuji-hut-win-glow)"/>
+              <rect x="31" y="13" width="18" height="18" rx="3" class="hut-window-frame"/>
+              <rect x="33" y="15" width="14" height="14" rx="2" class="hut-window"/>
+              <line x1="40" y1="15" x2="40" y2="29" stroke="var(--fuji-hut-trim)" stroke-width="1.3"/>
+              <line x1="33" y1="22" x2="47" y2="22" stroke="var(--fuji-hut-trim)" stroke-width="1.3"/>
+              <rect x="30" y="30" width="20" height="3" rx="1.5" class="hut-door"/>
+              <path d="M-2,9 Q29,-17 62,9 L57,12 Q29,-11 3,12 Z" fill="rgba(0,0,0,0.18)"/>
+              <path d="M-3,8 Q29,-18 63,8 L56,9 Q29,-11 4,9 Z" class="hut-roof"/>
+              <polygon points="30,-15 58,8 2,8" class="hut-roof"/>
+              <path d="M2,8 Q29,-16 58,8" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" stroke-linecap="round"/>
             </g>
-            <!-- Right Meadow Sakura -->
-            <g transform="translate(718, 348) scale(1.18)">
-              <ellipse cx="0" cy="2" rx="12" ry="3" fill="rgba(0,0,0,0.15)"/>
-              <rect x="-2.4" y="-20" width="4.8" height="22" rx="2" fill="var(--fuji-trunk)"/>
-              <circle cx="-10" cy="-21" r="10" fill="var(--fuji-sakura-1)"/>
-              <circle cx="9" cy="-20" r="9.5" fill="var(--fuji-sakura-1)"/>
-              <circle cx="0" cy="-29" r="12.5" fill="var(--fuji-sakura-2)"/>
-              <circle cx="-3" cy="-32" r="6.8" fill="var(--fuji-sakura-hi)" opacity="0.88"/>
-            </g>
-          </g>
 
-          <g class="vil-sway-2">
-            <!-- Midground Sakura Near Slope -->
-            <g transform="translate(476, 330) scale(1.06)">
-              <ellipse cx="0" cy="2" rx="11" ry="2.8" fill="rgba(0,0,0,0.14)"/>
-              <rect x="-2.2" y="-19" width="4.4" height="21" rx="2" fill="var(--fuji-trunk)"/>
-              <circle cx="-9" cy="-20" r="9.5" fill="var(--fuji-sakura-1)"/>
-              <circle cx="8" cy="-19" r="9" fill="var(--fuji-sakura-1)"/>
-              <circle cx="0" cy="-27" r="11.5" fill="var(--fuji-sakura-2)"/>
-              <circle cx="-3" cy="-30" r="6" fill="var(--fuji-sakura-hi)" opacity="0.88"/>
+            <!-- Exact Center Campfire & Daytime Smoke Transition -->
+            <g class="landscape-campfire cp-center" transform="translate(735, 412)">
+              <circle cx="0" cy="-10" r="32" fill="url(#about-fire-ambient-glow)" class="fire-glow-aura"/>
+              <ellipse cx="-16" cy="3" rx="4.2" ry="2.7" class="fire-stone"/>
+              <ellipse cx="-9" cy="5" rx="4.6" ry="2.9" class="fire-stone"/>
+              <ellipse cx="0" cy="6" rx="5.2" ry="3.1" class="fire-stone"/>
+              <ellipse cx="9" cy="5" rx="4.6" ry="2.9" class="fire-stone"/>
+              <ellipse cx="16" cy="3" rx="4.2" ry="2.7" class="fire-stone"/>
+              <ellipse cx="0" cy="1" rx="10" ry="3.5" class="fire-coal"/>
+              <polygon points="-16,4 -13,6 14,-3 12,-5" class="fire-log-bar"/>
+              <polygon points="16,4 13,6 -14,-3 -12,-5" class="fire-log-bar"/>
+              <polygon points="-11,5 -9,7 11,5 13,3" class="fire-log-bar"/>
+              <g class="fire-flame-group">
+                <path class="flame-layer-outer" d="M0,-28 C-7,-16 -9.5,-6 -9,-2 C-9,2 0,2.5 0,2.5 C0,2.5 9,2 9,-2 C9.5,-6 7,-16 0,-28 Z"/>
+                <path class="flame-layer-mid" d="M0,-21 C-5,-11 -6.2,-4 -6,-1 C-6,1 0,1.2 0,1.2 C0,1.2 6,1 6,-1 C6.2,-4 5,-11 0,-21 Z"/>
+                <path class="flame-layer-core" d="M0,-13 C-3,-6 -3.2,-2 -3,-0.5 C-3,0.5 0,0.5 0,0.5 C0,0.5 3,0.5 3,-0.5 C3.2,-2 3,-6 0,-13 Z"/>
+              </g>
+              <circle cx="2" cy="-16" r="1.3" class="fire-ember-spark"/>
+              <circle cx="-4" cy="-22" r="1.5" class="fire-ember-spark s2"/>
+              <circle cx="5" cy="-28" r="1.2" class="fire-ember-spark s3"/>
+              <g class="fire-smoke-group">
+                <circle cx="0" cy="-4" r="3.2" class="fire-smoke-puff"/>
+                <circle cx="3" cy="-10" r="4" class="fire-smoke-puff s2"/>
+                <circle cx="-2" cy="-15" r="4.5" class="fire-smoke-puff s3"/>
+              </g>
             </g>
-            <!-- Far Left Sakura Tree (for Mobile View Balance) -->
-            <g transform="translate(136, 338) scale(1.18)">
-              <ellipse cx="0" cy="2" rx="12" ry="3" fill="rgba(0,0,0,0.15)"/>
-              <rect x="-2.4" y="-20" width="4.8" height="22" rx="2" fill="var(--fuji-trunk)"/>
-              <circle cx="-10" cy="-21" r="10" fill="var(--fuji-sakura-1)"/>
-              <circle cx="9" cy="-20" r="9.5" fill="var(--fuji-sakura-1)"/>
-              <circle cx="0" cy="-29" r="12" fill="var(--fuji-sakura-2)"/>
-              <circle cx="-3" cy="-32" r="6.5" fill="var(--fuji-sakura-hi)" opacity="0.88"/>
-            </g>
-            <!-- Far Right Ridge Sakura -->
-            <g transform="translate(852, 344) scale(1.26)">
-              <ellipse cx="0" cy="2" rx="13" ry="3.2" fill="rgba(0,0,0,0.15)"/>
-              <rect x="-2.4" y="-21" width="4.8" height="23" rx="2" fill="var(--fuji-trunk)"/>
-              <circle cx="-10" cy="-22" r="10" fill="var(--fuji-sakura-1)"/>
-              <circle cx="10" cy="-21" r="9.5" fill="var(--fuji-sakura-1)"/>
-              <circle cx="0" cy="-30" r="12.5" fill="var(--fuji-sakura-2)"/>
-              <circle cx="-3" cy="-33" r="6.8" fill="var(--fuji-sakura-hi)" opacity="0.88"/>
-            </g>
-          </g>
 
-          <!-- Whimsical Blooming Storybook Cacti -->
-          <g transform="translate(418, 358)">
-            <ellipse cx="0" cy="1.5" rx="11" ry="2.8" fill="rgba(0,0,0,0.15)"/>
-            <rect x="-3.5" y="-24" width="7" height="25" rx="3.5" fill="var(--fuji-cactus-1)"/>
-            <rect x="-2.5" y="-22" width="2.4" height="21" rx="1.2" fill="var(--fuji-cactus-2)"/>
-            <path d="M-3.5,-11 H-9.5 Q-12,-11 -12,-14.5 V-19.5" fill="none" stroke="var(--fuji-cactus-2)" stroke-width="4" stroke-linecap="round"/>
-            <path d="M3.5,-14 H9.5 Q12,-14 12,-17.5 V-22" fill="none" stroke="var(--fuji-cactus-2)" stroke-width="3.6" stroke-linecap="round"/>
-            <circle cx="-1.6" cy="-25" r="1.8" fill="var(--fuji-cactus-flower)"/>
-            <circle cx="1.6" cy="-25" r="1.8" fill="var(--fuji-cactus-flower)"/>
-            <circle cx="0" cy="-26.5" r="1.8" fill="var(--fuji-cactus-flower)"/>
-            <circle cx="0" cy="-25" r="1" fill="#ffe082"/>
-          </g>
-          <g transform="translate(806, 366) scale(0.9)">
-            <ellipse cx="0" cy="1.5" rx="10" ry="2.6" fill="rgba(0,0,0,0.14)"/>
-            <rect x="-3.5" y="-22" width="7" height="23" rx="3.5" fill="var(--fuji-cactus-1)"/>
-            <path d="M-3.5,-11 H-9 Q-11,-11 -11,-14.5 V-19" fill="none" stroke="var(--fuji-cactus-2)" stroke-width="3.8" stroke-linecap="round"/>
-            <path d="M3.5,-14 H8.5 Q10.5,-14 10.5,-17.5 V-21" fill="none" stroke="var(--fuji-cactus-2)" stroke-width="3.4" stroke-linecap="round"/>
-            <circle cx="0" cy="-23.5" r="2.6" fill="var(--fuji-cactus-flower)"/>
-            <circle cx="0" cy="-23.5" r="1" fill="#ffe082"/>
-          </g>
+            <!-- Exact Right Campfire -->
+            <g class="landscape-campfire cp-right" transform="translate(1350, 428)">
+              <circle cx="0" cy="-10" r="28" fill="url(#about-fire-ambient-glow)" class="fire-glow-aura"/>
+              <ellipse cx="-14" cy="3" rx="3.8" ry="2.5" class="fire-stone"/>
+              <ellipse cx="-7" cy="4.6" rx="4.2" ry="2.6" class="fire-stone"/>
+              <ellipse cx="0" cy="5.6" rx="4.6" ry="2.8" class="fire-stone"/>
+              <ellipse cx="7" cy="4.6" rx="4.2" ry="2.6" class="fire-stone"/>
+              <ellipse cx="14" cy="3" rx="3.8" ry="2.5" class="fire-stone"/>
+              <ellipse cx="0" cy="1" rx="8" ry="3" class="fire-coal"/>
+              <polygon points="-14,3 -11,5 12,-2 10,-4" class="fire-log-bar"/>
+              <polygon points="14,3 11,5 -12,-2 -10,-4" class="fire-log-bar"/>
+              <polygon points="-9,4 -7,6 9,4 11,2" class="fire-log-bar"/>
+              <g class="fire-flame-group">
+                <path class="flame-layer-outer" d="M0,-24 C-6,-14 -8.5,-5 -8,-1 C-8,2 0,2.5 0,2.5 C0,2.5 8,2 8,-1 C8.5,-5 6,-14 0,-24 Z"/>
+                <path class="flame-layer-mid" d="M0,-18 C-4,-10 -5.2,-3 -5,-0.5 C-5,1 0,1.2 0,1.2 C0,1.2 5,1 5,-0.5 C5.2,-3 4,-10 0,-18 Z"/>
+                <path class="flame-layer-core" d="M0,-11 C-2,-5 -2.2,-2 -2,0 C-2,0.5 0,0.5 0,0.5 C0,0.5 2,0.5 2,0 C2.2,-2 2,-5 0,-11 Z"/>
+              </g>
+              <g class="fire-smoke-group">
+                <circle cx="0" cy="-4" r="2.8" class="fire-smoke-puff"/>
+                <circle cx="-2" cy="-9" r="3.6" class="fire-smoke-puff s2"/>
+              </g>
+            </g>
 
-          <!-- Gentle Falling Snowflakes / Sakura Petals -->
-          <g opacity="0.72">
-            <circle class="drm-twinkle" cx="385" cy="212" r="2" fill="var(--fuji-sakura-hi)"/>
-            <circle class="drm-twinkle drm-twinkle-2" cx="496" cy="252" r="1.8" fill="var(--fuji-snow-1)"/>
-            <circle class="drm-twinkle drm-twinkle-3" cx="614" cy="226" r="2.1" fill="var(--fuji-sakura-hi)"/>
-            <circle class="drm-twinkle" cx="732" cy="268" r="1.7" fill="var(--fuji-snow-1)"/>
-            <circle class="drm-twinkle drm-twinkle-2" cx="826" cy="204" r="1.9" fill="var(--fuji-sakura-hi)"/>
+            <!-- Exact Storybook Botanical Plains Cacti Including Center Saguaro Cluster -->
+            <g>
+              <!-- Center-Left Plain (x: 480) -->
+              <path class="plains-cactus" d="M482,480 L482,415 Q482,409 486,409 Q490,409 490,415 L490,480 Z"/>
+              <path class="plains-cactus-hi" d="M484,475 L484,415 Q484,412 486,412 L486,475 Z"/>
+              <path class="plains-cactus" d="M482,442 L472,442 Q467,442 467,436 L467,422 Q467,417 471,417 Q475,417 475,422 L475,434 L482,434 Z"/>
+              <path class="plains-cactus" d="M490,450 L500,450 Q505,450 505,444 L505,428 Q505,423 509,423 Q513,423 513,428 L513,442 Q513,458 500,458 L490,458 Z"/>
+              <circle cx="471" cy="416" r="2.4" class="plains-cactus-flower"/>
+
+              <!-- Center Saguaro & Blooming Barrel Cluster (x: 780) -->
+              <g transform="translate(780, 466)">
+                <ellipse cx="4" cy="2" rx="21" ry="4.6" fill="rgba(0,0,0,0.16)"/>
+                <ellipse class="plains-cactus" cx="18" cy="-7" rx="8" ry="9.5"/>
+                <ellipse class="plains-cactus-hi" cx="16.5" cy="-8" rx="4.5" ry="7.5"/>
+                <rect class="plains-cactus" x="-6.5" y="-66" width="13" height="68" rx="6.5"/>
+                <rect class="plains-cactus-hi" x="-4.5" y="-62" width="4.5" height="60" rx="2.2"/>
+                <path class="plains-cactus" d="M-6,-28 H-16 Q-22,-28 -22,-35 V-50 Q-22,-55 -17,-55 Q-12,-55 -12,-50 V-38 H-6 Z"/>
+                <path class="plains-cactus-hi" d="M-19.5,-36 V-50 Q-19.5,-53 -17,-53 Q-15.5,-53 -15.5,-50 V-36 Z"/>
+                <path class="plains-cactus" d="M6.5,-36 H16 Q22,-36 22,-43 V-58 Q22,-63 17,-63 Q12,-63 12,-58 V-46 H6.5 Z"/>
+                <path class="plains-cactus-hi" d="M14.5,-44 V-58 Q14.5,-61 17,-61 Q18.5,-61 18.5,-58 V-44 Z"/>
+                <line x1="0" y1="-56" x2="0" y2="-10" class="cactus-spine" opacity="0.55"/>
+                <g transform="translate(0, -68)"><circle cx="-3" cy="0" r="2.6" class="plains-cactus-flower"/><circle cx="3" cy="0" r="2.6" class="plains-cactus-flower"/><circle cx="0" cy="-2.6" r="2.6" class="plains-cactus-flower"/><circle cx="0" cy="0" r="1.5" fill="#ffe082"/></g>
+                <g transform="translate(17, -64.5) scale(0.8)"><circle cx="-2.8" cy="0" r="2.4" class="plains-cactus-flower"/><circle cx="2.8" cy="0" r="2.4" class="plains-cactus-flower"/><circle cx="0" cy="-2.4" r="2.4" class="plains-cactus-flower"/><circle cx="0" cy="0" r="1.4" fill="#ffe082"/></g>
+                <g transform="translate(18, -17.5) scale(0.76)"><circle cx="-2.8" cy="0" r="2.4" class="plains-cactus-flower"/><circle cx="2.8" cy="0" r="2.4" class="plains-cactus-flower"/><circle cx="0" cy="-2.4" r="2.4" class="plains-cactus-flower"/><circle cx="0" cy="0" r="1.4" fill="#ffe082"/></g>
+              </g>
+
+              <!-- Right Plain (x: 1240) -->
+              <path class="plains-cactus" d="M1242,475 L1242,390 Q1242,383 1247,383 Q1252,383 1252,390 L1252,475 Z"/>
+              <path class="plains-cactus-hi" d="M1244.5,470 L1244.5,390 Q1244.5,386 1247,386 L1247,470 Z"/>
+              <path class="plains-cactus" d="M1242,422 L1230,422 Q1224,422 1224,415 L1224,398 Q1224,392 1229,392 Q1234,392 1234,398 L1234,413 L1242,413 Z"/>
+              <path class="plains-cactus" d="M1252,432 L1264,432 Q1270,432 1270,425 L1270,406 Q1270,400 1275,400 Q1280,400 1280,406 L1280,423 Q1280,441 1264,441 L1252,441 Z"/>
+              <circle cx="1247" cy="382" r="3" class="plains-cactus-flower"/>
+            </g>
           </g>
         </svg>
         <div class="about-dream-scrim"></div>
