@@ -5787,6 +5787,7 @@ footer span{color:var(--gold)}
   /* Mount Fuji mountain backdrop framing: spacious natural elevation without horizontal squishing */
   .mountain-layers-wrap{
     height:clamp(280px, 38vh, 380px);
+    height:clamp(280px, 38lvh, 380px);
     bottom:0;
     overflow:hidden;
   }
@@ -5806,6 +5807,8 @@ footer span{color:var(--gold)}
     display:block !important;
     left:calc(50% + clamp(280px, 38vh, 380px) * 0.4423 - 24px);
     bottom:calc(clamp(280px, 38vh, 380px) * 0.9538 - 14px);
+    left:calc(50% + clamp(280px, 38lvh, 380px) * 0.4423 - 24px);
+    bottom:calc(clamp(280px, 38lvh, 380px) * 0.9538 - 14px);
     transform:scale(0.85);
   }
   .fuji-smoke-right,
@@ -5829,6 +5832,7 @@ footer span{color:var(--gold)}
   /* Balanced, breezy clouds with proportional mobile sizing */
   .sky-clouds-wrap{
     height:48vh;
+    height:48lvh;
     overflow:hidden;
   }
   .sky-cloud{
@@ -5854,6 +5858,7 @@ footer span{color:var(--gold)}
   .sky-stars-wrap{
     display:block !important;
     height:55vh;
+    height:55lvh;
   }
   .sky-stars-wrap .star-1{ display:block !important; top:7%; left:12%; font-size:11px; }
   .sky-stars-wrap .star-2{ display:block !important; top:15%; left:38%; font-size:13px; }
@@ -6059,6 +6064,29 @@ footer span{color:var(--gold)}
     right:10px !important;
     bottom:calc(66px + env(safe-area-inset-bottom, 66px)) !important;
     border-radius:16px !important;
+  }
+}
+/* Lock fixed mobile backdrops to stable largest-viewport height (100lvh) on GPU layer so URL bar show/hide never jumps scenes while scrolling */
+@media(max-width:760px),(hover:none) and (pointer:coarse){
+  .m3-mountain-backdrop,
+  .site-village-backdrop,
+  .site-kite-backdrop,
+  .site-river-backdrop{
+    top:0;
+    left:0;
+    right:0;
+    bottom:auto;
+    width:100%;
+    height:100vh;
+    height:100lvh;
+    transform:translate3d(0,0,0);
+    backface-visibility:hidden;
+    contain:layout style size;
+  }
+}
+@media(min-width:761px) and (hover:none) and (pointer:coarse){
+  .mountain-layers-wrap{
+    height:clamp(360px, 52lvh, 600px);
   }
 }
 </style>
@@ -6586,15 +6614,6 @@ footer span{color:var(--gold)}
             <circle cx="0" cy="-41" r="17.5" fill="var(--fuji-sakura-2)"/>
             <circle cx="-4" cy="-45" r="10" fill="var(--fuji-sakura-hi)" opacity="0.86"/>
             <circle cx="10" cy="-36" r="7" fill="var(--fuji-sakura-hi)" opacity="0.72"/>
-          </g>
-          <!-- Sakura 4 (Right of Cottage, x: 702) -->
-          <g transform="translate(702, 426) scale(1.42)">
-            <ellipse cx="0" cy="1.5" rx="15" ry="3.6" fill="rgba(0,0,0,0.16)"/>
-            <path d="M-2.2,1 Q0,-14 1,-26 M1,-13 Q-8,-20 -11,-25 M1,-15 Q10,-21 12,-26" fill="none" stroke="var(--fuji-trunk)" stroke-width="3.8" stroke-linecap="round"/>
-            <circle cx="-10" cy="-27" r="11.5" fill="var(--fuji-sakura-1)"/>
-            <circle cx="11" cy="-26" r="11" fill="var(--fuji-sakura-1)"/>
-            <circle cx="1" cy="-36" r="14.5" fill="var(--fuji-sakura-2)"/>
-            <circle cx="-2" cy="-39" r="8" fill="var(--fuji-sakura-hi)" opacity="0.85"/>
           </g>
           <!-- Sakura 5 (Center-Right Valley Slope, x: 960) -->
           <g transform="translate(960, 442) scale(1.48)">
@@ -7930,25 +7949,41 @@ footer span{color:var(--gold)}
   window.__sceneCloudRange = window.__sceneCloudRange || { vilMin: -380, vilMax: 1760, kiteMin: -360, kiteMax: 1760, riverMin: -360, riverMax: 1760 };
   window.__rainGroundBounds = window.__rainGroundBounds || { siteTop: 0.90, siteBottom: 0.975, aboutTop: 0.875, aboutBottom: 0.965 };
 
+  var siteVilBackdrop = document.getElementById('site-village-backdrop');
   var siteVilSvg = document.querySelector('.site-village-svg');
   var siteVilCloudsAnchor = document.getElementById('site-vil-clouds-anchor');
   var siteVilWorldLift = document.getElementById('site-vil-world-lift');
+  var siteKiteBackdrop = document.getElementById('site-kite-backdrop');
   var siteKiteSvg = document.querySelector('.site-kite-svg');
   var siteKiteSkyAnchor = document.getElementById('site-kite-sky-anchor');
   var siteKiteSunGroup = document.getElementById('site-kite-sun-group');
   var siteKiteWorldLift = document.getElementById('site-kite-world-lift');
+  var siteRiverBackdrop = document.getElementById('site-river-backdrop');
   var siteRiverSvg = document.querySelector('.site-river-svg');
   var siteRiverSkyAnchor = document.getElementById('site-river-sky-anchor');
   var siteRiverOrbGroup = document.getElementById('site-river-orb-group');
   var siteRiverWorldLift = document.getElementById('site-river-world-lift');
   var navBarEl = document.querySelector('#nav-shell nav');
+  var framedSceneDims = {};
 
   function syncSiteSceneFraming(){
     var activeScene = root.getAttribute('data-bg-scene') || 'default';
     if(activeScene === 'default') return;
 
+    var activeBackdrop = activeScene === 'village' ? siteVilBackdrop : (activeScene === 'kite' ? siteKiteBackdrop : siteRiverBackdrop);
+    var measuredH = (activeBackdrop && activeBackdrop.clientHeight > 0) ? activeBackdrop.clientHeight : 0;
     var winW = window.innerWidth || 1200;
-    var winH = window.innerHeight || 800;
+    var rawH = measuredH || window.innerHeight || 800;
+    var isTouchViewport = window.matchMedia('(hover:none)').matches || winW <= 760;
+
+    // On mobile/touch viewports, ignore small vertical height oscillations caused by the browser URL bar hiding/showing during scroll
+    var prevDims = framedSceneDims[activeScene];
+    if(isTouchViewport && prevDims && Math.abs(winW - prevDims.w) < 2 && Math.abs(rawH - prevDims.h) < 160){
+      return;
+    }
+    framedSceneDims[activeScene] = { w: winW, h: rawH };
+
+    var winH = rawH;
     var aspect = (winW + 72) / Math.max(1, winH + 72);
     var cr = window.__sceneCloudRange;
     var rb = window.__rainGroundBounds;
@@ -8027,7 +8062,7 @@ footer span{color:var(--gold)}
     // Use resting nav height (immune to navIn's translateY entrance animation)
     var navH = navBarEl ? navBarEl.offsetHeight : 0;
     var navHeightFromBottom = navH > 0 ? Math.max(76, Math.min(130, navH + (winW <= 760 ? 16 : 20))) : 88;
-    var clearFromSvgBottomPx = navHeightFromBottom + 36 + 16;
+    var clearFromSvgBottomPx = navHeightFromBottom + 36 + 16 + (isTouchViewport ? 28 : 0);
     var scaleY = (winH + 72) / curVbH;
     var worldLiftY = Math.min(-32, Math.round((560 - 528) - (clearFromSvgBottomPx / Math.max(0.42, scaleY))));
     if(activeScene === 'village' && siteVilWorldLift){
@@ -8445,11 +8480,6 @@ footer span{color:var(--gold)}
                 <ellipse cx="0" cy="1.5" rx="16.5" ry="3.8" fill="rgba(0,0,0,0.16)"/>
                 <path d="M-2.5,1 Q-1,-15 0,-29 M0,-15 Q-11,-23 -15,-29 M0,-17 Q10,-24 14,-29" fill="none" stroke="var(--fuji-trunk)" stroke-width="4.4" stroke-linecap="round"/>
                 <circle cx="-14" cy="-31" r="13.5" fill="var(--fuji-sakura-1)"/><circle cx="13" cy="-30" r="12.5" fill="var(--fuji-sakura-1)"/><circle cx="0" cy="-41" r="17.5" fill="var(--fuji-sakura-2)"/><circle cx="-4" cy="-45" r="10" fill="var(--fuji-sakura-hi)" opacity="0.86"/><circle cx="10" cy="-36" r="7" fill="var(--fuji-sakura-hi)" opacity="0.72"/>
-              </g>
-              <g transform="translate(702, 426) scale(1.42)">
-                <ellipse cx="0" cy="1.5" rx="15" ry="3.6" fill="rgba(0,0,0,0.16)"/>
-                <path d="M-2.2,1 Q0,-14 1,-26 M1,-13 Q-8,-20 -11,-25 M1,-15 Q10,-21 12,-26" fill="none" stroke="var(--fuji-trunk)" stroke-width="3.8" stroke-linecap="round"/>
-                <circle cx="-10" cy="-27" r="11.5" fill="var(--fuji-sakura-1)"/><circle cx="11" cy="-26" r="11" fill="var(--fuji-sakura-1)"/><circle cx="1" cy="-36" r="14.5" fill="var(--fuji-sakura-2)"/><circle cx="-2" cy="-39" r="8" fill="var(--fuji-sakura-hi)" opacity="0.85"/>
               </g>
               <g transform="translate(960, 442) scale(1.48)">
                 <ellipse cx="0" cy="1.5" rx="16" ry="3.8" fill="rgba(0,0,0,0.16)"/>
@@ -11404,13 +11434,17 @@ if(!window.matchMedia('(hover:none)').matches){
   }
 
   let lastTime = performance.now();
-  let maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const mtnBackdropEl = document.querySelector('.m3-mountain-backdrop');
+  let stableWinW = window.innerWidth || 1200;
+  let stableWinH = (mtnBackdropEl && mtnBackdropEl.clientHeight > 0 ? mtnBackdropEl.clientHeight : window.innerHeight) || 800;
+  let maxScroll = Math.max(0, document.documentElement.scrollHeight - stableWinH);
+  let curScrollY = Math.max(0, maxScroll > 0 ? Math.min(window.scrollY || 0, maxScroll) : (window.scrollY || 0));
 
   function updateSmokePosition(){
     const mtnWrap = document.getElementById('mountain-layers-container');
-    if(!mtnWrap) return;
-    const w = mtnWrap.clientWidth || window.innerWidth;
-    const h = mtnWrap.clientHeight || 500;
+    if(!mtnWrap || mtnWrap.clientWidth <= 0 || mtnWrap.clientHeight <= 0) return;
+    const w = mtnWrap.clientWidth;
+    const h = mtnWrap.clientHeight;
     const svgAspect = 1600 / 520;
     const boxAspect = w / h;
     let scale, renderedW, renderedH, leftOffset;
@@ -11445,9 +11479,17 @@ if(!window.matchMedia('(hover:none)').matches){
   }
 
   window.addEventListener('resize', () => {
-    isMobilePerf = isTouchOnly || (window.innerWidth <= 760);
-    maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    updateSmokePosition();
+    const newW = window.innerWidth || 1200;
+    const measuredH = (mtnBackdropEl && mtnBackdropEl.clientHeight > 0 ? mtnBackdropEl.clientHeight : window.innerHeight) || 800;
+    isMobilePerf = isTouchOnly || (newW <= 760);
+    // On mobile/touch viewports, ignore small height fluctuations caused by URL bar collapsing/expanding while scrolling
+    const isUrlBarJitter = isMobilePerf && Math.abs(newW - stableWinW) < 2 && Math.abs(measuredH - stableWinH) < 160;
+    if(!isUrlBarJitter){
+      stableWinW = newW;
+      stableWinH = measuredH;
+      maxScroll = Math.max(0, document.documentElement.scrollHeight - stableWinH);
+      updateSmokePosition();
+    }
   }, { passive: true });
   updateSmokePosition();
 
@@ -11459,25 +11501,38 @@ if(!window.matchMedia('(hover:none)').matches){
     const dt = Math.min(Math.max((now - lastTime) / 1000, 0.0005), 0.1);
     lastTime = now;
 
-    const scrollY = window.scrollY;
-    const winW = window.innerWidth || 1200;
-    const winH = window.innerHeight || 800;
+    const rawScrollY = Math.max(0, maxScroll > 0 ? Math.min(window.scrollY || 0, maxScroll) : (window.scrollY || 0));
+    const winW = stableWinW || window.innerWidth || 1200;
+    const winH = stableWinH || window.innerHeight || 800;
 
-    // Smooth scroll progress bar (only update DOM when scrollY actually changes)
-    if(progressBar && maxScroll > 0 && scrollY !== lastScrollY){
-      lastScrollY = scrollY;
-      progressBar.style.width = ((scrollY / maxScroll) * 100) + '%';
+    // Smooth scroll progress bar (only update DOM when rawScrollY actually changes)
+    if(progressBar && maxScroll > 0 && rawScrollY !== lastScrollY){
+      lastScrollY = rawScrollY;
+      progressBar.style.width = ((rawScrollY / maxScroll) * 100) + '%';
     }
 
     const activeScene = document.documentElement.getAttribute('data-bg-scene') || 'default';
     if(activeScene !== prevAnimScene){
       prevAnimScene = activeScene;
       ambientDt = 0;
+      if(activeScene === 'default') updateSmokePosition();
     }
     ambientDt += dt;
     const runAmbient = !isMobilePerf || ambientDt >= 0.032;
     const stepDt = runAmbient ? ambientDt : 0;
     if(runAmbient) ambientDt = 0;
+
+    // Smoothly track scroll position on mobile to eliminate main-thread vs touch-compositor vertical jitter
+    if(isMobilePerf){
+      const scrollFollow = 1 - Math.exp(-20.0 * dt);
+      if(Math.abs(rawScrollY - curScrollY) < 0.05) curScrollY = rawScrollY;
+      else curScrollY += (rawScrollY - curScrollY) * scrollFollow;
+    } else {
+      curScrollY = rawScrollY;
+    }
+    const effScrollY = (isMobilePerf && maxScroll > 1)
+      ? (curScrollY / maxScroll) * Math.min(maxScroll, activeScene === 'default' ? 760 : 1050)
+      : curScrollY;
 
     // Tilt/cursor smoothing at uncapped display refresh rate (60/90/120/144/240Hz+)
     if(!isTouchOnly || sensorActive){
@@ -11517,11 +11572,11 @@ if(!window.matchMedia('(hover:none)').matches){
     const dx = (curMX - 0.5);
     const dy = (curMY - 0.5);
 
-    const parChanged = (dx !== lastParX || dy !== lastParY || scrollY !== lastScrollPar || activeScene !== lastParScene);
+    const parChanged = (dx !== lastParX || dy !== lastParY || effScrollY !== lastScrollPar || activeScene !== lastParScene);
     if(parChanged){
       lastParX = dx;
       lastParY = dy;
-      lastScrollPar = scrollY;
+      lastScrollPar = effScrollY;
       lastParScene = activeScene;
     }
 
@@ -11535,7 +11590,7 @@ if(!window.matchMedia('(hover:none)').matches){
           const vDepth = 0.8 + (idx % 3) * 0.5;
           const totalX = (vd.x) % (winW + 360);
           const renderX = totalX - 180 + (dx * 65 * vDepth);
-          const renderY = (winH * (vd.baseY / 100)) + (dy * 40 * vDepth) - (scrollY * 0.075 * vDepth);
+          const renderY = (winH * (vd.baseY / 100)) + (dy * 40 * vDepth) - (effScrollY * 0.075 * vDepth);
           vd.el.style.transform = `translate3d(${renderX}px, ${renderY}px, 0)`;
         });
       }
@@ -11543,7 +11598,7 @@ if(!window.matchMedia('(hover:none)').matches){
       // 3. Celestial Sun / Moon (Dynamic Reactive Sky Parallax)
       if(parChanged && celestial){
         const cdx = dx * 52;
-        const cdy = dy * 35 - (scrollY * 0.08);
+        const cdy = dy * 35 - (effScrollY * 0.08);
         celestial.style.transform = `translate3d(${cdx}px, ${cdy}px, 0)`;
       }
 
@@ -11552,7 +11607,7 @@ if(!window.matchMedia('(hover:none)').matches){
         planePos.x += planePos.speed * 42 * stepDt;
         const totalPlaneX = (planePos.x) % (winW + 400);
         const renderPlaneX = totalPlaneX - 250 + (dx * 40);
-        const renderPlaneY = (winH * (planePos.baseY / 100)) + (dy * 28) - (scrollY * 0.06);
+        const renderPlaneY = (winH * (planePos.baseY / 100)) + (dy * 28) - (effScrollY * 0.06);
         plane.style.transform = `translate3d(${renderPlaneX}px, ${renderPlaneY}px, 0)`;
       }
 
@@ -11565,7 +11620,7 @@ if(!window.matchMedia('(hover:none)').matches){
           const cDepth = 0.85 + (i % 3) * 0.6;
           const totalX = cd.x % (winW + 380);
           const renderX = totalX - 290 + (dx * 65 * cDepth);
-          const renderY = (winH * (cd.baseY / 100)) + (dy * 48 * cDepth) - (scrollY * 0.095 * cDepth);
+          const renderY = (winH * (cd.baseY / 100)) + (dy * 48 * cDepth) - (effScrollY * 0.095 * cDepth);
           cd.el.style.transform = `translate3d(${renderX}px, ${renderY}px, 0)`;
         }
       }
@@ -11578,16 +11633,16 @@ if(!window.matchMedia('(hover:none)').matches){
           const totalX = bd.x % (winW + 360);
           const renderX = totalX - 180 + (dx * 72 * bDepth);
           const baseYPx = winH * (bd.baseYPercent / 100);
-          const renderY = baseYPx + (dy * 52 * bDepth) - (scrollY * 0.11 * bDepth);
+          const renderY = baseYPx + (dy * 52 * bDepth) - (effScrollY * 0.11 * bDepth);
           bd.el.style.transform = `translate3d(${renderX}px, ${renderY}px, 0)`;
         });
       }
 
       // 7. Mountain Layers & Wind Turbines Parallax
       if(parChanged){
-        const scrollFarY = scrollY * 0.11 + dy * 24;
-        const scrollMidY = scrollY * 0.22 + dy * 48;
-        const scrollForeY = scrollY * 0.33 + dy * 72;
+        const scrollFarY = effScrollY * 0.11 + dy * 24;
+        const scrollMidY = effScrollY * 0.22 + dy * 48;
+        const scrollForeY = effScrollY * 0.33 + dy * 72;
 
         if(mtnGroupFar)    mtnGroupFar.style.transform    = `translate3d(${dx * 45}px, ${scrollFarY}px, 0)`;
         if(fujiSmoke)      fujiSmoke.style.transform      = `translate3d(${dx * 45}px, ${scrollFarY}px, 0)`;
@@ -11599,10 +11654,10 @@ if(!window.matchMedia('(hover:none)').matches){
       // 8. Rainy Village Layers Parallax & Slow X/Y Atmospheric Motion
       if(parChanged){
         if(vilLayerSky)    vilLayerSky.style.transform    = `translate3d(${dx * 28}px, ${dy * 16}px, 0)`;
-        if(vilLayerClouds) vilLayerClouds.style.transform = `translate3d(${dx * 58}px, ${dy * 32 - scrollY * 0.04}px, 0)`;
-        if(vilLayerFar)    vilLayerFar.style.transform    = `translate3d(${dx * 45}px, ${dy * 24 + scrollY * 0.05}px, 0)`;
-        if(vilLayerMid)    vilLayerMid.style.transform    = `translate3d(${dx * 88}px, ${dy * 42 + scrollY * 0.09}px, 0)`;
-        if(vilLayerFore)   vilLayerFore.style.transform   = `translate3d(${dx * 138}px, ${dy * 60 + scrollY * 0.13}px, 0)`;
+        if(vilLayerClouds) vilLayerClouds.style.transform = `translate3d(${dx * 58}px, ${dy * 32 - effScrollY * 0.04}px, 0)`;
+        if(vilLayerFar)    vilLayerFar.style.transform    = `translate3d(${dx * 45}px, ${dy * 24 + effScrollY * 0.05}px, 0)`;
+        if(vilLayerMid)    vilLayerMid.style.transform    = `translate3d(${dx * 88}px, ${dy * 42 + effScrollY * 0.09}px, 0)`;
+        if(vilLayerFore)   vilLayerFore.style.transform   = `translate3d(${dx * 138}px, ${dy * 60 + effScrollY * 0.13}px, 0)`;
         if(siteRainCanvas) siteRainCanvas.style.transform = `translate3d(${dx * 36}px, ${dy * 22}px, 0)`;
       }
 
@@ -11629,10 +11684,10 @@ if(!window.matchMedia('(hover:none)').matches){
       // 9. Kite Meadow Layers Parallax & Slow X/Y Breeze Physics
       if(parChanged){
         if(kiteLayerSky)    kiteLayerSky.style.transform    = `translate3d(${dx * 28}px, ${dy * 16}px, 0)`;
-        if(kiteLayerClouds) kiteLayerClouds.style.transform = `translate3d(${dx * 56}px, ${dy * 30 - scrollY * 0.04}px, 0)`;
-        if(kiteLayerFar)    kiteLayerFar.style.transform    = `translate3d(${dx * 45}px, ${dy * 24 + scrollY * 0.05}px, 0)`;
-        if(kiteLayerMid)    kiteLayerMid.style.transform    = `translate3d(${dx * 88}px, ${dy * 42 + scrollY * 0.09}px, 0)`;
-        if(kiteLayerFore)   kiteLayerFore.style.transform   = `translate3d(${dx * 138}px, ${dy * 60 + scrollY * 0.13}px, 0)`;
+        if(kiteLayerClouds) kiteLayerClouds.style.transform = `translate3d(${dx * 56}px, ${dy * 30 - effScrollY * 0.04}px, 0)`;
+        if(kiteLayerFar)    kiteLayerFar.style.transform    = `translate3d(${dx * 45}px, ${dy * 24 + effScrollY * 0.05}px, 0)`;
+        if(kiteLayerMid)    kiteLayerMid.style.transform    = `translate3d(${dx * 88}px, ${dy * 42 + effScrollY * 0.09}px, 0)`;
+        if(kiteLayerFore)   kiteLayerFore.style.transform   = `translate3d(${dx * 138}px, ${dy * 60 + effScrollY * 0.13}px, 0)`;
       }
 
       if(runAmbient){
@@ -11790,10 +11845,10 @@ if(!window.matchMedia('(hover:none)').matches){
       // 10. Misty River Valley Layers Parallax & Slow X/Y Atmospheric Motion
       if(parChanged){
         if(riverLayerSky)  riverLayerSky.style.transform  = `translate3d(${dx * 24}px, ${dy * 14}px, 0)`;
-        if(riverLayerMist) riverLayerMist.style.transform = `translate3d(${dx * 42}px, ${dy * 22 - scrollY * 0.03}px, 0)`;
-        if(riverLayerFar)  riverLayerFar.style.transform  = `translate3d(${dx * 40}px, ${dy * 20 + scrollY * 0.04}px, 0)`;
-        if(riverLayerMid)  riverLayerMid.style.transform  = `translate3d(${dx * 78}px, ${dy * 38 + scrollY * 0.08}px, 0)`;
-        if(riverLayerFore) riverLayerFore.style.transform = `translate3d(${dx * 126}px, ${dy * 56 + scrollY * 0.12}px, 0)`;
+        if(riverLayerMist) riverLayerMist.style.transform = `translate3d(${dx * 42}px, ${dy * 22 - effScrollY * 0.03}px, 0)`;
+        if(riverLayerFar)  riverLayerFar.style.transform  = `translate3d(${dx * 40}px, ${dy * 20 + effScrollY * 0.04}px, 0)`;
+        if(riverLayerMid)  riverLayerMid.style.transform  = `translate3d(${dx * 78}px, ${dy * 38 + effScrollY * 0.08}px, 0)`;
+        if(riverLayerFore) riverLayerFore.style.transform = `translate3d(${dx * 126}px, ${dy * 56 + effScrollY * 0.12}px, 0)`;
       }
 
       if(runAmbient){
@@ -11856,8 +11911,13 @@ if(!window.matchMedia('(hover:none)').matches){
   let lastTime = performance.now();
 
   function resize(){
-    width = window.innerWidth;
-    height = window.innerHeight;
+    const newW = window.innerWidth;
+    const parentH = canvas.parentElement ? canvas.parentElement.clientHeight : 0;
+    const newH = parentH > 0 ? parentH : window.innerHeight;
+    const isTouchMobile = window.matchMedia('(hover:none)').matches || newW <= 760;
+    if(isTouchMobile && Math.abs(newW - width) < 2 && height > 0 && Math.abs(newH - height) < 160) return;
+    width = newW;
+    height = newH;
     dpr = Math.min(window.devicePixelRatio || 1, width < 760 ? 1 : 1.5);
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
@@ -12178,9 +12238,14 @@ if(!window.matchMedia('(hover:none)').matches){
   }
 
   function resize(){
-    width = window.innerWidth || 1200;
-    height = window.innerHeight || 800;
-    const isMobile = width <= 760;
+    const newW = window.innerWidth || 1200;
+    const parentH = canvas.parentElement ? canvas.parentElement.clientHeight : 0;
+    const newH = (parentH > 0 ? parentH : window.innerHeight) || 800;
+    const isMobile = newW <= 760;
+    const isTouchMobile = window.matchMedia('(hover:none)').matches || isMobile;
+    if(isTouchMobile && Math.abs(newW - width) < 2 && height > 0 && Math.abs(newH - height) < 160) return;
+    width = newW;
+    height = newH;
     dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 1.25);
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
@@ -12686,9 +12751,13 @@ if(!window.matchMedia('(hover:none)').matches){
 
     function resize(){
       const rect = canvas.getBoundingClientRect();
-      width = Math.max(1, Math.round(rect.width || (opts.isViewport ? window.innerWidth + 48 : 300)));
-      height = Math.max(1, Math.round(rect.height || (opts.isViewport ? window.innerHeight + 48 : 200)));
-      const isCompact = (window.innerWidth || width) <= 760;
+      const newW = Math.max(1, Math.round(rect.width || (opts.isViewport ? window.innerWidth + 48 : 300)));
+      const newH = Math.max(1, Math.round(rect.height || (opts.isViewport ? window.innerHeight + 48 : 200)));
+      const isCompact = (window.innerWidth || newW) <= 760;
+      const isTouchMobile = window.matchMedia('(hover:none)').matches || isCompact;
+      if(opts.isViewport && isTouchMobile && Math.abs(newW - width) < 2 && height > 1 && Math.abs(newH - height) < 160) return;
+      width = newW;
+      height = newH;
       dpr = Math.min(window.devicePixelRatio || 1, isCompact ? 1 : (opts.maxDpr || 1.5));
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
