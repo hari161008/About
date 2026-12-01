@@ -12379,83 +12379,139 @@ if(!window.matchMedia('(hover:none)').matches){
 
   const layerA = frame.querySelector('.hero-pfp-layer-a') || frame.querySelector('.hero-pfp');
   let layerB = frame.querySelector('.hero-pfp-layer-b');
-  if(!layerB){
-    layerB = document.createElement('img');
-    layerB.className = 'hero-pfp hero-pfp-layer-b';
-    layerB.src = pfpList[0] || DEFAULT_PFPS[0];
-    layerB.alt = 'Hari Prabhu';
-    frame.appendChild(layerB);
+  const layerPool = new Map();
+  if(layerA){
+    layerA.decoding = 'async';
+    layerA.style.opacity = '1';
+    layerA.style.zIndex = '2';
+    layerPool.set(pfpList[0] || DEFAULT_PFPS[0], layerA);
+  }
+  if(layerB){
+    layerB.remove();
+    layerB = null;
   }
 
-  // Graceful fallback for layers if an asset fails to load
-  function attachFallback(imgEl){
+  // Downscale oversized profile images once offscreen (max 640px) so GPU texture memory stays tiny (<2MB vs 38MB)
+  const optimizedUrlCache = new Map();
+  function resolveOptimizedUrl(url){
+    if(!url) return Promise.resolve(url);
+    if(optimizedUrlCache.has(url)) return optimizedUrlCache.get(url);
+    const task = (async () => {
+      if(window.location && window.location.protocol === 'file:') return url;
+      if(typeof createImageBitmap !== 'function') return url;
+      try {
+        const res = await fetch(url, { mode: 'cors' });
+        if(!res.ok) return url;
+        const blob = await res.blob();
+        const bmp = await createImageBitmap(blob);
+        const maxDim = Math.max(bmp.width || 0, bmp.height || 0);
+        if(maxDim <= 640){
+          if(bmp.close) bmp.close();
+          return url;
+        }
+        const scale = 640 / maxDim;
+        const tw = Math.max(1, Math.round(bmp.width * scale));
+        const th = Math.max(1, Math.round(bmp.height * scale));
+        const c = document.createElement('canvas');
+        c.width = tw;
+        c.height = th;
+        const cctx = c.getContext('2d');
+        if(!cctx){
+          if(bmp.close) bmp.close();
+          return url;
+        }
+        cctx.drawImage(bmp, 0, 0, tw, th);
+        if(bmp.close) bmp.close();
+        const outBlob = await new Promise(resolve => c.toBlob(resolve, 'image/jpeg', 0.90));
+        if(!outBlob) return url;
+        return URL.createObjectURL(outBlob);
+      } catch(_){
+        return url;
+      }
+    })();
+    optimizedUrlCache.set(url, task);
+    return task;
+  }
+
+  function attachFallback(imgEl, origUrl){
     if(!imgEl) return;
     imgEl.addEventListener('error', function(){
       const src = this.src || '';
-      if(!this.dataset.fallbackTried && !src.includes('raw.githubusercontent.com')){
+      if(!this.dataset.fallbackTried && !src.includes('raw.githubusercontent.com') && !src.startsWith('blob:')){
         this.dataset.fallbackTried = '1';
-        const filename = decodeURIComponent(src).split('/').pop();
+        const filename = decodeURIComponent(origUrl || src).split('/').pop();
         if(filename){
           this.src = GITHUB_RAW_BASE + encodeURIComponent(filename);
           return;
         }
       }
       this.dataset.fallbackTried = '';
-      if(pfpList.length > 1){
-        setTimeout(nextSlide, 150);
-      }
     });
     imgEl.addEventListener('load', function(){
       this.dataset.fallbackTried = '';
     });
   }
-  attachFallback(layerA);
-  attachFallback(layerB);
+  if(layerA) attachFallback(layerA, pfpList[0] || DEFAULT_PFPS[0]);
 
-  let activeLayer = 'a';
-
-  const preloadedSet = new Set();
-  function preloadUrl(url){
-    if(!url || preloadedSet.has(url)) return;
-    preloadedSet.add(url);
-    const img = new Image();
-    img.decoding = 'async';
-    img.src = url;
-    if(typeof img.decode === 'function'){
-      img.decode().catch(() => {});
+  function getOrCreateSlideLayer(url){
+    if(!url) return Promise.resolve(null);
+    const existing = layerPool.get(url);
+    if(existing){
+      if(existing.dataset.ready === '1') return Promise.resolve(existing);
+      if(existing._readyPromise) return existing._readyPromise;
     }
+    const imgEl = existing || document.createElement('img');
+    imgEl.className = 'hero-pfp';
+    imgEl.alt = 'Hari Prabhu';
+    imgEl.decoding = 'async';
+    if(!existing){
+      imgEl.style.opacity = '0';
+      imgEl.style.zIndex = '1';
+      attachFallback(imgEl, url);
+      layerPool.set(url, imgEl);
+      frame.appendChild(imgEl);
+    }
+    imgEl._readyPromise = resolveOptimizedUrl(url).then(finalSrc => {
+      if(!existing || finalSrc !== url){
+        imgEl.src = finalSrc;
+      }
+      const finish = () => {
+        imgEl.dataset.ready = '1';
+        return imgEl;
+      };
+      if(typeof imgEl.decode === 'function'){
+        return imgEl.decode().then(finish, finish);
+      }
+      return finish();
+    });
+    return imgEl._readyPromise;
+  }
+
+  function preloadUrl(url){
+    if(!url) return;
+    getOrCreateSlideLayer(url);
   }
   function preloadNextSlide(){
     if(pfpList.length <= 1) return;
     preloadUrl(pfpList[(currentIndex + 1) % pfpList.length]);
   }
 
-  // Probe single image existence using Image object (async decode without main-thread stall)
-  function checkImage(url){
-    return new Promise((resolve) => {
-      const img = new Image();
-      img.decoding = 'async';
-      let settled = false;
-      img.onload = () => {
-        if(!settled){
-          settled = true;
-          resolve(true);
-        }
-      };
-      img.onerror = () => {
-        if(!settled){
-          settled = true;
-          resolve(false);
-        }
-      };
-      img.src = url;
-      setTimeout(() => {
-        if(!settled){
-          settled = true;
-          resolve(false);
-        }
-      }, 2500);
-    });
+  // Probe single image existence cleanly via lightweight HEAD request (zero pixel decode)
+  async function checkImage(url){
+    try {
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const tid = ctrl ? setTimeout(() => ctrl.abort(), 2500) : null;
+      const res = await fetch(url, {
+        method: 'HEAD',
+        cache: 'no-cache',
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      if(tid) clearTimeout(tid);
+      const ct = (res.headers && res.headers.get('content-type')) || '';
+      return res.ok && (!ct || ct.startsWith('image/'));
+    } catch(_){
+      return false;
+    }
   }
 
   // Probe number X for candidate extensions, prioritizing .png
@@ -12567,40 +12623,15 @@ if(!window.matchMedia('(hover:none)').matches){
       (dirItems || []).forEach(addFound);
       (ghItems || []).forEach(addFound);
 
-      // 2. Only fall back to gentle probing if neither directory nor GitHub API returned results
+      // 2. If neither directory nor GitHub API returned results, probe only beyond default 1..4 via lightweight HEAD
       if(foundMap.size === 0){
-        const zeroItem = await probeNumber(0);
-        if(zeroItem) addFound(zeroItem);
-
-        const BATCH_SIZE = 2;
-        const MAX_NUMBER = 16;
-        let consecutiveEmpty = 0;
-        let startNum = 1;
-
-        while(startNum <= MAX_NUMBER){
-          const batchNums = [];
-          for(let n = startNum; n < startNum + BATCH_SIZE && n <= MAX_NUMBER; n++){
-            batchNums.push(n);
-          }
-          const batchResults = await Promise.all(batchNums.map(probeNumber));
-          let foundAny = false;
-          for(const r of batchResults){
-            if(r){
-              foundAny = true;
-              addFound(r);
-            }
-          }
-
-          if(foundAny){
-            consecutiveEmpty = 0;
-          } else {
-            consecutiveEmpty++;
-            if(consecutiveEmpty >= 2){
-              break;
-            }
-          }
-          startNum += BATCH_SIZE;
-          await new Promise(r => setTimeout(r, 120));
+        const startExtra = DEFAULT_PFPS.length + 1;
+        const maxExtra = startExtra + 6;
+        for(let n = startExtra; n <= maxExtra; n++){
+          const item = await probeNumber(n);
+          if(!item) break;
+          addFound(item);
+          await new Promise(r => setTimeout(r, 80));
         }
       }
 
@@ -12614,10 +12645,9 @@ if(!window.matchMedia('(hover:none)').matches){
         } catch(_){}
 
         // If the first image was updated (e.g., Profile Picture 1.png added to replace .jpg)
-        if(layerA && activeLayer === 'a' && currentIndex === 0){
+        if(layerA && activeSlideEl === layerA && currentIndex === 0){
           if(layerA.src && !layerA.src.endsWith(newUrls[0])){
-            layerA.src = newUrls[0];
-            if(blurBg) blurBg.style.backgroundImage = `url('${newUrls[0]}')`;
+            resolveOptimizedUrl(newUrls[0]).then(s => { layerA.src = s; });
           }
         }
       }
@@ -12629,7 +12659,7 @@ if(!window.matchMedia('(hover:none)').matches){
     }
   }
 
-  // Defer background PFP probing until after initial page settle & browser idle
+  // Defer background PFP probing once until after initial page settle & browser idle
   const schedulePfpDiscovery = () => {
     if(window.location && window.location.protocol === 'file:') return;
     if('requestIdleCallback' in window){
@@ -12644,52 +12674,30 @@ if(!window.matchMedia('(hover:none)').matches){
     window.addEventListener('load', () => setTimeout(schedulePfpDiscovery, 5500), { once: true });
   }
 
-  // Re-discover when user returns to tab (only after initial discovery settled)
-  window.addEventListener('focus', () => {
-    if(initialDiscoveryDone && window.location && window.location.protocol !== 'file:') discoverPfps();
-  });
-  document.addEventListener('visibilitychange', () => {
-    if(initialDiscoveryDone && !document.hidden && window.location && window.location.protocol !== 'file:') discoverPfps();
-  });
-
-  // Periodic poll every 30s when tab is visible to pick up hot additions
-  setInterval(() => {
-    if(initialDiscoveryDone && !document.hidden && window.location && window.location.protocol !== 'file:') discoverPfps();
-  }, 30000);
-
+  let activeSlideEl = layerA;
   let slideToken = 0;
   function nextSlide(){
     if(pfpList.length <= 1) return;
     currentIndex = (currentIndex + 1) % pfpList.length;
     const nextUrl = pfpList[currentIndex];
     const token = ++slideToken;
-    const targetIsB = (activeLayer === 'a');
-    const showLayer = targetIsB ? layerB : layerA;
-    const hideLayer = targetIsB ? layerA : layerB;
-    if(!showLayer || !hideLayer) return;
 
-    showLayer.decoding = 'async';
-    showLayer.src = nextUrl;
-
-    const commitSwap = () => {
-      if(token !== slideToken) return;
+    getOrCreateSlideLayer(nextUrl).then(showLayer => {
+      if(!showLayer || token !== slideToken) return;
+      if(showLayer === activeSlideEl) return;
       requestAnimationFrame(() => {
         if(token !== slideToken) return;
+        const prevLayer = activeSlideEl;
+        showLayer.style.zIndex = '2';
         showLayer.style.opacity = '1';
-        hideLayer.style.opacity = '0';
-        activeLayer = targetIsB ? 'b' : 'a';
-        if(blurBg){
-          blurBg.style.backgroundImage = `url('${nextUrl}')`;
+        if(prevLayer){
+          prevLayer.style.zIndex = '1';
+          prevLayer.style.opacity = '0';
         }
+        activeSlideEl = showLayer;
         preloadNextSlide();
       });
-    };
-
-    if(typeof showLayer.decode === 'function'){
-      showLayer.decode().then(commitSwap, commitSwap);
-    } else {
-      commitSwap();
-    }
+    });
   }
 
   function isMobileMode(){
