@@ -248,6 +248,13 @@
       <polyline points="2 12 12 17 22 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
       <polyline points="2 17 12 22 22 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
+    <!-- Scene Theme Switcher (3-way Landscape & Swatch Icon) -->
+    <symbol id="ico-theme-switch" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="14" height="14" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.9"/>
+      <path d="M3.5 14.5l4-4 3 2.8 2.5-2.3 3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="8" cy="8.5" r="1.2" fill="currentColor"/>
+      <path d="M17 8h1.5A2.5 2.5 0 0 1 21 10.5v7A2.5 2.5 0 0 1 18.5 20h-7A2.5 2.5 0 0 1 9 17.5V18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    </symbol>
   </defs>
 </svg>
 
@@ -277,6 +284,78 @@
   --nav-bg:rgba(20,19,15,.88);
   --pfp-blur-filter:blur(36px) brightness(.32) saturate(.45);
   --pfp-blur-op:1;
+  --vil-sky-1:#161124;
+  --vil-sky-2:#281c42;
+  --vil-sky-3:#432b5e;
+  --vil-scrim:linear-gradient(180deg,rgba(16,13,24,.72) 0%,rgba(22,17,36,.42) 56%,rgba(22,17,36,0) 100%);
+  --vil-left-bg:rgba(20,14,34,.76);
+  --vil-cloud-1:rgba(36,22,64,.66);
+  --vil-cloud-2:rgba(52,33,88,.56);
+  --vil-cloud-hi:rgba(156,126,222,.22);
+  --vil-cloud-shadow:rgba(15,8,30,.46);
+  --vil-hill-1:#261b3f;
+  --vil-hill-2:#1c1530;
+  --vil-ground:#151226;
+  --vil-ground-line:#342963;
+  --vil-shadow:rgba(10,7,20,.44);
+  --vil-tree:#0f1228;
+  --vil-tree-hi:#1c2348;
+  --vil-berry:#9b4d96;
+  --vil-wall-1:#9369b8;
+  --vil-wall-2:#76529a;
+  --vil-roof-1:#7d1c56;
+  --vil-roof-spot:rgba(206,184,224,.38);
+  --vil-cottage-wall:#4c3d6e;
+  --vil-cottage-side:#372b54;
+  --vil-cottage-roof:#a64d68;
+  --vil-cottage-roof2:#7b374e;
+  --vil-tower-wall:#57487a;
+  --vil-tower-roof:#3b6c8c;
+  --vil-win-glow:#ffe484;
+  --vil-win-halo:rgba(255,214,96,.38);
+  --vil-door:#352238;
+  --vil-smoke:rgba(225,215,245,.28);
+  --drm-sky-1:#111424;
+  --drm-sky-2:#1b2038;
+  --drm-sky-3:#2a253e;
+  --drm-scrim:linear-gradient(180deg,rgba(14,16,28,.72) 0%,rgba(20,20,34,.42) 54%,rgba(20,20,34,0) 100%);
+  --drm-sun:#ffd466;
+  --drm-hill-left:#5e4732;
+  --drm-hill-left-hi:#7a5d3e;
+  --drm-hill-right:#733f24;
+  --drm-hill-right-hi:#8f4e2a;
+  --drm-hill-mid:#634a28;
+  --drm-hill-mid-hi:#7d5e31;
+  --drm-bridge:#7a361d;
+  --drm-bridge-brick:rgba(46,16,7,.34);
+  --drm-bridge-arch:#461c0e;
+  --drm-bridge-rim:#9e4926;
+  --drm-tree:#35593c;
+  --drm-tree-hi:#4c7a4f;
+  --drm-spire:#9c3e26;
+  --drm-trunk:#361e12;
+  --drm-car:#d94b3d;
+  --drm-lamp:#ffe484;
+  --drm-foliage-1:#4d2a16;
+  --drm-foliage-2:#63361c;
+  --drm-star:rgba(255,228,150,.75);
+  --kite-sky-1:#0b1c2c;
+  --kite-sky-2:#12324a;
+  --kite-sky-3:#1b4a63;
+  --kite-scrim:linear-gradient(180deg,rgba(11,26,38,.72) 0%,rgba(15,36,52,.42) 56%,rgba(15,36,52,0) 100%);
+  --kite-left-bg:rgba(14,32,46,.76);
+  --kite-sun:#ffe07d;
+  --kite-sun-halo:rgba(255,224,125,.28);
+  --kite-cloud:rgba(170,214,240,.28);
+  --kite-cloud-hi:rgba(226,245,255,.22);
+  --kite-hill-1:#123a4f;
+  --kite-hill-2:#174b5e;
+  --kite-tree:#103833;
+  --kite-tree-hi:#1c564b;
+  --kite-meadow-1:#234937;
+  --kite-meadow-2:#2d5c43;
+  --kite-meadow-blade:#447a58;
+  --kite-star-op:1;
 
   --r-card:28px;
   --r-pill:999px;
@@ -311,6 +390,78 @@
     --nav-bg:rgba(255,255,255,.9);
     --pfp-blur-filter:blur(36px) brightness(1.25) saturate(.5);
     --pfp-blur-op:0;
+    --vil-sky-1:#ebe5fa;
+    --vil-sky-2:#dcd2f4;
+    --vil-sky-3:#cabced;
+    --vil-scrim:linear-gradient(180deg,rgba(246,243,252,.84) 0%,rgba(246,243,252,.52) 56%,rgba(246,243,252,0) 100%);
+    --vil-left-bg:rgba(239,234,249,.80);
+    --vil-cloud-1:rgba(154,144,202,.46);
+    --vil-cloud-2:rgba(174,165,218,.42);
+    --vil-cloud-hi:rgba(255,255,255,.55);
+    --vil-cloud-shadow:rgba(108,98,158,.28);
+    --vil-hill-1:#8e9dc4;
+    --vil-hill-2:#7686b0;
+    --vil-ground:#5c6b94;
+    --vil-ground-line:#48567d;
+    --vil-shadow:rgba(34,36,68,.2);
+    --vil-tree:#2f3659;
+    --vil-tree-hi:#424c78;
+    --vil-berry:#b95e96;
+    --vil-wall-1:#c7a4de;
+    --vil-wall-2:#a983c4;
+    --vil-roof-1:#9c3b76;
+    --vil-roof-spot:rgba(250,242,255,.55);
+    --vil-cottage-wall:#efe8f6;
+    --vil-cottage-side:#d9cee6;
+    --vil-cottage-roof:#b95d82;
+    --vil-cottage-roof2:#944566;
+    --vil-tower-wall:#e4dcf0;
+    --vil-tower-roof:#606da8;
+    --vil-win-glow:#6b7e99;
+    --vil-win-halo:rgba(0,0,0,0);
+    --vil-door:#5d466e;
+    --vil-smoke:rgba(255,255,255,.58);
+    --drm-sky-1:#d6ede0;
+    --drm-sky-2:#e3f3e8;
+    --drm-sky-3:#f0f6e6;
+    --drm-scrim:linear-gradient(180deg,rgba(251,249,242,.82) 0%,rgba(251,249,242,.48) 54%,rgba(251,249,242,0) 100%);
+    --drm-sun:#f6d458;
+    --drm-hill-left:#ebd68b;
+    --drm-hill-left-hi:#f4e3a4;
+    --drm-hill-right:#f29b38;
+    --drm-hill-right-hi:#f7ae52;
+    --drm-hill-mid:#edc64a;
+    --drm-hill-mid-hi:#f5d569;
+    --drm-bridge:#e46b29;
+    --drm-bridge-brick:rgba(176,66,14,.28);
+    --drm-bridge-arch:#b54a16;
+    --drm-bridge-rim:#f28844;
+    --drm-tree:#4b7a38;
+    --drm-tree-hi:#69994a;
+    --drm-spire:#d95436;
+    --drm-trunk:#5c3318;
+    --drm-car:#d94336;
+    --drm-lamp:#fff1a8;
+    --drm-foliage-1:#ef8d1e;
+    --drm-foliage-2:#f7a42e;
+    --drm-star:rgba(255,255,255,.45);
+    --kite-sky-1:#2b9ad6;
+    --kite-sky-2:#5cc3f0;
+    --kite-sky-3:#a8e6f8;
+    --kite-scrim:linear-gradient(180deg,rgba(241,250,255,.82) 0%,rgba(241,250,255,.46) 56%,rgba(241,250,255,0) 100%);
+    --kite-left-bg:rgba(227,244,252,.82);
+    --kite-sun:#ffd83b;
+    --kite-sun-halo:rgba(255,216,59,.35);
+    --kite-cloud:rgba(255,255,255,.88);
+    --kite-cloud-hi:rgba(255,255,255,.98);
+    --kite-hill-1:#2ca9cc;
+    --kite-hill-2:#1d8aad;
+    --kite-tree:#165e49;
+    --kite-tree-hi:#237c5e;
+    --kite-meadow-1:#e6ea7c;
+    --kite-meadow-2:#d6db60;
+    --kite-meadow-blade:#9cb848;
+    --kite-star-op:0;
 
   }
 }
@@ -339,6 +490,78 @@
   --nav-bg:rgba(255,255,255,.9);
   --pfp-blur-filter:blur(36px) brightness(1.25) saturate(.5);
   --pfp-blur-op:0;
+  --vil-sky-1:#ebe5fa;
+  --vil-sky-2:#dcd2f4;
+  --vil-sky-3:#cabced;
+  --vil-scrim:linear-gradient(180deg,rgba(246,243,252,.84) 0%,rgba(246,243,252,.52) 56%,rgba(246,243,252,0) 100%);
+  --vil-left-bg:rgba(239,234,249,.80);
+  --vil-cloud-1:rgba(154,144,202,.46);
+  --vil-cloud-2:rgba(174,165,218,.42);
+  --vil-cloud-hi:rgba(255,255,255,.55);
+  --vil-cloud-shadow:rgba(108,98,158,.28);
+  --vil-hill-1:#8e9dc4;
+  --vil-hill-2:#7686b0;
+  --vil-ground:#5c6b94;
+  --vil-ground-line:#48567d;
+  --vil-shadow:rgba(34,36,68,.2);
+  --vil-tree:#2f3659;
+  --vil-tree-hi:#424c78;
+  --vil-berry:#b95e96;
+  --vil-wall-1:#c7a4de;
+  --vil-wall-2:#a983c4;
+  --vil-roof-1:#9c3b76;
+  --vil-roof-spot:rgba(250,242,255,.55);
+  --vil-cottage-wall:#efe8f6;
+  --vil-cottage-side:#d9cee6;
+  --vil-cottage-roof:#b95d82;
+  --vil-cottage-roof2:#944566;
+  --vil-tower-wall:#e4dcf0;
+  --vil-tower-roof:#606da8;
+  --vil-win-glow:#6b7e99;
+  --vil-win-halo:rgba(0,0,0,0);
+  --vil-door:#5d466e;
+  --vil-smoke:rgba(255,255,255,.58);
+  --drm-sky-1:#d6ede0;
+  --drm-sky-2:#e3f3e8;
+  --drm-sky-3:#f0f6e6;
+  --drm-scrim:linear-gradient(180deg,rgba(251,249,242,.82) 0%,rgba(251,249,242,.48) 54%,rgba(251,249,242,0) 100%);
+  --drm-sun:#f6d458;
+  --drm-hill-left:#ebd68b;
+  --drm-hill-left-hi:#f4e3a4;
+  --drm-hill-right:#f29b38;
+  --drm-hill-right-hi:#f7ae52;
+  --drm-hill-mid:#edc64a;
+  --drm-hill-mid-hi:#f5d569;
+  --drm-bridge:#e46b29;
+  --drm-bridge-brick:rgba(176,66,14,.28);
+  --drm-bridge-arch:#b54a16;
+  --drm-bridge-rim:#f28844;
+  --drm-tree:#4b7a38;
+  --drm-tree-hi:#69994a;
+  --drm-spire:#d95436;
+  --drm-trunk:#5c3318;
+  --drm-car:#d94336;
+  --drm-lamp:#fff1a8;
+  --drm-foliage-1:#ef8d1e;
+  --drm-foliage-2:#f7a42e;
+  --drm-star:rgba(255,255,255,.45);
+  --kite-sky-1:#2b9ad6;
+  --kite-sky-2:#5cc3f0;
+  --kite-sky-3:#a8e6f8;
+  --kite-scrim:linear-gradient(180deg,rgba(241,250,255,.82) 0%,rgba(241,250,255,.46) 56%,rgba(241,250,255,0) 100%);
+  --kite-left-bg:rgba(227,244,252,.82);
+  --kite-sun:#ffd83b;
+  --kite-sun-halo:rgba(255,216,59,.35);
+  --kite-cloud:rgba(255,255,255,.88);
+  --kite-cloud-hi:rgba(255,255,255,.98);
+  --kite-hill-1:#2ca9cc;
+  --kite-hill-2:#1d8aad;
+  --kite-tree:#165e49;
+  --kite-tree-hi:#237c5e;
+  --kite-meadow-1:#e6ea7c;
+  --kite-meadow-2:#d6db60;
+  --kite-meadow-blade:#9cb848;
+  --kite-star-op:0;
 }
 :root,body{transition:background-color .35s var(--ease),color .35s var(--ease)}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -452,6 +675,507 @@ body::after{
 @media(max-width:760px){
   #theme-toggle{width:38px;height:38px;top:max(14px,env(safe-area-inset-top,14px));right:max(14px,env(safe-area-inset-right,14px))}
   #theme-toggle svg.icon{width:17px;height:17px}
+}
+
+/* ── SCENE THEME TOGGLE & FULL-SITE STORYBOOK VILLAGE BACKDROP ── */
+#scene-toggle{
+  position:absolute;
+  top:max(18px,env(safe-area-inset-top,18px));
+  right:max(70px,calc(env(safe-area-inset-right,18px) + 52px));
+  z-index:300;
+  width:42px;height:42px;
+  border-radius:50%;
+  background:var(--nav-bg);
+  border:none;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  color:#7c7c7c;
+  transition:background .3s var(--ease),transform .25s var(--spring),color .3s var(--ease),box-shadow .3s var(--ease);
+  -webkit-tap-highlight-color:transparent;
+  box-shadow:0 8px 24px var(--sh-6);
+}
+#scene-toggle svg.icon{width:19px;height:19px;transition:filter .3s var(--ease),color .3s var(--ease)}
+#scene-toggle.is-village{color:#b69df8}
+#scene-toggle.is-village svg.icon{filter:drop-shadow(0 0 7px rgba(182,157,248,.85)) drop-shadow(0 0 2px rgba(234,196,53,.6))}
+:root[data-theme="light"] #scene-toggle.is-village{color:#5e4ca6}
+:root[data-theme="light"] #scene-toggle.is-village svg.icon{filter:drop-shadow(0 0 6px rgba(94,76,166,.45))}
+#scene-toggle:hover{transform:scale(1.1);box-shadow:0 0 16px rgba(182,157,248,.28)}
+#scene-toggle:active{transform:scale(.92)}
+@media(max-width:760px){
+  #scene-toggle{width:38px;height:38px;top:max(14px,env(safe-area-inset-top,14px));right:max(60px,calc(env(safe-area-inset-right,14px) + 46px))}
+  #scene-toggle svg.icon{width:17px;height:17px}
+}
+
+.site-village-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  overflow:hidden;
+  background:linear-gradient(180deg,var(--vil-sky-1) 0%,var(--vil-sky-2) 56%,var(--vil-sky-3) 100%);
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .55s var(--ease),visibility .55s var(--ease),background .35s var(--ease);
+}
+.site-village-svg{
+  position:absolute;
+  inset:-36px;
+  width:calc(100% + 72px);
+  height:calc(100% + 72px);
+  display:block;
+  pointer-events:none;
+}
+#vil-layer-sky,#vil-layer-clouds,#vil-layer-far,#vil-layer-mid,#vil-layer-fore{
+  will-change:transform;
+}
+.site-village-rain-canvas{
+  position:absolute;
+  inset:-24px;
+  width:calc(100% + 48px);
+  height:calc(100% + 48px);
+  display:block;
+  pointer-events:none;
+  z-index:1;
+  will-change:transform;
+}
+.m3-mountain-backdrop,.m3-bg-floaters,.amb,#cg{
+  transition:opacity .55s var(--ease),visibility .55s var(--ease);
+}
+:root[data-bg-scene="village"] .site-village-backdrop{
+  opacity:1;
+  visibility:visible;
+}
+:root[data-bg-scene="village"] .m3-mountain-backdrop,
+:root[data-bg-scene="village"] .m3-bg-floaters,
+:root[data-bg-scene="village"] .amb,
+:root[data-bg-scene="village"] #cg{
+  opacity:0!important;
+  visibility:hidden;
+}
+:root[data-bg-scene="village"] body::after{
+  opacity:0;
+}
+:root[data-bg-scene="village"]{
+  --gold:#c4a7ff;
+  --gold-dark:#9370db;
+  --gold-dim:rgba(196,167,255,.15);
+  --gold-mid:rgba(196,167,255,.24);
+  --gold-glow:rgba(176,138,255,.42);
+  --bg:#110d1b;
+  --s1:#191329;
+  --s2:#221a36;
+  --s3:#2b2244;
+  --s4:#362b54;
+  --text:#f4f0ff;
+  --text2:rgba(244,240,255,.7);
+  --text3:rgba(244,240,255,.44);
+  --nav-bg:rgba(25,19,41,.88);
+}
+:root[data-bg-scene="village"] #scroll-progress{
+  background:linear-gradient(90deg,#9f7aea,#d9c7ff,#9f7aea);
+  box-shadow:0 0 12px rgba(176,138,255,.75);
+}
+:root[data-bg-scene="village"] ::-webkit-scrollbar-thumb{
+  background:rgba(196,167,255,.35);
+}
+:root[data-bg-scene="village"] .nav-sep{
+  background:rgba(196,167,255,.25);
+}
+:root[data-bg-scene="village"] .btn-gold{
+  background:#b794f4;
+  color:#120c1f;
+  box-shadow:0 8px 24px rgba(159,122,234,.38);
+}
+:root[data-bg-scene="village"] .btn-gold:hover{
+  background:#cbb2ff;
+  color:#0e0819;
+  box-shadow:0 14px 36px rgba(176,138,255,.52);
+}
+:root[data-bg-scene="village"] .btn-ghost:hover{
+  background:rgba(196,167,255,.2);
+  border-color:rgba(196,167,255,.45);
+}
+:root[data-bg-scene="village"] .hero-pfp-wrap:hover{
+  box-shadow:0 30px 80px var(--sh-8),0 0 36px rgba(176,138,255,.42);
+}
+:root[data-bg-scene="village"] .sk-filter-btn.active{
+  background:#b794f4;
+  color:#120c1f;
+  box-shadow:0 4px 18px rgba(159,122,234,.38);
+}
+:root[data-bg-scene="village"] .sk-toggle-btn:hover,
+:root[data-bg-scene="village"] .proj:hover .proj-arr,
+:root[data-bg-scene="village"] .app-showcase-card:hover .app-sc-cta-btn,
+:root[data-bg-scene="village"] .app-sc-cta-btn:hover{
+  background:#b794f4;
+  color:#120c1f;
+}
+:root[data-bg-scene="village"] .contact-card::after{
+  background:radial-gradient(520px circle at var(--cmx, 50%) var(--cmy, 50%), rgba(196,167,255,.18) 0%, rgba(196,167,255,.04) 45%, transparent 70%);
+}
+:root[data-bg-scene="village"] .upi-badge-chip,
+:root[data-bg-scene="village"] .copy-upi-btn{
+  border-color:rgba(196,167,255,.32);
+}
+:root[data-bg-scene="village"] .app-showcase-card,
+:root[data-bg-scene="village"] .proj,
+:root[data-bg-scene="village"] .contact-card,
+:root[data-bg-scene="village"] .donate-card{
+  background:rgba(25,19,41,.84);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+:root[data-bg-scene="village"] .skill-card{
+  background:rgba(25,19,41,.9);
+}
+@media(max-width:760px){
+  :root[data-bg-scene="village"] .app-showcase-card,
+  :root[data-bg-scene="village"] .proj,
+  :root[data-bg-scene="village"] .contact-card,
+  :root[data-bg-scene="village"] .donate-card{
+    background:rgba(25,19,41,.9);
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+  }
+}
+
+/* Light Mode + Rain Mode (Purple Day Drizzle + Lights Off) */
+:root[data-theme="light"][data-bg-scene="village"]{
+  --gold:#6a45b5;
+  --gold-dark:#4c2e8a;
+  --gold-dim:rgba(106,69,181,.12);
+  --gold-mid:rgba(106,69,181,.19);
+  --gold-glow:rgba(106,69,181,.32);
+  --bg:#f6f3fc;
+  --s1:#ffffff;
+  --s2:#efeaf9;
+  --s3:#e5ddf5;
+  --s4:#d8cef0;
+  --text:#1c1726;
+  --text2:rgba(28,23,38,.7);
+  --text3:rgba(28,23,38,.44);
+  --nav-bg:rgba(255,255,255,.9);
+}
+:root[data-theme="light"] .vil-lantern-halo,
+:root[data-theme="light"] .vil-win-halo{
+  opacity:0!important;
+  animation:none!important;
+}
+:root[data-theme="light"][data-bg-scene="village"] nav a{color:#4b357d}
+:root[data-theme="light"][data-bg-scene="village"] nav a:hover,
+:root[data-theme="light"][data-bg-scene="village"] nav a.active{background:#e7ddff;color:#27164f}
+:root[data-theme="light"][data-bg-scene="village"] .btn-gold{
+  background:#7c4dff;
+  color:#ffffff;
+  box-shadow:0 8px 24px rgba(124,77,255,.32);
+}
+:root[data-theme="light"][data-bg-scene="village"] .btn-gold:hover{
+  background:#6938f5;
+  color:#ffffff;
+  box-shadow:0 14px 36px rgba(124,77,255,.45);
+}
+:root[data-theme="light"][data-bg-scene="village"] .btn-ghost:hover,
+:root[data-theme="light"][data-bg-scene="village"] .sk-filter-btn:hover,
+:root[data-theme="light"][data-bg-scene="village"] .sk-filter-btn.active,
+:root[data-theme="light"][data-bg-scene="village"] .sk-toggle-btn:hover,
+:root[data-theme="light"][data-bg-scene="village"] .proj:hover .proj-arr,
+:root[data-theme="light"][data-bg-scene="village"] .skill-card:hover .sk-ext-badge,
+:root[data-theme="light"][data-bg-scene="village"] .app-showcase-card:hover .app-sc-cta-btn,
+:root[data-theme="light"][data-bg-scene="village"] .app-sc-cta-btn:hover,
+:root[data-theme="light"][data-bg-scene="village"] .copy-upi-btn:hover{
+  background:#e7ddff;
+  color:#27164f;
+}
+:root[data-theme="light"][data-bg-scene="village"] .sk-filter-btn.active{
+  box-shadow:0 4px 16px rgba(106,69,181,.24);
+}
+:root[data-theme="light"][data-bg-scene="village"] .sk-filter-btn.active .sk-count{
+  color:#27164f;
+}
+:root[data-theme="light"][data-bg-scene="village"] .app-showcase-card,
+:root[data-theme="light"][data-bg-scene="village"] .proj,
+:root[data-theme="light"][data-bg-scene="village"] .contact-card,
+:root[data-theme="light"][data-bg-scene="village"] .donate-card{
+  background:rgba(255,255,255,.86);
+}
+:root[data-theme="light"][data-bg-scene="village"] .skill-card{
+  background:rgba(255,255,255,.92);
+}
+@media(max-width:760px){
+  :root[data-theme="light"][data-bg-scene="village"] .app-showcase-card,
+  :root[data-theme="light"][data-bg-scene="village"] .proj,
+  :root[data-theme="light"][data-bg-scene="village"] .contact-card,
+  :root[data-theme="light"][data-bg-scene="village"] .donate-card{
+    background:rgba(255,255,255,.92);
+  }
+}
+@media(prefers-color-scheme:light){
+  :root:not([data-theme="dark"]) .vil-lantern-halo,
+  :root:not([data-theme="dark"]) .vil-win-halo{
+    opacity:0!important;
+    animation:none!important;
+  }
+  :root:not([data-theme="dark"])[data-bg-scene="village"]{
+    --gold:#6a45b5;
+    --gold-dark:#4c2e8a;
+    --gold-dim:rgba(106,69,181,.12);
+    --gold-mid:rgba(106,69,181,.19);
+    --gold-glow:rgba(106,69,181,.32);
+    --bg:#f6f3fc;
+    --s1:#ffffff;
+    --s2:#efeaf9;
+    --s3:#e5ddf5;
+    --s4:#d8cef0;
+    --text:#1c1726;
+    --text2:rgba(28,23,38,.7);
+    --text3:rgba(28,23,38,.44);
+    --nav-bg:rgba(255,255,255,.9);
+  }
+  :root:not([data-theme="dark"])[data-bg-scene="village"] nav a{color:#4b357d}
+  :root:not([data-theme="dark"])[data-bg-scene="village"] nav a:hover,
+  :root:not([data-theme="dark"])[data-bg-scene="village"] nav a.active{background:#e7ddff;color:#27164f}
+  :root:not([data-theme="dark"])[data-bg-scene="village"] .btn-gold{background:#7c4dff;color:#ffffff;box-shadow:0 8px 24px rgba(124,77,255,.32)}
+  :root:not([data-theme="dark"])[data-bg-scene="village"] .btn-gold:hover{background:#6938f5;color:#ffffff}
+  :root:not([data-theme="dark"])[data-bg-scene="village"] .btn-ghost:hover,
+  :root:not([data-theme="dark"])[data-bg-scene="village"] .sk-filter-btn:hover,
+  :root:not([data-theme="dark"])[data-bg-scene="village"] .sk-filter-btn.active,
+  :root:not([data-theme="dark"])[data-bg-scene="village"] .sk-toggle-btn:hover,
+  :root:not([data-theme="dark"])[data-bg-scene="village"] .proj:hover .proj-arr,
+  :root:not([data-theme="dark"])[data-bg-scene="village"] .skill-card:hover .sk-ext-badge,
+  :root:not([data-theme="dark"])[data-bg-scene="village"] .app-showcase-card:hover .app-sc-cta-btn,
+  :root:not([data-theme="dark"])[data-bg-scene="village"] .app-sc-cta-btn:hover,
+  :root:not([data-theme="dark"])[data-bg-scene="village"] .copy-upi-btn:hover{
+    background:#e7ddff;color:#27164f;
+  }
+  :root:not([data-theme="dark"])[data-bg-scene="village"] .app-showcase-card,
+  :root:not([data-theme="dark"])[data-bg-scene="village"] .proj,
+  :root:not([data-theme="dark"])[data-bg-scene="village"] .contact-card,
+  :root:not([data-theme="dark"])[data-bg-scene="village"] .donate-card{
+    background:rgba(255,255,255,.86);
+  }
+  :root:not([data-theme="dark"])[data-bg-scene="village"] .skill-card{
+    background:rgba(255,255,255,.92);
+  }
+  :root:not([data-theme="dark"]) #scene-toggle.is-village{color:#5e4ca6}
+  :root:not([data-theme="dark"]) #scene-toggle.is-village svg.icon{filter:drop-shadow(0 0 6px rgba(94,76,166,.45))}
+}
+
+/* ── KITE MEADOW THEME (3rd Scene Theme) ── */
+#scene-toggle.is-kite{color:#5ce1e6}
+#scene-toggle.is-kite svg.icon{filter:drop-shadow(0 0 7px rgba(92,225,230,.82)) drop-shadow(0 0 2px rgba(255,216,59,.55))}
+:root[data-theme="light"] #scene-toggle.is-kite{color:#0277bd}
+:root[data-theme="light"] #scene-toggle.is-kite svg.icon{filter:drop-shadow(0 0 6px rgba(2,119,189,.4))}
+
+.site-kite-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  overflow:hidden;
+  background:linear-gradient(180deg,var(--kite-sky-1) 0%,var(--kite-sky-2) 56%,var(--kite-sky-3) 100%);
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .55s var(--ease),visibility .55s var(--ease),background .35s var(--ease);
+}
+.site-kite-svg{
+  position:absolute;
+  inset:-36px;
+  width:calc(100% + 72px);
+  height:calc(100% + 72px);
+  display:block;
+  pointer-events:none;
+}
+#kite-layer-sky,#kite-layer-clouds,#kite-layer-far,#kite-layer-mid,#kite-layer-fore{
+  will-change:transform;
+}
+:root[data-bg-scene="kite"] .site-kite-backdrop{
+  opacity:1;
+  visibility:visible;
+}
+:root[data-bg-scene="kite"] .m3-mountain-backdrop,
+:root[data-bg-scene="kite"] .m3-bg-floaters,
+:root[data-bg-scene="kite"] .amb,
+:root[data-bg-scene="kite"] #cg{
+  opacity:0!important;
+  visibility:hidden;
+}
+:root[data-bg-scene="kite"] body::after{opacity:0}
+:root[data-bg-scene="kite"]{
+  --gold:#5ce1e6;
+  --gold-dark:#22b8cf;
+  --gold-dim:rgba(92,225,230,.15);
+  --gold-mid:rgba(92,225,230,.24);
+  --gold-glow:rgba(92,225,230,.38);
+  --bg:#0a1824;
+  --s1:#112434;
+  --s2:#183044;
+  --s3:#203e56;
+  --s4:#2a4e6b;
+  --text:#eef9ff;
+  --text2:rgba(238,249,255,.72);
+  --text3:rgba(238,249,255,.45);
+  --nav-bg:rgba(17,36,52,.88);
+}
+:root[data-bg-scene="kite"] #scroll-progress{
+  background:linear-gradient(90deg,#22b8cf,#ffd83b,#5ce1e6);
+  box-shadow:0 0 12px rgba(92,225,230,.75);
+}
+:root[data-bg-scene="kite"] ::-webkit-scrollbar-thumb{background:rgba(92,225,230,.35)}
+:root[data-bg-scene="kite"] .nav-sep{background:rgba(92,225,230,.25)}
+:root[data-bg-scene="kite"] .btn-gold{
+  background:#5ce1e6;
+  color:#07222b;
+  box-shadow:0 8px 24px rgba(34,184,207,.38);
+}
+:root[data-bg-scene="kite"] .btn-gold:hover{
+  background:#7ef0f5;
+  color:#041a21;
+  box-shadow:0 14px 36px rgba(92,225,230,.52);
+}
+:root[data-bg-scene="kite"] .btn-ghost:hover{
+  background:rgba(92,225,230,.2);
+  border-color:rgba(92,225,230,.45);
+}
+:root[data-bg-scene="kite"] .hero-pfp-wrap:hover{
+  box-shadow:0 30px 80px var(--sh-8),0 0 36px rgba(92,225,230,.4);
+}
+:root[data-bg-scene="kite"] .sk-filter-btn.active{
+  background:#5ce1e6;
+  color:#07222b;
+  box-shadow:0 4px 18px rgba(34,184,207,.38);
+}
+:root[data-bg-scene="kite"] .sk-toggle-btn:hover,
+:root[data-bg-scene="kite"] .proj:hover .proj-arr,
+:root[data-bg-scene="kite"] .app-showcase-card:hover .app-sc-cta-btn,
+:root[data-bg-scene="kite"] .app-sc-cta-btn:hover{
+  background:#5ce1e6;
+  color:#07222b;
+}
+:root[data-bg-scene="kite"] .contact-card::after{
+  background:radial-gradient(520px circle at var(--cmx, 50%) var(--cmy, 50%), rgba(92,225,230,.18) 0%, rgba(92,225,230,.04) 45%, transparent 70%);
+}
+:root[data-bg-scene="kite"] .upi-badge-chip,
+:root[data-bg-scene="kite"] .copy-upi-btn{border-color:rgba(92,225,230,.32)}
+:root[data-bg-scene="kite"] .app-showcase-card,
+:root[data-bg-scene="kite"] .proj,
+:root[data-bg-scene="kite"] .contact-card,
+:root[data-bg-scene="kite"] .donate-card{
+  background:rgba(17,36,52,.82);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+:root[data-bg-scene="kite"] .skill-card{background:rgba(17,36,52,.9)}
+@media(max-width:760px){
+  :root[data-bg-scene="kite"] .app-showcase-card,
+  :root[data-bg-scene="kite"] .proj,
+  :root[data-bg-scene="kite"] .contact-card,
+  :root[data-bg-scene="kite"] .donate-card{
+    background:rgba(17,36,52,.9);
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+  }
+}
+
+:root[data-theme="light"][data-bg-scene="kite"]{
+  --gold:#0277bd;
+  --gold-dark:#01579b;
+  --gold-dim:rgba(2,119,189,.12);
+  --gold-mid:rgba(2,119,189,.19);
+  --gold-glow:rgba(2,119,189,.32);
+  --bg:#f1faff;
+  --s1:#ffffff;
+  --s2:#e3f4fc;
+  --s3:#d2ecf9;
+  --s4:#bce1f4;
+  --text:#102432;
+  --text2:rgba(16,36,50,.72);
+  --text3:rgba(16,36,50,.46);
+  --nav-bg:rgba(255,255,255,.9);
+}
+:root[data-theme="light"][data-bg-scene="kite"] nav a{color:#0b4b75}
+:root[data-theme="light"][data-bg-scene="kite"] nav a:hover,
+:root[data-theme="light"][data-bg-scene="kite"] nav a.active{background:#d4effd;color:#01385c}
+:root[data-theme="light"][data-bg-scene="kite"] .btn-gold{
+  background:#0288d1;
+  color:#ffffff;
+  box-shadow:0 8px 24px rgba(2,136,209,.32);
+}
+:root[data-theme="light"][data-bg-scene="kite"] .btn-gold:hover{
+  background:#0277bd;
+  color:#ffffff;
+  box-shadow:0 14px 36px rgba(2,119,189,.44);
+}
+:root[data-theme="light"][data-bg-scene="kite"] .btn-ghost:hover,
+:root[data-theme="light"][data-bg-scene="kite"] .sk-filter-btn:hover,
+:root[data-theme="light"][data-bg-scene="kite"] .sk-filter-btn.active,
+:root[data-theme="light"][data-bg-scene="kite"] .sk-toggle-btn:hover,
+:root[data-theme="light"][data-bg-scene="kite"] .proj:hover .proj-arr,
+:root[data-theme="light"][data-bg-scene="kite"] .skill-card:hover .sk-ext-badge,
+:root[data-theme="light"][data-bg-scene="kite"] .app-showcase-card:hover .app-sc-cta-btn,
+:root[data-theme="light"][data-bg-scene="kite"] .app-sc-cta-btn:hover,
+:root[data-theme="light"][data-bg-scene="kite"] .copy-upi-btn:hover{
+  background:#d4effd;
+  color:#01385c;
+}
+:root[data-theme="light"][data-bg-scene="kite"] .sk-filter-btn.active{box-shadow:0 4px 16px rgba(2,119,189,.24)}
+:root[data-theme="light"][data-bg-scene="kite"] .sk-filter-btn.active .sk-count{color:#01385c}
+:root[data-theme="light"][data-bg-scene="kite"] .app-showcase-card,
+:root[data-theme="light"][data-bg-scene="kite"] .proj,
+:root[data-theme="light"][data-bg-scene="kite"] .contact-card,
+:root[data-theme="light"][data-bg-scene="kite"] .donate-card{
+  background:rgba(255,255,255,.84);
+}
+:root[data-theme="light"][data-bg-scene="kite"] .skill-card{background:rgba(255,255,255,.92)}
+@media(max-width:760px){
+  :root[data-theme="light"][data-bg-scene="kite"] .app-showcase-card,
+  :root[data-theme="light"][data-bg-scene="kite"] .proj,
+  :root[data-theme="light"][data-bg-scene="kite"] .contact-card,
+  :root[data-theme="light"][data-bg-scene="kite"] .donate-card{
+    background:rgba(255,255,255,.92);
+  }
+}
+@media(prefers-color-scheme:light){
+  :root:not([data-theme="dark"])[data-bg-scene="kite"]{
+    --gold:#0277bd;
+    --gold-dark:#01579b;
+    --gold-dim:rgba(2,119,189,.12);
+    --gold-mid:rgba(2,119,189,.19);
+    --gold-glow:rgba(2,119,189,.32);
+    --bg:#f1faff;
+    --s1:#ffffff;
+    --s2:#e3f4fc;
+    --s3:#d2ecf9;
+    --s4:#bce1f4;
+    --text:#102432;
+    --text2:rgba(16,36,50,.72);
+    --text3:rgba(16,36,50,.46);
+    --nav-bg:rgba(255,255,255,.9);
+  }
+  :root:not([data-theme="dark"])[data-bg-scene="kite"] nav a{color:#0b4b75}
+  :root:not([data-theme="dark"])[data-bg-scene="kite"] nav a:hover,
+  :root:not([data-theme="dark"])[data-bg-scene="kite"] nav a.active{background:#d4effd;color:#01385c}
+  :root:not([data-theme="dark"])[data-bg-scene="kite"] .btn-gold{background:#0288d1;color:#ffffff;box-shadow:0 8px 24px rgba(2,136,209,.32)}
+  :root:not([data-theme="dark"])[data-bg-scene="kite"] .btn-gold:hover{background:#0277bd;color:#ffffff}
+  :root:not([data-theme="dark"])[data-bg-scene="kite"] .btn-ghost:hover,
+  :root:not([data-theme="dark"])[data-bg-scene="kite"] .sk-filter-btn:hover,
+  :root:not([data-theme="dark"])[data-bg-scene="kite"] .sk-filter-btn.active,
+  :root:not([data-theme="dark"])[data-bg-scene="kite"] .sk-toggle-btn:hover,
+  :root:not([data-theme="dark"])[data-bg-scene="kite"] .proj:hover .proj-arr,
+  :root:not([data-theme="dark"])[data-bg-scene="kite"] .skill-card:hover .sk-ext-badge,
+  :root:not([data-theme="dark"])[data-bg-scene="kite"] .app-showcase-card:hover .app-sc-cta-btn,
+  :root:not([data-theme="dark"])[data-bg-scene="kite"] .app-sc-cta-btn:hover,
+  :root:not([data-theme="dark"])[data-bg-scene="kite"] .copy-upi-btn:hover{
+    background:#d4effd;color:#01385c;
+  }
+  :root:not([data-theme="dark"])[data-bg-scene="kite"] .app-showcase-card,
+  :root:not([data-theme="dark"])[data-bg-scene="kite"] .proj,
+  :root:not([data-theme="dark"])[data-bg-scene="kite"] .contact-card,
+  :root:not([data-theme="dark"])[data-bg-scene="kite"] .donate-card{
+    background:rgba(255,255,255,.84);
+  }
+  :root:not([data-theme="dark"])[data-bg-scene="kite"] .skill-card{background:rgba(255,255,255,.92)}
+  :root:not([data-theme="dark"]) #scene-toggle.is-kite{color:#0277bd}
+  :root:not([data-theme="dark"]) #scene-toggle.is-kite svg.icon{filter:drop-shadow(0 0 6px rgba(2,119,189,.4))}
 }
 
 /* ── NAV ── */
@@ -936,6 +1660,7 @@ nav a:hover,nav a.active{
 
 /* ── ABOUT ── */
 .about-wrap{
+  position:relative;isolation:isolate;
   display:grid;grid-template-columns:280px 1fr;gap:0;
   background:var(--s1);border:none;
   border-radius:var(--r-card);overflow:hidden;
@@ -943,8 +1668,156 @@ nav a:hover,nav a.active{
   transition:box-shadow .4s var(--ease)
 }
 .about-wrap:hover{box-shadow:0 30px 80px var(--sh-8)}
+.about-village-bg{
+  position:absolute;inset:0;z-index:0;
+  pointer-events:none;overflow:hidden;border-radius:inherit;
+  background:linear-gradient(180deg,var(--vil-sky-1) 0%,var(--vil-sky-2) 52%,var(--vil-sky-3) 100%);
+  opacity:0;visibility:hidden;
+  transition:opacity .5s var(--ease),visibility .5s var(--ease),background .35s var(--ease);
+}
+:root[data-bg-scene="village"] .about-village-bg{
+  opacity:1;visibility:visible;
+}
+.about-dream-bg{
+  position:absolute;inset:0;z-index:0;
+  pointer-events:none;overflow:hidden;border-radius:inherit;
+  background:linear-gradient(180deg,var(--drm-sky-1) 0%,var(--drm-sky-2) 54%,var(--drm-sky-3) 100%);
+  opacity:1;visibility:visible;
+  transition:opacity .5s var(--ease),visibility .5s var(--ease),background .35s var(--ease);
+}
+:root[data-bg-scene="village"] .about-dream-bg,
+:root[data-bg-scene="kite"] .about-dream-bg{
+  opacity:0;visibility:hidden;
+}
+.about-kite-bg{
+  position:absolute;inset:0;z-index:0;
+  pointer-events:none;overflow:hidden;border-radius:inherit;
+  background:linear-gradient(180deg,var(--kite-sky-1) 0%,var(--kite-sky-2) 54%,var(--kite-sky-3) 100%);
+  opacity:0;visibility:hidden;
+  transition:opacity .5s var(--ease),visibility .5s var(--ease),background .35s var(--ease);
+}
+:root[data-bg-scene="kite"] .about-kite-bg{
+  opacity:1;visibility:visible;
+}
+:root[data-bg-scene="kite"] .about-left{
+  background:var(--kite-left-bg);
+}
+.about-kite-svg{
+  position:absolute;inset:0;width:100%;height:100%;
+  display:block;pointer-events:none;z-index:0;
+}
+.about-kite-scrim{
+  position:absolute;inset:0;z-index:1;
+  background:var(--kite-scrim);
+  pointer-events:none;
+}
+@media(max-width:760px),(orientation:portrait) and (max-width:1024px){
+  :root[data-bg-scene="village"] .about-village-scrim{
+    background:linear-gradient(180deg,rgba(19,14,32,.78) 0%,rgba(19,14,32,.46) 56%,rgba(19,14,32,0) 76%);
+  }
+  :root[data-theme="light"][data-bg-scene="village"] .about-village-scrim{
+    background:linear-gradient(180deg,rgba(246,243,252,.86) 0%,rgba(246,243,252,.54) 56%,rgba(246,243,252,0) 76%);
+  }
+  :root[data-bg-scene="kite"] .about-kite-scrim{
+    background:linear-gradient(180deg,rgba(11,26,38,.78) 0%,rgba(15,36,52,.44) 56%,rgba(15,36,52,0) 76%);
+  }
+  :root[data-theme="light"][data-bg-scene="kite"] .about-kite-scrim{
+    background:linear-gradient(180deg,rgba(241,250,255,.86) 0%,rgba(241,250,255,.5) 56%,rgba(241,250,255,0) 76%);
+  }
+}
+.kite-fly{transform-box:fill-box;transform-origin:50% 50%;animation:kiteFly 4.8s ease-in-out infinite alternate}
+.kite-tail-wave{transform-box:fill-box;transform-origin:100% 0%;animation:kiteTailWave 3.2s ease-in-out infinite alternate}
+.kite-spool-sway{transform-box:fill-box;transform-origin:50% 100%;animation:kiteSpoolSway 4s ease-in-out infinite alternate}
+.kite-star{opacity:var(--kite-star-op);transition:opacity .4s var(--ease)}
+@keyframes kiteFly{
+  0%{transform:rotate(-3.5deg)}
+  50%{transform:rotate(2deg)}
+  100%{transform:rotate(4deg)}
+}
+@keyframes kiteTailWave{
+  0%{transform:rotate(-5deg) skewX(-2deg)}
+  100%{transform:rotate(6deg) skewX(2deg)}
+}
+@keyframes kiteSpoolSway{
+  0%{transform:rotate(-1.2deg)}
+  100%{transform:rotate(1.2deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  .kite-fly,.kite-tail-wave,.kite-spool-sway{animation:none!important}
+}
+.about-dream-svg{
+  position:absolute;inset:0;width:100%;height:100%;
+  display:block;pointer-events:none;z-index:0;
+}
+.about-dream-scrim{
+  position:absolute;inset:0;z-index:1;
+  background:var(--drm-scrim);
+  pointer-events:none;
+}
+.drm-car-drive{animation:drmCarDrive 16s linear infinite}
+.drm-lamp-glow{transform-box:fill-box;transform-origin:50% 50%;animation:vilLantern 3.4s ease-in-out infinite}
+.drm-twinkle{transform-box:fill-box;transform-origin:50% 50%;animation:drmTwinkle 3.8s ease-in-out infinite alternate}
+.drm-twinkle-2{animation-delay:-1.4s}
+.drm-twinkle-3{animation-delay:-2.6s}
+.drm-foliage-drift{animation:drmFoliage 9s ease-in-out infinite alternate}
+@keyframes drmCarDrive{
+  0%{transform:translateX(-90px)}
+  100%{transform:translateX(980px)}
+}
+@keyframes drmTwinkle{
+  0%{opacity:.22}
+  100%{opacity:.95}
+}
+@keyframes drmFoliage{
+  0%{transform:translateX(-6px)}
+  100%{transform:translateX(6px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .drm-car-drive,.drm-lamp-glow,.drm-twinkle,.drm-foliage-drift{animation:none!important}
+}
+.about-village-svg{
+  position:absolute;inset:0;width:100%;height:100%;
+  display:block;pointer-events:none;z-index:0;
+}
+.about-rain-canvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  display:block;pointer-events:none;z-index:1;
+}
+.about-village-scrim{
+  position:absolute;inset:0;z-index:1;
+  background:var(--vil-scrim);
+  pointer-events:none;
+}
+.vil-cloud-sail-a{animation:vilCloudSailA 46s linear infinite}
+.vil-cloud-sail-b{animation:vilCloudSailB 62s linear infinite}
+.vil-cloud-sail-c{animation:vilCloudSailC 38s linear -18s infinite}
+.vil-sway{transform-box:fill-box;transform-origin:50% 100%;animation:vilSway 6.2s ease-in-out infinite alternate}
+.vil-sway-2{transform-box:fill-box;transform-origin:50% 100%;animation:vilSway 5.1s ease-in-out -2.2s infinite alternate}
+.vil-smoke{transform-box:fill-box;transform-origin:50% 50%;animation:vilSmoke 5.4s ease-out infinite}
+.vil-smoke-2{animation-delay:-1.8s}
+.vil-smoke-3{animation-delay:-3.6s}
+.vil-lantern-halo{transform-box:fill-box;transform-origin:50% 50%;animation:vilLantern 3.8s ease-in-out infinite}
+@keyframes vilCloudSailA{0%{transform:translateX(-320px)}100%{transform:translateX(980px)}}
+@keyframes vilCloudSailB{0%{transform:translateX(960px)}100%{transform:translateX(-360px)}}
+@keyframes vilCloudSailC{0%{transform:translateX(-280px)}100%{transform:translateX(960px)}}
+@keyframes vilSway{0%{transform:rotate(-1.6deg)}100%{transform:rotate(1.8deg)}}
+@keyframes vilSmoke{
+  0%{opacity:0;transform:translate(0,4px) scale(.65)}
+  22%{opacity:.85}
+  100%{opacity:0;transform:translate(16px,-34px) scale(1.75)}
+}
+@keyframes vilLantern{
+  0%,100%{opacity:.68}
+  50%{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  .vil-cloud-sail-a,.vil-cloud-sail-b,.vil-cloud-sail-c,.vil-sway,.vil-sway-2,.vil-smoke,.vil-lantern-halo{animation:none!important}
+}
 .about-left{
-  background:var(--s2);
+  position:relative;z-index:2;
+  background:var(--vil-left-bg);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
   display:flex;flex-direction:column;align-items:center;
   padding:44px 32px;gap:20px;
   border:none;
@@ -976,7 +1849,7 @@ nav a:hover,nav a.active{
 }
 .social-btn:hover{background:var(--gold-dim);transform:translateY(-3px) scale(1.1)}
 .social-btn svg.icon{width:18px;height:18px}
-.about-right{padding:44px 48px}
+.about-right{position:relative;z-index:2;padding:40px 48px 136px}
 .about-right h3{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px}
 .about-right .sub{font-size:13px;color:var(--gold);font-weight:700;margin-bottom:20px;letter-spacing:.02em}
 .about-right p{font-size:15.5px;color:var(--text2);line-height:1.82;margin-bottom:16px}
@@ -3794,7 +4667,9 @@ footer span{color:var(--gold)}
     padding:20px 18px;
     gap:18px;
     border-bottom:1px solid rgba(255,255,255,.06);
-    background:var(--s2);
+    background:var(--vil-left-bg);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
   }
   :root[data-theme="light"] .about-left{
     border-bottom:1px solid rgba(0,0,0,.06);
@@ -3863,7 +4738,7 @@ footer span{color:var(--gold)}
     height:14px;
   }
   .about-right{
-    padding:20px 18px 24px;
+    padding:20px 18px 148px;
     text-align:left;
   }
   .about-right h3{
@@ -4383,6 +5258,9 @@ footer span{color:var(--gold)}
 </head>
 <body>
 <div id="scroll-progress"></div>
+<button id="scene-toggle" type="button" aria-label="Switch scene theme" title="Theme: Mountainscape (Click to switch)" aria-pressed="false">
+  <svg class="icon"><use href="#ico-theme-switch"/></svg>
+</button>
 <button id="theme-toggle" type="button" aria-label="Toggle light/dark theme" title="Toggle theme">
   <svg class="icon"><use href="#ico-sun"/></svg>
 </button>
@@ -4884,6 +5762,414 @@ footer span{color:var(--gold)}
   </div>
 </div>
 
+<!-- FULL-SITE WHIMSICAL 2D STORYBOOK RAINY VILLAGE BACKDROP (OPTIONAL SCENE THEME) -->
+<div class="site-village-backdrop" id="site-village-backdrop" aria-hidden="true">
+  <svg class="site-village-svg" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <radialGradient id="site-vil-win-halo" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="var(--vil-win-glow)" stop-opacity="0.58"/>
+        <stop offset="100%" stop-color="var(--vil-win-glow)" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="site-vil-lantern-halo" cx="50%" cy="42%" r="55%">
+        <stop offset="0%" stop-color="var(--vil-win-glow)" stop-opacity="0.72"/>
+        <stop offset="55%" stop-color="var(--vil-win-glow)" stop-opacity="0.18"/>
+        <stop offset="100%" stop-color="var(--vil-win-glow)" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="site-vil-ray" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.05"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Diagonal paper-cut sky light shafts -->
+    <g id="vil-layer-sky">
+      <polygon points="140,-40 250,-40 70,540 -40,540" fill="url(#site-vil-ray)"/>
+      <polygon points="480,-40 610,-40 410,540 280,540" fill="url(#site-vil-ray)"/>
+      <polygon points="940,-40 1090,-40 860,540 710,540" fill="url(#site-vil-ray)"/>
+      <polygon points="1340,-40 1460,-40 1270,540 1150,540" fill="url(#site-vil-ray)"/>
+    </g>
+
+    <!-- Drifting layered storybook storm clouds across upper sky -->
+    <g id="site-vil-clouds-anchor">
+    <g id="vil-layer-clouds">
+      <g class="site-vil-cloud" data-x="140" data-y="44" data-speed="14">
+        <path d="M22,68 C10,68 2,59 2,48 C2,38 9,30 19,28 C23,12 39,2 58,2 C74,2 88,10 95,23 C101,18 110,16 119,18 C134,21 144,35 142,50 C150,52 156,59 156,67 C156,75 149,80 140,80 L24,80 C12,80 2,75 22,68 Z" fill="var(--vil-cloud-1)" transform="scale(1.55)"/>
+        <path d="M18,68 L216,68 C226,68 234,74 230,82 C226,88 214,90 202,90 L28,90 C14,90 8,78 18,68 Z" fill="var(--vil-cloud-shadow)" transform="translate(0,22)"/>
+        <path d="M36,42 C42,20 64,6 90,6 C112,6 132,18 142,36 C128,22 108,14 86,14 C64,14 46,25 36,42 Z" fill="var(--vil-cloud-hi)"/>
+      </g>
+      <g class="site-vil-cloud" data-x="640" data-y="28" data-speed="10" opacity="0.92">
+        <path d="M18,74 C6,74 0,64 2,53 C4,42 13,34 25,33 C30,14 48,2 70,2 C90,2 106,13 113,30 C121,23 132,20 144,23 C159,27 170,41 168,57 C177,59 184,66 184,74 C184,82 177,87 167,87 L22,87 C12,87 10,80 18,74 Z" fill="var(--vil-cloud-2)" transform="scale(1.42)"/>
+        <path d="M14,72 L238,72 C248,72 254,79 249,86 C244,92 232,94 220,94 L24,94 C10,94 6,81 14,72 Z" fill="var(--vil-cloud-shadow)" transform="translate(0,22)"/>
+        <path d="M40,44 C48,19 72,6 100,6 C124,6 144,18 154,38 C140,22 120,13 96,13 C72,13 52,25 40,44 Z" fill="var(--vil-cloud-hi)"/>
+      </g>
+      <g class="site-vil-cloud" data-x="1120" data-y="54" data-speed="17" opacity="0.88">
+        <path d="M16,60 C6,60 0,52 1,42 C2,33 10,26 20,25 C25,11 40,2 58,2 C74,2 88,11 94,25 C101,19 111,17 120,20 C133,23 142,35 140,48 C147,50 153,55 153,62 C153,69 147,74 138,74 L20,74 C10,74 8,66 16,60 Z" fill="var(--vil-cloud-1)" transform="scale(1.3)"/>
+        <path d="M14,56 L178,56 C188,56 194,63 189,70 C184,75 174,77 162,77 L22,77 C9,77 6,64 14,56 Z" fill="var(--vil-cloud-shadow)" transform="translate(0,17)"/>
+        <path d="M32,34 C38,15 57,5 78,5 C98,5 114,15 122,30 C110,18 94,11 75,11 C56,11 40,20 32,34 Z" fill="var(--vil-cloud-hi)"/>
+      </g>
+      <g class="site-vil-cloud" data-x="1460" data-y="36" data-speed="12" opacity="0.82">
+        <path d="M16,56 C7,56 1,49 2,40 C3,31 10,25 19,24 C24,10 38,2 54,2 C69,2 82,10 87,23 C94,18 103,16 111,18 C123,21 131,32 129,44 C136,46 141,51 141,57 C141,63 135,68 127,68 L20,68 C10,68 8,62 16,56 Z" fill="var(--vil-cloud-2)" transform="scale(1.22)"/>
+        <path d="M14,50 L152,50 C161,50 166,57 161,63 C156,68 147,70 137,70 L20,70 C9,70 6,58 14,50 Z" fill="var(--vil-cloud-shadow)" transform="translate(0,14)"/>
+      </g>
+    </g>
+    </g>
+
+    <!-- Rolling layered storybook hills (far & mid) -->
+    <g id="vil-layer-far">
+      <path d="M-220,455 Q190,372 410,432 T860,408 T1290,425 T1820,410 L1820,660 L-220,660 Z" fill="var(--vil-hill-1)"/>
+      <!-- Distant miniature cottages nestled on the hills -->
+      <g opacity="0.72">
+        <rect x="275" y="428" width="42" height="36" rx="2" fill="var(--vil-cottage-side)"/>
+        <polygon points="269,430 296,406 323,430" fill="var(--vil-cottage-roof2)"/>
+        <rect x="290" y="438" width="10" height="12" rx="2" fill="var(--vil-win-glow)"/>
+
+        <rect x="1045" y="422" width="48" height="40" rx="2" fill="var(--vil-tower-wall)"/>
+        <polygon points="1038,424 1069,396 1100,424" fill="var(--vil-tower-roof)"/>
+        <rect x="1062" y="434" width="11" height="13" rx="2" fill="var(--vil-win-glow)"/>
+      </g>
+    </g>
+
+    <g id="vil-layer-mid">
+      <path d="M-220,478 Q240,422 500,468 T1020,442 T1820,462 L1820,660 L-220,660 Z" fill="var(--vil-hill-2)"/>
+    </g>
+
+    <!-- Foreground ground horizon, village lane, cottages, bridge & trees -->
+    <g id="vil-layer-fore">
+      <rect x="-220" y="502" width="2040" height="180" fill="var(--vil-ground)"/>
+      <rect x="-220" y="502" width="2040" height="6" fill="var(--vil-ground-line)"/>
+
+    <!-- Crisp flat diagonal ground cast shadows -->
+    <polygon points="88,508 182,508 228,538 134,538" fill="var(--vil-shadow)"/>
+    <polygon points="364,508 386,508 422,534 400,534" fill="var(--vil-shadow)"/>
+    <polygon points="734,508 834,508 880,540 780,540" fill="var(--vil-shadow)"/>
+    <polygon points="948,508 1034,508 1076,538 990,538" fill="var(--vil-shadow)"/>
+    <polygon points="1222,508 1308,508 1352,540 1266,540" fill="var(--vil-shadow)"/>
+    <polygon points="1406,508 1488,508 1528,538 1446,538" fill="var(--vil-shadow)"/>
+
+    <!-- Wet lane puddles -->
+    <ellipse cx="290" cy="526" rx="44" ry="6.5" fill="var(--vil-ground-line)" opacity="0.65"/>
+    <ellipse cx="590" cy="528" rx="68" ry="8" fill="var(--vil-ground-line)" opacity="0.78"/>
+    <ellipse cx="905" cy="524" rx="42" ry="6" fill="var(--vil-ground-line)" opacity="0.68"/>
+    <ellipse cx="1150" cy="532" rx="48" ry="6.5" fill="var(--vil-ground-line)" opacity="0.62"/>
+    <ellipse cx="1370" cy="525" rx="34" ry="5.5" fill="var(--vil-ground-line)" opacity="0.6"/>
+
+    <!-- LEFT VILLAGE: Cozy Steep-Roof Cottage + Chimney Smoke -->
+    <g>
+      <rect x="148" y="396" width="13" height="26" rx="2" fill="var(--vil-cottage-side)"/>
+      <rect x="145" y="394" width="19" height="4.5" rx="1.5" fill="var(--vil-cottage-roof2)"/>
+      <circle class="vil-smoke vil-smoke-1" cx="155" cy="385" r="5.5" fill="var(--vil-smoke)"/>
+      <circle class="vil-smoke vil-smoke-2" cx="158" cy="382" r="4.8" fill="var(--vil-smoke)"/>
+      <circle class="vil-smoke vil-smoke-3" cx="153" cy="386" r="4.2" fill="var(--vil-smoke)"/>
+
+      <rect x="86" y="442" width="70" height="60" rx="2" fill="var(--vil-cottage-wall)"/>
+      <rect x="156" y="442" width="28" height="60" rx="2" fill="var(--vil-cottage-side)"/>
+      <polygon points="76,445 121,396 166,445" fill="var(--vil-cottage-roof)"/>
+      <polygon points="121,396 166,445 192,445 156,396" fill="var(--vil-cottage-roof2)"/>
+      <path d="M98,502 L98,475 C98,468 103,464 109,464 C115,464 120,468 120,475 L120,502 Z" fill="var(--vil-door)"/>
+      <circle class="vil-win-halo" cx="138" cy="472" r="24" fill="url(#site-vil-win-halo)"/>
+      <rect x="128" y="462" width="20" height="20" rx="4" fill="var(--vil-door)"/>
+      <rect x="130" y="464" width="16" height="16" rx="3" fill="var(--vil-win-glow)"/>
+      <rect x="137.2" y="464" width="1.6" height="16" fill="var(--vil-door)"/>
+      <rect x="130" y="471.2" width="16" height="1.6" fill="var(--vil-door)"/>
+      <circle cx="121" cy="424" r="6.5" fill="var(--vil-win-glow)"/>
+      <rect x="165" y="462" width="11" height="16" rx="2.5" fill="var(--vil-win-glow)" opacity="0.88"/>
+    </g>
+
+    <!-- Left Storybook Berry Tree & Street Lantern -->
+    <g class="vil-sway">
+      <polygon points="366,502 377,424 388,424 380,502" fill="var(--vil-tree)"/>
+      <polygon points="377,424 388,424 380,502 375,502" fill="var(--vil-tree-hi)" opacity="0.55"/>
+      <circle cx="354" cy="406" r="24" fill="var(--vil-tree)"/>
+      <circle cx="402" cy="408" r="22" fill="var(--vil-tree)"/>
+      <circle cx="378" cy="378" r="32" fill="var(--vil-tree)"/>
+      <circle cx="385" cy="382" r="24" fill="var(--vil-tree-hi)" opacity="0.38"/>
+      <circle cx="364" cy="374" r="3.6" fill="var(--vil-berry)"/>
+      <circle cx="394" cy="370" r="3.2" fill="var(--vil-berry)"/>
+      <circle cx="348" cy="404" r="3" fill="var(--vil-berry)"/>
+      <circle cx="403" cy="406" r="3.2" fill="var(--vil-berry)"/>
+    </g>
+
+    <!-- Center-Left Arched Stone Bridge over Shimmering Rain Pond -->
+    <g>
+      <path d="M510,502 Q590,468 670,502 Z" fill="var(--vil-cottage-side)"/>
+      <path d="M500,502 Q590,456 680,502 L668,502 Q590,468 512,502 Z" fill="var(--vil-tower-wall)"/>
+      <path d="M542,502 C542,482 638,482 638,502 Z" fill="var(--vil-ground-line)"/>
+      <!-- Bridge rail posts -->
+      <rect x="524" y="478" width="5" height="14" rx="2" fill="var(--vil-cottage-side)"/>
+      <rect x="587" y="468" width="6" height="14" rx="2" fill="var(--vil-cottage-side)"/>
+      <rect x="650" y="478" width="5" height="14" rx="2" fill="var(--vil-cottage-side)"/>
+    </g>
+
+    <!-- CENTER-RIGHT HERO: Whimsical Mushroom Cottage + Froggy -->
+    <g>
+      <circle class="vil-win-halo" cx="800" cy="470" r="36" fill="url(#site-vil-win-halo)"/>
+      <path d="M736,502 L736,456 C736,443 745,438 758,438 L814,438 C827,438 836,443 836,456 L836,502 Z" fill="var(--vil-wall-1)"/>
+      <path d="M816,438 C829,438 836,444 836,456 L836,502 L816,502 Z" fill="var(--vil-wall-2)"/>
+      <path d="M748,502 L748,468 C748,459 754,455 761,455 C768,455 774,459 774,468 L774,502 Z" fill="var(--vil-door)"/>
+      <rect x="757" y="464" width="8" height="10" rx="2" fill="var(--vil-win-glow)" opacity="0.9"/>
+      <rect x="784" y="458" width="28" height="26" rx="7" fill="var(--vil-door)"/>
+      <rect x="787" y="461" width="22" height="20" rx="5" fill="var(--vil-win-glow)"/>
+      <!-- Froggy peeking inside window -->
+      <circle cx="801" cy="474" r="6.5" fill="#4f9164"/>
+      <circle cx="797" cy="468.5" r="2.4" fill="#4f9164"/>
+      <circle cx="797" cy="468.5" r="1.1" fill="#ffffff"/>
+      <circle cx="797" cy="468.5" r="0.55" fill="#1a1a1a"/>
+      <rect x="797.2" y="461" width="1.6" height="20" fill="var(--vil-door)"/>
+      <rect x="787" y="470.2" width="22" height="1.6" fill="var(--vil-door)"/>
+      <!-- Garden berry dots -->
+      <circle cx="740" cy="498" r="2.6" fill="var(--vil-berry)"/>
+      <circle cx="779" cy="499" r="2.2" fill="var(--vil-berry)"/>
+      <circle cx="831" cy="497" r="2.6" fill="var(--vil-berry)"/>
+      <!-- Mushroom cap roof -->
+      <path d="M720,438 C720,402 750,382 786,382 C822,382 852,402 852,438 C852,444 843,446 834,446 L738,446 C729,446 720,444 720,438 Z" fill="var(--vil-roof-1)"/>
+      <ellipse cx="752" cy="418" rx="15" ry="11" transform="rotate(-14 752 418)" fill="var(--vil-roof-spot)"/>
+      <ellipse cx="814" cy="412" rx="13" ry="9.5" transform="rotate(18 814 412)" fill="var(--vil-roof-spot)"/>
+      <ellipse cx="786" cy="394" rx="9" ry="5.5" fill="var(--vil-roof-spot)"/>
+    </g>
+
+    <!-- Village Street Lantern -->
+    <g>
+      <circle class="vil-lantern-halo" cx="874" cy="448" r="32" fill="url(#site-vil-lantern-halo)"/>
+      <rect x="863" y="438" width="3.2" height="64" rx="1.6" fill="var(--vil-tree)"/>
+      <path d="M864.6,440 C864.6,431 874,431 874,438" fill="none" stroke="var(--vil-tree)" stroke-width="2.5" stroke-linecap="round"/>
+      <polygon points="870,440 878,440 876.5,450 871.5,450" fill="var(--vil-win-glow)"/>
+      <polygon points="869,440 879,440 874,436" fill="var(--vil-tree)"/>
+    </g>
+
+    <!-- Tall Storybook Clock / Bell Townhouse -->
+    <g>
+      <rect x="946" y="408" width="56" height="94" rx="2" fill="var(--vil-tower-wall)"/>
+      <rect x="1002" y="408" width="28" height="94" rx="2" fill="var(--vil-cottage-side)"/>
+      <polygon points="938,410 974,354 1010,410" fill="var(--vil-tower-roof)"/>
+      <polygon points="974,354 1010,410 1034,410 1002,354" fill="var(--vil-tree-hi)"/>
+      <circle cx="974" cy="388" r="8" fill="var(--vil-door)"/>
+      <circle cx="974" cy="388" r="5.8" fill="var(--vil-win-glow)"/>
+      <circle class="vil-win-halo" cx="974" cy="436" r="24" fill="url(#site-vil-win-halo)"/>
+      <rect x="958" y="424" width="13" height="17" rx="3" fill="var(--vil-win-glow)"/>
+      <rect x="977" y="424" width="13" height="17" rx="3" fill="var(--vil-win-glow)"/>
+      <rect x="958" y="454" width="13" height="17" rx="3" fill="var(--vil-win-glow)" opacity="0.9"/>
+      <path d="M977,502 L977,470 C977,465 980,462 984,462 C988,462 991,465 991,470 L991,502 Z" fill="var(--vil-door)"/>
+      <rect x="1010" y="428" width="11" height="16" rx="2.5" fill="var(--vil-win-glow)" opacity="0.82"/>
+    </g>
+
+    <!-- RIGHT VILLAGE: Swaying Berry Tree + Cozy Workshop Cottage + Lollipop Tree -->
+    <g class="vil-sway-2">
+      <polygon points="1136,502 1146,432 1156,432 1149,502" fill="var(--vil-tree)"/>
+      <circle cx="1126" cy="414" r="20" fill="var(--vil-tree)"/>
+      <circle cx="1166" cy="416" r="19" fill="var(--vil-tree)"/>
+      <circle cx="1146" cy="390" r="27" fill="var(--vil-tree)"/>
+      <circle cx="1152" cy="394" r="20" fill="var(--vil-tree-hi)" opacity="0.38"/>
+      <circle cx="1136" cy="386" r="3.2" fill="var(--vil-berry)"/>
+      <circle cx="1160" cy="392" r="2.8" fill="var(--vil-berry)"/>
+    </g>
+
+    <g>
+      <rect x="1220" y="446" width="66" height="56" rx="2" fill="var(--vil-cottage-wall)"/>
+      <rect x="1286" y="446" width="24" height="56" rx="2" fill="var(--vil-cottage-side)"/>
+      <polygon points="1212,448 1253,406 1294,448" fill="var(--vil-cottage-roof)"/>
+      <polygon points="1253,406 1294,448 1316,448 1284,406" fill="var(--vil-cottage-roof2)"/>
+      <path d="M1232,502 L1232,476 C1232,470 1236,466 1241,466 C1246,466 1250,470 1250,476 L1250,502 Z" fill="var(--vil-door)"/>
+      <circle class="vil-win-halo" cx="1269" cy="475" r="22" fill="url(#site-vil-win-halo)"/>
+      <rect x="1260" y="464" width="18" height="18" rx="4" fill="var(--vil-win-glow)"/>
+      <rect x="1293" y="464" width="10" height="14" rx="2.5" fill="var(--vil-win-glow)" opacity="0.85"/>
+    </g>
+
+    <g class="vil-sway">
+      <rect x="1420" y="448" width="9" height="54" rx="3" fill="var(--vil-tree)"/>
+      <circle cx="1424" cy="430" r="28" fill="var(--vil-tree)"/>
+      <circle cx="1430" cy="426" r="21" fill="var(--vil-tree-hi)" opacity="0.38"/>
+      <circle cx="1414" cy="422" r="3.4" fill="var(--vil-berry)"/>
+      <circle cx="1436" cy="434" r="3" fill="var(--vil-berry)"/>
+    </g>
+
+    <!-- Framing bushes & grass tufts -->
+    <g fill="var(--vil-tree)">
+      <circle cx="44" cy="494" r="18"/>
+      <circle cx="66" cy="498" r="14"/>
+      <circle cx="468" cy="496" r="16"/>
+      <circle cx="488" cy="499" r="12"/>
+      <circle cx="1496" cy="494" r="18"/>
+      <circle cx="1522" cy="497" r="14"/>
+    </g>
+    <g stroke="var(--vil-tree-hi)" stroke-width="2.2" stroke-linecap="round">
+      <line x1="230" y1="502" x2="226" y2="494"/>
+      <line x1="236" y1="502" x2="238" y2="493"/>
+      <line x1="704" y1="502" x2="700" y2="494"/>
+      <line x1="922" y1="502" x2="919" y2="495"/>
+      <line x1="1192" y1="502" x2="1189" y2="494"/>
+      <line x1="1386" y1="502" x2="1383" y2="495"/>
+    </g>
+    </g>
+  </svg>
+  <canvas class="site-village-rain-canvas" id="site-village-rain-canvas"></canvas>
+</div>
+
+<!-- FULL-SITE DREAMY 2D STORYBOOK KITE MEADOW BACKDROP (3RD SCENE THEME) -->
+<div class="site-kite-backdrop" id="site-kite-backdrop" aria-hidden="true">
+  <svg class="site-kite-svg" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <radialGradient id="site-kite-sun-halo" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="var(--kite-sun)" stop-opacity="0.52"/>
+        <stop offset="100%" stop-color="var(--kite-sun)" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="site-kite-sun-ray" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.09"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Sky Stars (Dark Mode) & Sunny Orb + Overlapping Fluffy Cloud (anchored for vertical devices) -->
+    <g id="site-kite-sky-anchor">
+    <g id="kite-layer-sky">
+      <g class="kite-star" fill="#fff3b0">
+        <circle class="drm-twinkle" cx="190" cy="72" r="1.8"/>
+        <circle class="drm-twinkle drm-twinkle-2" cx="380" cy="54" r="1.5"/>
+        <circle class="drm-twinkle drm-twinkle-3" cx="590" cy="88" r="2"/>
+        <circle class="drm-twinkle" cx="840" cy="46" r="1.6"/>
+        <circle class="drm-twinkle drm-twinkle-2" cx="1040" cy="78" r="1.9"/>
+        <circle class="drm-twinkle drm-twinkle-3" cx="1440" cy="64" r="1.5"/>
+      </g>
+      <g id="site-kite-sun-group">
+        <!-- Soft diagonal sunbeams -->
+        <polygon points="1080,-40 1240,-40 940,510 780,510" fill="url(#site-kite-sun-ray)"/>
+        <polygon points="1280,-40 1410,-40 1170,510 1040,510" fill="url(#site-kite-sun-ray)"/>
+        <!-- Golden Sun / Moon Orb + Signature Weather Cloud -->
+        <circle cx="1140" cy="112" r="88" fill="url(#site-kite-sun-halo)"/>
+        <circle cx="1140" cy="112" r="46" fill="var(--kite-sun)"/>
+        <path d="M1088,150 C1078,150 1072,143 1073,135 C1074,128 1080,123 1087,123 C1091,112 1102,106 1114,107 C1126,108 1135,116 1137,127 C1144,128 1150,134 1149,141 C1148,147 1142,150 1135,150 Z" fill="var(--kite-cloud-hi)"/>
+      </g>
+    </g>
+
+    <!-- Drifting Storybook Fluffy Clouds -->
+    <g id="kite-layer-clouds">
+      <g class="site-kite-cloud" data-x="120" data-y="62" data-speed="11">
+        <path d="M22,68 C10,68 2,59 2,48 C2,38 9,30 19,28 C23,12 39,2 58,2 C74,2 88,10 95,23 C101,18 110,16 119,18 C134,21 144,35 142,50 C150,52 156,59 156,67 C156,75 149,80 140,80 L24,80 C12,80 2,75 22,68 Z" fill="var(--kite-cloud)" transform="scale(1.45)"/>
+      </g>
+      <g class="site-kite-cloud" data-x="580" data-y="38" data-speed="8" opacity="0.9">
+        <path d="M18,74 C6,74 0,64 2,53 C4,42 13,34 25,33 C30,14 48,2 70,2 C90,2 106,13 113,30 C121,23 132,20 144,23 C159,27 170,41 168,57 C177,59 184,66 184,74 C184,82 177,87 167,87 L22,87 C12,87 10,80 18,74 Z" fill="var(--kite-cloud-hi)" transform="scale(1.3)"/>
+      </g>
+      <g class="site-kite-cloud" data-x="1040" data-y="74" data-speed="14" opacity="0.82">
+        <path d="M16,60 C6,60 0,52 1,42 C2,33 10,26 20,25 C25,11 40,2 58,2 C74,2 88,11 94,25 C101,19 111,17 120,20 C133,23 142,35 140,48 C147,50 153,55 153,62 C153,69 147,74 138,74 L20,74 C10,74 8,66 16,60 Z" fill="var(--kite-cloud)" transform="scale(1.18)"/>
+      </g>
+      <g class="site-kite-cloud" data-x="1480" data-y="48" data-speed="10" opacity="0.78">
+        <path d="M16,56 C7,56 1,49 2,40 C3,31 10,25 19,24 C24,10 38,2 54,2 C69,2 82,10 87,23 C94,18 103,16 111,18 C123,21 131,32 129,44 C136,46 141,51 141,57 C141,63 135,68 127,68 L20,68 C10,68 8,62 16,56 Z" fill="var(--kite-cloud-hi)" transform="scale(1.1)"/>
+      </g>
+    </g>
+    </g>
+
+    <!-- Distant Teal Rolling Hills -->
+    <g id="kite-layer-far">
+      <path d="M-220,446 Q180,382 440,432 T920,410 T1380,428 T1820,408 L1820,660 L-220,660 Z" fill="var(--kite-hill-1)"/>
+    </g>
+
+    <!-- Midground Teal Hills & Lush Rounded Treeline -->
+    <g id="kite-layer-mid">
+      <path d="M-220,468 Q260,424 540,462 T1060,436 T1820,456 L1820,660 L-220,660 Z" fill="var(--kite-hill-2)"/>
+      <!-- Rounded Storybook Forest Treeline -->
+      <g fill="var(--kite-tree)">
+        <circle cx="80" cy="462" r="34"/>
+        <circle cx="132" cy="456" r="40"/>
+        <circle cx="188" cy="465" r="32"/>
+        <circle cx="310" cy="468" r="28"/>
+        <circle cx="354" cy="462" r="36"/>
+        <circle cx="402" cy="470" r="26"/>
+        <circle cx="710" cy="466" r="30"/>
+        <circle cx="760" cy="458" r="38"/>
+        <circle cx="814" cy="468" r="29"/>
+        <circle cx="1090" cy="464" r="32"/>
+        <circle cx="1142" cy="455" r="42"/>
+        <circle cx="1198" cy="466" r="34"/>
+        <circle cx="1380" cy="468" r="30"/>
+        <circle cx="1434" cy="460" r="38"/>
+        <circle cx="1488" cy="468" r="30"/>
+      </g>
+      <g fill="var(--kite-tree-hi)" opacity="0.55">
+        <circle cx="138" cy="452" r="24"/>
+        <circle cx="358" cy="458" r="22"/>
+        <circle cx="764" cy="454" r="24"/>
+        <circle cx="1148" cy="451" r="26"/>
+        <circle cx="1438" cy="456" r="23"/>
+      </g>
+    </g>
+
+    <!-- Foreground Sunlit Meadow, Wooden Kite Reel Stake & Colorful Flying Diamond Kite -->
+    <g id="kite-layer-fore">
+      <rect x="-220" y="486" width="2040" height="196" fill="var(--kite-meadow-1)"/>
+      <path d="M-220,516 Q240,496 640,514 T1440,504 T1820,518 L1820,680 L-220,680 Z" fill="var(--kite-meadow-2)"/>
+
+      <!-- Stylized swaying meadow grass tufts & wildflowers -->
+      <g stroke="var(--kite-meadow-blade)" stroke-width="2.2" stroke-linecap="round">
+        <line x1="160" y1="510" x2="154" y2="496"/><line x1="166" y1="510" x2="169" y2="494"/>
+        <line x1="420" y1="518" x2="414" y2="504"/><line x1="426" y1="518" x2="429" y2="502"/>
+        <line x1="780" y1="512" x2="774" y2="498"/><line x1="786" y1="512" x2="789" y2="496"/>
+        <line x1="1060" y1="520" x2="1054" y2="506"/><line x1="1066" y1="520" x2="1069" y2="504"/>
+        <line x1="1340" y1="510" x2="1335" y2="496"/><line x1="1346" y1="510" x2="1349" y2="494"/>
+      </g>
+      <circle cx="265" cy="512" r="3" fill="#ff7043"/>
+      <circle cx="495" cy="508" r="2.8" fill="#ffffff"/>
+      <circle cx="890" cy="516" r="3" fill="#ffd54f"/>
+      <circle cx="1220" cy="508" r="2.8" fill="#ff7043"/>
+
+      <!-- Graceful curved kite string from the Wooden Kite Spool up to the Kite center bridle -->
+      <path d="M722,469 Q838,342 900,165" fill="none" stroke="rgba(12,48,68,0.22)" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M722,469 Q838,342 900,165" fill="none" stroke="rgba(255,248,230,0.9)" stroke-width="1.5" stroke-linecap="round"/>
+
+      <!-- Whimsical 2D Storybook Wooden Kite Reel Stake & Meadow Tuft -->
+      <g transform="translate(690, 456)">
+        <ellipse cx="22" cy="48" rx="22" ry="4.8" fill="rgba(0,0,0,0.18)"/>
+        <g class="kite-spool-sway">
+          <!-- Slanted wooden meadow stake & cap -->
+          <polygon points="15,48 18,8 26,8 25,48" fill="#8d5b3c"/>
+          <polygon points="22,48 23,8 26,8 25,48" fill="#ab724f"/>
+          <polygon points="16,9 22,2 28,9" fill="#6d442b"/>
+          <!-- Wooden Kite Twine Reel mounted on stake -->
+          <circle cx="28" cy="22" r="13" fill="#b87d52" stroke="#6d442b" stroke-width="1.6"/>
+          <circle cx="28" cy="22" r="9.5" fill="#fff3d6"/>
+          <circle cx="28" cy="22" r="6.8" fill="none" stroke="#e3c594" stroke-width="1.3"/>
+          <circle cx="28" cy="22" r="4.4" fill="none" stroke="#e3c594" stroke-width="1.1"/>
+          <!-- Brass axle & wooden winding handle -->
+          <circle cx="28" cy="22" r="2.6" fill="#ffd54f" stroke="#6d442b" stroke-width="0.9"/>
+          <line x1="28" y1="22" x2="36" y2="27" stroke="#6d442b" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="37" cy="27.5" r="2.2" fill="#ec407a"/>
+        </g>
+        <!-- Meadow grass & blooming buttercup anchored at base of post -->
+        <path d="M12,48 L9,39 M15,48 L15,37 M29,48 L32,39" fill="none" stroke="var(--kite-meadow-blade)" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="9" cy="39" r="2.8" fill="#ffd54f"/>
+        <circle cx="33" cy="40" r="2.4" fill="#ff7043"/>
+      </g>
+
+      <!-- Whimsical Colorful 4-Panel Diamond Kite (Coral, Amber, Rose, Violet) + Flowing Ribbon Tails -->
+      <g transform="translate(900, 165) scale(1.18) rotate(24)">
+        <!-- Flowing tail ribbons & colorful bow ties anchored cleanly to (0,0) of tail space -->
+        <g transform="translate(0, 31)">
+          <g class="kite-tail-wave">
+            <path d="M0,0 Q-20,34 -48,66 Q-76,94 -104,126" fill="none" stroke="#ec407a" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M0,0 Q-10,38 -30,74 Q-50,104 -72,138" fill="none" stroke="#ffd54f" stroke-width="2.2" stroke-linecap="round"/>
+            <polygon points="-24,36 -32,31 -29,41" fill="#26c6da"/>
+            <polygon points="-24,36 -16,41 -19,31" fill="#26c6da"/>
+            <polygon points="-48,64 -56,59 -53,69" fill="#ff7043"/>
+            <polygon points="-48,64 -40,69 -43,59" fill="#ff7043"/>
+            <polygon points="-74,94 -82,89 -79,99" fill="#fff176"/>
+            <polygon points="-74,94 -66,99 -69,89" fill="#fff176"/>
+          </g>
+        </g>
+        <!-- Symmetrical 4-Quadrant Diamond Kite Body centered at (0,0) so string stays locked -->
+        <g class="kite-fly">
+          <polygon points="0,-34 -24,-6 0,-6" fill="#ff7043"/>
+          <polygon points="0,-34 24,-6 0,-6" fill="#ffd54f"/>
+          <polygon points="-24,-6 0,-6 0,34" fill="#ec407a"/>
+          <polygon points="0,-6 24,-6 0,34" fill="#7e57c2"/>
+          <polygon points="0,-34 24,-6 0,34 -24,-6" fill="none" stroke="rgba(255,248,230,0.58)" stroke-width="1.2" stroke-linejoin="round"/>
+          <!-- Crisp wooden cross spars & center bridle knot -->
+          <line x1="0" y1="-34" x2="0" y2="34" stroke="#6d442b" stroke-width="1.5"/>
+          <line x1="-24" y1="-6" x2="24" y2="-6" stroke="#6d442b" stroke-width="1.5"/>
+          <circle cx="0" cy="0" r="2.2" fill="#fff8e1" stroke="#6d442b" stroke-width="0.9"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+</div>
+
 <!-- INTERACTIVE DEVELOPER CODE GLYPHS & ICON EMBLEMS -->
 <div class="m3-bg-floaters" aria-hidden="true">
   <div class="sc-float-shape f-glyph g-curly" data-speed="1.4" data-rot="12">{ }</div>
@@ -5081,6 +6367,465 @@ footer span{color:var(--gold)}
       <h2 class="sec-title">The mind behind the apps</h2>
     </div>
     <div class="about-wrap rv-scale d2 scroll-fx">
+      <div class="about-dream-bg" aria-hidden="true">
+        <svg class="about-dream-svg" viewBox="0 0 900 420" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <pattern id="drm-brick-pat" width="18" height="10" patternUnits="userSpaceOnUse">
+              <rect width="18" height="10" fill="none"/>
+              <line x1="0" y1="5" x2="18" y2="5" stroke="var(--drm-bridge-brick)" stroke-width="1"/>
+              <line x1="0" y1="10" x2="18" y2="10" stroke="var(--drm-bridge-brick)" stroke-width="1"/>
+              <line x1="9" y1="0" x2="9" y2="5" stroke="var(--drm-bridge-brick)" stroke-width="1"/>
+              <line x1="0" y1="5" x2="0" y2="10" stroke="var(--drm-bridge-brick)" stroke-width="1"/>
+            </pattern>
+            <radialGradient id="drm-sun-halo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="var(--drm-sun)" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="var(--drm-sun)" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="drm-lamp-halo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="var(--drm-lamp)" stop-opacity="0.65"/>
+              <stop offset="55%" stop-color="var(--drm-lamp)" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="var(--drm-lamp)" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="drm-headlight" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="var(--drm-lamp)" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="var(--drm-lamp)" stop-opacity="0"/>
+            </linearGradient>
+            <clipPath id="drm-bridge-clip">
+              <path fill-rule="evenodd" d="M0,294 L900,294 L900,390 L0,390 Z M170,390 A88,74 0 0,1 346,390 Z M504,390 A88,74 0 0,1 680,390 Z M800,390 A72,62 0 0,1 920,390 Z"/>
+            </clipPath>
+          </defs>
+
+          <!-- Dreamy twinkling twilight stars / golden dust motes -->
+          <g fill="var(--drm-star)">
+            <circle class="drm-twinkle" cx="310" cy="42" r="1.5"/>
+            <circle class="drm-twinkle drm-twinkle-2" cx="420" cy="68" r="2"/>
+            <circle class="drm-twinkle drm-twinkle-3" cx="515" cy="36" r="1.4"/>
+            <circle class="drm-twinkle" cx="635" cy="54" r="1.8"/>
+            <circle class="drm-twinkle drm-twinkle-2" cx="760" cy="38" r="1.5"/>
+            <circle class="drm-twinkle drm-twinkle-3" cx="840" cy="76" r="1.9"/>
+            <circle class="drm-twinkle" cx="355" cy="118" r="1.3"/>
+            <circle class="drm-twinkle drm-twinkle-2" cx="478" cy="108" r="1.7"/>
+          </g>
+
+          <!-- Peeking luminous twilight orb in the valley notch -->
+          <circle cx="468" cy="210" r="56" fill="url(#drm-sun-halo)"/>
+          <circle cx="468" cy="210" r="22" fill="var(--drm-sun)"/>
+
+          <!-- Right tall sweeping hill with ridge spires -->
+          <g fill="var(--drm-spire)">
+            <polygon points="528,158 532,141 536,158"/>
+            <polygon points="544,149 547.5,134 551,149"/>
+            <polygon points="738,118 742,96 746,118"/>
+            <polygon points="822,162 826,144 830,162"/>
+            <polygon points="835,170 838.5,154 842,170"/>
+          </g>
+          <path d="M402,240 Q636,78 900,248 L900,315 L402,315 Z" fill="var(--drm-hill-right)"/>
+          <path d="M402,240 Q636,78 900,248 L900,256 Q636,88 408,245 Z" fill="var(--drm-hill-right-hi)" opacity="0.55"/>
+
+          <!-- Cypress trees on right tall hill -->
+          <g class="vil-sway">
+            <rect x="598" y="168" width="3" height="8" fill="var(--drm-trunk)"/>
+            <path d="M599.5,142 C606,154 606,169 599.5,170 C593,169 593,154 599.5,142 Z" fill="var(--drm-tree)"/>
+            <rect x="742" y="198" width="2.8" height="7" fill="var(--drm-trunk)"/>
+            <path d="M743.4,174 C749,185 749,199 743.4,200 C738,199 738,185 743.4,174 Z" fill="var(--drm-tree)"/>
+            <rect x="754" y="198" width="2.8" height="7" fill="var(--drm-trunk)"/>
+            <path d="M755.4,174 C761,185 761,199 755.4,200 C750,199 750,185 755.4,174 Z" fill="var(--drm-tree)"/>
+            <rect x="854" y="218" width="2.8" height="7" fill="var(--drm-trunk)"/>
+            <path d="M855.4,194 C861,205 861,219 855.4,220 C850,219 850,205 855.4,194 Z" fill="var(--drm-tree)"/>
+          </g>
+
+          <!-- Left sweeping dune-hill -->
+          <path d="M0,136 Q240,80 510,296 L0,296 Z" fill="var(--drm-hill-left)"/>
+          <path d="M0,136 Q240,80 510,296 L496,296 Q234,90 0,145 Z" fill="var(--drm-hill-left-hi)" opacity="0.55"/>
+
+          <!-- Midground golden rounded hill -->
+          <path d="M448,296 Q675,204 900,292 L900,305 L448,305 Z" fill="var(--drm-hill-mid)"/>
+          <path d="M448,296 Q675,204 900,292 L900,298 Q675,212 460,298 Z" fill="var(--drm-hill-mid-hi)" opacity="0.5"/>
+
+          <!-- Cypress trees along hills & valley -->
+          <g class="vil-sway-2">
+            <rect x="292" y="284" width="2.8" height="10" fill="var(--drm-trunk)"/>
+            <path d="M293.4,262 C299,272 299,285 293.4,286 C288,285 288,272 293.4,262 Z" fill="var(--drm-tree)"/>
+            <rect x="442" y="280" width="3" height="14" fill="var(--drm-trunk)"/>
+            <path d="M443.5,256 C449.5,267 449.5,281 443.5,282 C437.5,281 437.5,267 443.5,256 Z" fill="var(--drm-tree)"/>
+            <rect x="458" y="276" width="3.2" height="18" fill="var(--drm-trunk)"/>
+            <path d="M459.6,250 C466,262 466,277 459.6,278 C453,277 453,262 459.6,250 Z" fill="var(--drm-tree-hi)"/>
+            <rect x="760" y="282" width="3" height="12" fill="var(--drm-trunk)"/>
+            <path d="M761.5,258 C767.5,269 767.5,283 761.5,284 C755.5,283 755.5,269 761.5,258 Z" fill="var(--drm-tree)"/>
+          </g>
+
+          <!-- Background landscape visible UNDER the bridge arches -->
+          <g>
+            <path d="M140,395 L140,298 L900,298 L900,395 Z" fill="var(--drm-hill-left)" opacity="0.88"/>
+            <path d="M310,395 L410,318 L480,395 Z" fill="var(--drm-hill-mid)" opacity="0.72"/>
+            <!-- Tiny cypress trees framed inside the arches -->
+            <rect x="330" y="346" width="2.8" height="16" fill="var(--drm-trunk)"/>
+            <path d="M331.4,322 C337,333 337,347 331.4,348 C326,347 326,333 331.4,322 Z" fill="var(--drm-tree)"/>
+            <rect x="646" y="348" width="2.8" height="14" fill="var(--drm-trunk)"/>
+            <path d="M647.4,324 C653,335 653,349 647.4,350 C642,349 642,335 647.4,324 Z" fill="var(--drm-tree)"/>
+          </g>
+
+          <!-- Iconic Arched Brick Viaduct Bridge -->
+          <g>
+            <!-- Inner arch rim shadow -->
+            <path d="M162,390 A94,80 0 0,1 354,390 L346,390 A88,74 0 0,0 170,390 Z" fill="var(--drm-bridge-arch)"/>
+            <path d="M496,390 A94,80 0 0,1 688,390 L680,390 A88,74 0 0,0 504,390 Z" fill="var(--drm-bridge-arch)"/>
+            <!-- Brick bridge body -->
+            <g clip-path="url(#drm-bridge-clip)">
+              <rect x="0" y="294" width="900" height="96" fill="var(--drm-bridge)"/>
+              <rect x="0" y="294" width="900" height="96" fill="url(#drm-brick-pat)"/>
+              <rect x="0" y="294" width="900" height="3.5" fill="var(--drm-bridge-rim)"/>
+            </g>
+            <!-- Bridge parapet crenellations -->
+            <path d="M0,290 H900 V294 H0 Z" fill="var(--drm-bridge-rim)"/>
+            <path d="M0,290 H900" stroke="var(--drm-bridge-arch)" stroke-width="2" stroke-dasharray="6 5"/>
+          </g>
+
+          <!-- Vintage Double-Arm Bridge Streetlamps with Warm Glowing Halos -->
+          <g>
+            <!-- Lamp 1 -->
+            <circle class="drm-lamp-glow" cx="408" cy="260" r="24" fill="url(#drm-lamp-halo)"/>
+            <rect x="406" y="264" width="4" height="26" rx="1.5" fill="var(--drm-tree)"/>
+            <rect x="404.5" y="282" width="7" height="8" rx="1.5" fill="var(--drm-tree)"/>
+            <path d="M399,264 Q408,257 417,264" fill="none" stroke="var(--drm-tree)" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="399" cy="265" r="2.5" fill="var(--drm-lamp)"/>
+            <circle cx="417" cy="265" r="2.5" fill="var(--drm-lamp)"/>
+
+            <!-- Lamp 2 -->
+            <circle class="drm-lamp-glow" cx="642" cy="260" r="24" fill="url(#drm-lamp-halo)"/>
+            <rect x="640" y="264" width="4" height="26" rx="1.5" fill="var(--drm-tree)"/>
+            <rect x="638.5" y="282" width="7" height="8" rx="1.5" fill="var(--drm-tree)"/>
+            <path d="M633,264 Q642,257 651,264" fill="none" stroke="var(--drm-tree)" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="633" cy="265" r="2.5" fill="var(--drm-lamp)"/>
+            <circle cx="651" cy="265" r="2.5" fill="var(--drm-lamp)"/>
+          </g>
+
+          <!-- Tiny Red Vintage Car Driving Across the Bridge -->
+          <g class="drm-car-drive">
+            <!-- Soft headlight cone -->
+            <polygon points="35,283 84,274 84,290 35,286" fill="url(#drm-headlight)"/>
+            <!-- Car body -->
+            <rect x="4" y="280" width="32" height="7" rx="3" fill="var(--drm-car)"/>
+            <path d="M10,280 L14,273.5 L26,273.5 L29,280 Z" fill="var(--drm-car)"/>
+            <rect x="14.5" y="275" width="5" height="4" rx="0.8" fill="var(--drm-lamp)" opacity="0.85"/>
+            <rect x="21" y="275" width="4.5" height="4" rx="0.8" fill="var(--drm-lamp)" opacity="0.85"/>
+            <!-- Wheels -->
+            <circle cx="11" cy="287.5" r="3" fill="#1c1917"/>
+            <circle cx="11" cy="287.5" r="1.2" fill="#a8a29e"/>
+            <circle cx="29" cy="287.5" r="3" fill="#1c1917"/>
+            <circle cx="29" cy="287.5" r="1.2" fill="#a8a29e"/>
+            <!-- Headlight -->
+            <circle cx="35.5" cy="283.5" r="1.6" fill="var(--drm-lamp)"/>
+          </g>
+
+          <!-- Scalloped Billowing Foreground Foliage along the Bottom -->
+          <g class="drm-foliage-drift">
+            <path d="M-20,382 Q15,356 48,376 Q82,354 118,374 Q158,348 198,372 Q235,354 272,378 Q312,358 352,378 Q396,358 438,376 Q482,354 524,376 Q568,354 612,374 Q656,348 702,370 Q748,346 792,368 Q838,348 880,368 Q905,356 925,374 L925,425 L-20,425 Z" fill="var(--drm-foliage-1)"/>
+            <path d="M-20,398 Q26,374 72,394 Q120,372 168,392 Q216,372 264,394 Q314,374 364,394 Q414,376 464,394 Q514,374 564,392 Q614,372 664,392 Q714,370 764,390 Q814,368 864,388 Q900,374 925,388 L925,425 L-20,425 Z" fill="var(--drm-foliage-2)"/>
+          </g>
+        </svg>
+        <div class="about-dream-scrim"></div>
+      </div>
+      <div class="about-village-bg" aria-hidden="true">
+        <svg class="about-village-svg" viewBox="0 0 900 420" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <radialGradient id="vil-win-halo-grad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="var(--vil-win-glow)" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="var(--vil-win-glow)" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="vil-lantern-grad" cx="50%" cy="40%" r="55%">
+              <stop offset="0%" stop-color="var(--vil-win-glow)" stop-opacity="0.72"/>
+              <stop offset="55%" stop-color="var(--vil-win-glow)" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="var(--vil-win-glow)" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="vil-ray-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.06"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Geometric diagonal paper-cut light shafts -->
+          <polygon points="310,0 385,0 245,374 170,374" fill="url(#vil-ray-grad)"/>
+          <polygon points="560,0 670,0 510,374 400,374" fill="url(#vil-ray-grad)"/>
+          <polygon points="730,0 810,0 675,374 595,374" fill="url(#vil-ray-grad)"/>
+
+          <!-- Drifting layered storybook storm clouds (anchored for vertical devices) -->
+          <g id="about-vil-clouds-anchor">
+          <g class="vil-cloud-sail-a">
+            <g transform="translate(0,18)">
+              <path d="M18,68 C6,68 0,59 2,48 C4,38 12,30 22,29 C27,12 43,2 62,2 C80,2 95,11 101,26 C109,20 119,18 129,20 C143,23 153,36 151,51 C159,53 165,60 165,67 C165,75 159,80 150,80 L22,80 C11,80 9,73 18,68 Z" fill="var(--vil-cloud-1)" transform="scale(1.3)"/>
+              <path d="M14,64 L196,64 C206,64 212,70 207,77 C202,83 191,85 180,85 L22,85 C10,85 6,73 14,64 Z" fill="var(--vil-cloud-shadow)" transform="translate(0,20)"/>
+              <path d="M34,39 C40,18 60,6 84,6 C105,6 123,17 132,33 C119,20 101,12 81,12 C60,12 43,23 34,39 Z" fill="var(--vil-cloud-hi)"/>
+            </g>
+          </g>
+          <g class="vil-cloud-sail-b" opacity="0.9">
+            <g transform="translate(0,10)">
+              <path d="M16,60 C6,60 0,52 1,42 C2,33 10,26 20,25 C25,11 40,2 58,2 C74,2 88,11 94,25 C101,19 111,17 120,20 C133,23 142,35 140,48 C147,50 153,55 153,62 C153,69 147,74 138,74 L20,74 C10,74 8,66 16,60 Z" fill="var(--vil-cloud-2)" transform="scale(1.22)"/>
+              <path d="M12,56 L168,56 C177,56 182,62 178,69 C173,74 163,76 152,76 L20,76 C8,76 5,64 12,56 Z" fill="var(--vil-cloud-shadow)" transform="translate(0,16)"/>
+              <path d="M30,32 C36,15 54,5 74,5 C92,5 108,14 115,28 C104,17 88,10 70,10 C52,10 38,19 30,32 Z" fill="var(--vil-cloud-hi)"/>
+            </g>
+          </g>
+          <g class="vil-cloud-sail-c" opacity="0.76">
+            <g transform="translate(0,44)">
+              <path d="M14,52 C5,52 0,45 1,37 C2,29 9,23 17,22 C22,9 35,2 50,2 C64,2 76,10 81,22 C88,17 96,15 104,17 C115,20 123,30 121,42 C128,44 133,49 133,55 C133,61 127,65 120,65 L18,65 C9,65 7,58 14,52 Z" fill="var(--vil-cloud-1)" transform="scale(1.05)"/>
+              <path d="M10,48 L124,48 C132,48 136,53 132,59 C128,63 120,65 112,65 L16,65 C7,65 4,55 10,48 Z" fill="var(--vil-cloud-shadow)" transform="translate(0,12)"/>
+            </g>
+          </g>
+          </g>
+
+          <!-- Rolling layered hills -->
+          <path d="M0,342 Q125,288 265,326 T560,312 T900,328 L900,380 L0,380 Z" fill="var(--vil-hill-1)"/>
+          <path d="M0,356 Q165,322 330,352 T655,334 T900,350 L900,382 L0,382 Z" fill="var(--vil-hill-2)"/>
+
+          <!-- Distant small cottage on left hill -->
+          <g opacity="0.78">
+            <rect x="96" y="334" width="44" height="38" rx="3" fill="var(--vil-cottage-side)"/>
+            <polygon points="90,336 118,312 146,336" fill="var(--vil-cottage-roof2)"/>
+            <rect x="112" y="344" width="11" height="12" rx="2" fill="var(--vil-win-glow)" opacity="0.85"/>
+          </g>
+
+          <!-- Ground horizon strip & foreground village lane -->
+          <rect x="0" y="372" width="900" height="48" fill="var(--vil-ground)"/>
+          <rect x="0" y="372" width="900" height="5" fill="var(--vil-ground-line)"/>
+
+          <!-- Crisp flat geometric diagonal cast shadows on the ground -->
+          <polygon points="304,377 396,377 434,404 342,404" fill="var(--vil-shadow)"/>
+          <polygon points="452,377 540,377 578,405 490,405" fill="var(--vil-shadow)"/>
+          <polygon points="586,377 604,377 636,401 616,401" fill="var(--vil-shadow)"/>
+          <polygon points="664,377 744,377 784,406 704,406" fill="var(--vil-shadow)"/>
+
+          <!-- Puddles along the wet village lane -->
+          <ellipse cx="428" cy="392" rx="28" ry="5" fill="var(--vil-ground-line)" opacity="0.72"/>
+          <ellipse cx="566" cy="398" rx="34" ry="5.5" fill="var(--vil-ground-line)" opacity="0.65"/>
+          <ellipse cx="696" cy="390" rx="24" ry="4.5" fill="var(--vil-ground-line)" opacity="0.62"/>
+          <ellipse cx="268" cy="395" rx="22" ry="4" fill="var(--vil-ground-line)" opacity="0.55"/>
+
+          <!-- 1. Whimsical Mushroom Cottage (storybook focal landmark) -->
+          <g>
+            <!-- Soft window ambient glow -->
+            <circle class="vil-win-halo" cx="364" cy="343" r="32" fill="url(#vil-win-halo-grad)"/>
+            <!-- Curved body -->
+            <path d="M306,372 L306,332 C306,320 314,315 326,315 L378,315 C390,315 398,320 398,332 L398,372 Z" fill="var(--vil-wall-1)"/>
+            <!-- Flat geometric side shade -->
+            <path d="M380,315 C391,315 398,321 398,332 L398,372 L380,372 Z" fill="var(--vil-wall-2)"/>
+            <!-- Arched door -->
+            <path d="M316,372 L316,342 C316,334 322,330 328,330 C334,330 340,334 340,342 L340,372 Z" fill="var(--vil-door)"/>
+            <rect x="324" y="338" width="8" height="9" rx="2" fill="var(--vil-win-glow)" opacity="0.9"/>
+            <!-- Cozy glowing window with tiny silhouette peeking out -->
+            <rect x="350" y="332" width="26" height="24" rx="7" fill="var(--vil-door)"/>
+            <rect x="353" y="335" width="20" height="18" rx="5" fill="var(--vil-win-glow)"/>
+            <!-- Tiny Froggy silhouette inside window -->
+            <circle cx="366" cy="347" r="6" fill="#4f9164"/>
+            <circle cx="362" cy="342" r="2.2" fill="#4f9164"/>
+            <circle cx="362" cy="342" r="1" fill="#ffffff"/>
+            <circle cx="362" cy="342" r="0.5" fill="#1a1a1a"/>
+            <!-- Window mullion crossbars -->
+            <rect x="362.2" y="335" width="1.6" height="18" fill="var(--vil-door)"/>
+            <rect x="353" y="343.2" width="20" height="1.6" fill="var(--vil-door)"/>
+            <!-- Tiny red & berry garden dots at cottage base -->
+            <circle cx="308" cy="369" r="2.5" fill="var(--vil-berry)"/>
+            <circle cx="344" cy="370" r="2" fill="var(--vil-berry)"/>
+            <circle cx="394" cy="368" r="2.5" fill="var(--vil-berry)"/>
+            <!-- Spotted Mushroom Cap Roof -->
+            <path d="M292,315 C292,282 320,264 352,264 C384,264 412,282 412,315 C412,320 404,322 396,322 L308,322 C300,322 292,320 292,315 Z" fill="var(--vil-roof-1)"/>
+            <ellipse cx="322" cy="296" rx="14" ry="10" transform="rotate(-14 322 296)" fill="var(--vil-roof-spot)"/>
+            <ellipse cx="378" cy="290" rx="12" ry="9" transform="rotate(18 378 290)" fill="var(--vil-roof-spot)"/>
+            <ellipse cx="352" cy="274" rx="8" ry="5" fill="var(--vil-roof-spot)"/>
+          </g>
+
+          <!-- 2. Village Street Lantern (warm glow between cottages) -->
+          <g>
+            <circle class="vil-lantern-halo" cx="428" cy="322" r="28" fill="url(#vil-lantern-grad)"/>
+            <rect x="418" y="314" width="3" height="58" rx="1.5" fill="var(--vil-tree)"/>
+            <path d="M419.5,316 C419.5,308 428,308 428,314" fill="none" stroke="var(--vil-tree)" stroke-width="2.4" stroke-linecap="round"/>
+            <polygon points="424,316 432,316 430.5,325 425.5,325" fill="var(--vil-win-glow)"/>
+            <polygon points="423,316 433,316 428,312" fill="var(--vil-tree)"/>
+          </g>
+
+          <!-- 3. Cozy Steep-Roof Storybook Cottage with Chimney Smoke -->
+          <g>
+            <!-- Chimney + gently rising smoke puffs -->
+            <rect x="502" y="274" width="12" height="24" rx="2" fill="var(--vil-cottage-side)"/>
+            <rect x="500" y="272" width="16" height="4" rx="1.5" fill="var(--vil-cottage-roof2)"/>
+            <circle class="vil-smoke vil-smoke-1" cx="508" cy="264" r="5" fill="var(--vil-smoke)"/>
+            <circle class="vil-smoke vil-smoke-2" cx="511" cy="262" r="4.5" fill="var(--vil-smoke)"/>
+            <circle class="vil-smoke vil-smoke-3" cx="507" cy="265" r="4" fill="var(--vil-smoke)"/>
+            <!-- Front & side walls -->
+            <rect x="452" y="316" width="62" height="56" rx="2" fill="var(--vil-cottage-wall)"/>
+            <rect x="514" y="316" width="26" height="56" rx="2" fill="var(--vil-cottage-side)"/>
+            <!-- Steep storybook gable roof -->
+            <polygon points="444,319 483,276 522,319" fill="var(--vil-cottage-roof)"/>
+            <polygon points="483,276 522,319 546,319 514,276" fill="var(--vil-cottage-roof2)"/>
+            <!-- Door & glowing windows -->
+            <path d="M462,372 L462,348 C462,342 466,338 471,338 C476,338 480,342 480,348 L480,372 Z" fill="var(--vil-door)"/>
+            <circle class="vil-win-halo" cx="497" cy="346" r="22" fill="url(#vil-win-halo-grad)"/>
+            <rect x="488" y="336" width="18" height="18" rx="4" fill="var(--vil-door)"/>
+            <rect x="490" y="338" width="14" height="14" rx="3" fill="var(--vil-win-glow)"/>
+            <rect x="496.3" y="338" width="1.4" height="14" fill="var(--vil-door)"/>
+            <rect x="490" y="344.3" width="14" height="1.4" fill="var(--vil-door)"/>
+            <!-- Attic round window -->
+            <circle cx="483" cy="302" r="6" fill="var(--vil-win-glow)"/>
+            <!-- Side window -->
+            <rect x="522" y="336" width="10" height="14" rx="2.5" fill="var(--vil-win-glow)" opacity="0.88"/>
+          </g>
+
+          <!-- 4. Storybook Rounded Berry Tree (swaying gently in the rain) -->
+          <g class="vil-sway">
+            <!-- Slightly tilted trunk with flat geometric highlight -->
+            <polygon points="586,372 597,300 608,300 600,372" fill="var(--vil-tree)"/>
+            <polygon points="597,300 608,300 600,372 595,372" fill="var(--vil-tree-hi)" opacity="0.55"/>
+            <line x1="598" y1="316" x2="579" y2="298" stroke="var(--vil-tree)" stroke-width="5" stroke-linecap="round"/>
+            <line x1="603" y1="312" x2="619" y2="295" stroke="var(--vil-tree)" stroke-width="4.5" stroke-linecap="round"/>
+            <!-- Multi-lobed rounded canopy -->
+            <circle cx="574" cy="282" r="22" fill="var(--vil-tree)"/>
+            <circle cx="620" cy="284" r="21" fill="var(--vil-tree)"/>
+            <circle cx="597" cy="256" r="30" fill="var(--vil-tree)"/>
+            <circle cx="603" cy="260" r="24" fill="var(--vil-tree-hi)" opacity="0.4"/>
+            <!-- Decorative berries -->
+            <circle cx="584" cy="252" r="3.5" fill="var(--vil-berry)"/>
+            <circle cx="611" cy="248" r="3" fill="var(--vil-berry)"/>
+            <circle cx="569" cy="281" r="2.8" fill="var(--vil-berry)"/>
+            <circle cx="621" cy="282" r="3.2" fill="var(--vil-berry)"/>
+            <circle cx="598" cy="272" r="2.6" fill="var(--vil-berry)"/>
+          </g>
+
+          <!-- 5. Tall Storybook Townhouse / Clock Cottage -->
+          <g>
+            <rect x="664" y="286" width="52" height="86" rx="2" fill="var(--vil-tower-wall)"/>
+            <rect x="716" y="286" width="26" height="86" rx="2" fill="var(--vil-cottage-side)"/>
+            <polygon points="656,288 690,236 724,288" fill="var(--vil-tower-roof)"/>
+            <polygon points="690,236 724,288 746,288 716,236" fill="var(--vil-tree-hi)"/>
+            <!-- Round clock/attic window -->
+            <circle cx="690" cy="268" r="7.5" fill="var(--vil-door)"/>
+            <circle cx="690" cy="268" r="5.5" fill="var(--vil-win-glow)"/>
+            <!-- Glowing stacked windows -->
+            <circle class="vil-win-halo" cx="690" cy="312" r="20" fill="url(#vil-win-halo-grad)"/>
+            <rect x="676" y="302" width="12" height="16" rx="3" fill="var(--vil-win-glow)"/>
+            <rect x="694" y="302" width="12" height="16" rx="3" fill="var(--vil-win-glow)"/>
+            <rect x="676" y="330" width="12" height="16" rx="3" fill="var(--vil-win-glow)" opacity="0.9"/>
+            <path d="M694,372 L694,344 C694,339 697,336 701,336 C705,336 708,339 708,344 L708,372 Z" fill="var(--vil-door)"/>
+            <rect x="724" y="306" width="10" height="14" rx="2.5" fill="var(--vil-win-glow)" opacity="0.8"/>
+          </g>
+
+          <!-- 6. Right-edge Lollipop Tree & Village Bushes -->
+          <g class="vil-sway-2">
+            <rect x="792" y="328" width="8" height="44" rx="3" fill="var(--vil-tree)"/>
+            <circle cx="796" cy="312" r="24" fill="var(--vil-tree)"/>
+            <circle cx="801" cy="308" r="18" fill="var(--vil-tree-hi)" opacity="0.38"/>
+            <circle cx="788" cy="304" r="3" fill="var(--vil-berry)"/>
+            <circle cx="807" cy="316" r="2.6" fill="var(--vil-berry)"/>
+          </g>
+          <g fill="var(--vil-tree)">
+            <circle cx="840" cy="364" r="16"/>
+            <circle cx="862" cy="366" r="14"/>
+            <circle cx="242" cy="366" r="15"/>
+            <circle cx="262" cy="369" r="11"/>
+          </g>
+
+          <!-- Crisp stylized grass tufts along the horizon line -->
+          <g stroke="var(--vil-tree-hi)" stroke-width="2" stroke-linecap="round">
+            <line x1="286" y1="372" x2="282" y2="365"/>
+            <line x1="291" y1="372" x2="293" y2="364"/>
+            <line x1="438" y1="372" x2="435" y2="366"/>
+            <line x1="554" y1="372" x2="551" y2="365"/>
+            <line x1="559" y1="372" x2="562" y2="366"/>
+            <line x1="648" y1="372" x2="645" y2="365"/>
+            <line x1="762" y1="372" x2="760" y2="365"/>
+          </g>
+        </svg>
+        <canvas class="about-rain-canvas" id="about-rain-canvas"></canvas>
+        <div class="about-village-scrim"></div>
+      </div>
+      <div class="about-kite-bg" aria-hidden="true">
+        <svg class="about-kite-svg" viewBox="0 0 900 420" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <radialGradient id="about-kite-sun-halo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="var(--kite-sun)" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="var(--kite-sun)" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <!-- Twilight Stars (Dark Mode), Sun / Moon & Clouds (anchored for vertical devices) -->
+          <g id="about-kite-sky-anchor">
+            <g class="kite-star" fill="#fff3b0">
+              <circle class="drm-twinkle" cx="340" cy="48" r="1.5"/>
+              <circle class="drm-twinkle drm-twinkle-2" cx="465" cy="72" r="1.8"/>
+              <circle class="drm-twinkle drm-twinkle-3" cx="615" cy="40" r="1.4"/>
+              <circle class="drm-twinkle" cx="810" cy="64" r="1.6"/>
+            </g>
+            <!-- Sun / Moon + Overlapping Cloud -->
+            <circle cx="752" cy="86" r="56" fill="url(#about-kite-sun-halo)"/>
+            <circle cx="752" cy="86" r="28" fill="var(--kite-sun)"/>
+            <path d="M718,110 C710,110 706,105 707,99 C708,94 712,90 718,90 C721,82 729,77 738,78 C746,79 753,85 754,93 C760,94 764,98 763,104 C762,108 758,110 753,110 Z" fill="var(--kite-cloud-hi)"/>
+            <!-- Fluffy Drifting Clouds -->
+            <g class="vil-cloud-sail-a" opacity="0.88">
+              <path d="M18,68 C6,68 0,59 2,48 C4,38 12,30 22,29 C27,12 43,2 62,2 C80,2 95,11 101,26 C109,20 119,18 129,20 C143,23 153,36 151,51 C159,53 165,60 165,67 C165,75 159,80 150,80 L22,80 C11,80 9,73 18,68 Z" fill="var(--kite-cloud)" transform="translate(0,28) scale(0.95)"/>
+            </g>
+            <g class="vil-cloud-sail-b" opacity="0.78">
+              <path d="M16,60 C6,60 0,52 1,42 C2,33 10,26 20,25 C25,11 40,2 58,2 C74,2 88,11 94,25 C101,19 111,17 120,20 C133,23 142,35 140,48 C147,50 153,55 153,62 C153,69 147,74 138,74 L20,74 C10,74 8,66 16,60 Z" fill="var(--kite-cloud-hi)" transform="translate(0,56) scale(0.85)"/>
+            </g>
+          </g>
+          <!-- Rolling Teal Hills & Rounded Forest Treeline -->
+          <path d="M0,334 Q150,290 320,326 T640,308 T900,324 L900,375 L0,375 Z" fill="var(--kite-hill-1)"/>
+          <path d="M0,348 Q200,320 400,346 T740,328 T900,342 L900,375 L0,375 Z" fill="var(--kite-hill-2)"/>
+          <g fill="var(--kite-tree)">
+            <circle cx="290" cy="346" r="22"/><circle cx="326" cy="340" r="26"/><circle cx="362" cy="348" r="20"/>
+            <circle cx="520" cy="346" r="24"/><circle cx="556" cy="338" r="28"/><circle cx="592" cy="346" r="21"/>
+            <circle cx="770" cy="346" r="23"/><circle cx="808" cy="340" r="26"/><circle cx="844" cy="348" r="20"/>
+          </g>
+          <g fill="var(--kite-tree-hi)" opacity="0.55">
+            <circle cx="329" cy="337" r="16"/><circle cx="559" cy="335" r="18"/><circle cx="811" cy="337" r="16"/>
+          </g>
+          <!-- Sunlit Golden-Green Meadow -->
+          <rect x="0" y="362" width="900" height="58" fill="var(--kite-meadow-1)"/>
+          <path d="M0,382 Q240,368 480,382 T900,376 L900,420 L0,420 Z" fill="var(--kite-meadow-2)"/>
+          <g stroke="var(--kite-meadow-blade)" stroke-width="1.8" stroke-linecap="round">
+            <line x1="305" y1="382" x2="300" y2="372"/><line x1="310" y1="382" x2="312" y2="370"/>
+            <line x1="470" y1="388" x2="466" y2="378"/><line x1="475" y1="388" x2="478" y2="376"/>
+            <line x1="720" y1="380" x2="716" y2="370"/><line x1="725" y1="380" x2="728" y2="368"/>
+          </g>
+          <!-- String, Wooden Kite Reel Stake & Soaring 4-Panel Diamond Kite in Open Showcase Band -->
+          <path d="M456,352 Q625,320 762,250" fill="none" stroke="rgba(12,48,68,0.22)" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M456,352 Q625,320 762,250" fill="none" stroke="rgba(255,248,230,0.9)" stroke-width="1.4" stroke-linecap="round"/>
+          <g transform="translate(430, 342)">
+            <ellipse cx="18" cy="40" rx="18" ry="3.8" fill="rgba(0,0,0,0.17)"/>
+            <g class="kite-spool-sway">
+              <polygon points="12,40 15,7 21,7 20,40" fill="#8d5b3c"/>
+              <polygon points="18,40 19,7 21,7 20,40" fill="#ab724f"/>
+              <polygon points="13,8 18,2 23,8" fill="#6d442b"/>
+              <circle cx="23" cy="18" r="10.5" fill="#b87d52" stroke="#6d442b" stroke-width="1.4"/>
+              <circle cx="23" cy="18" r="7.5" fill="#fff3d6"/>
+              <circle cx="23" cy="18" r="5" fill="none" stroke="#e3c594" stroke-width="1"/>
+              <circle cx="23" cy="18" r="2.1" fill="#ffd54f" stroke="#6d442b" stroke-width="0.8"/>
+              <line x1="23" y1="18" x2="29.5" y2="22" stroke="#6d442b" stroke-width="1.7" stroke-linecap="round"/>
+              <circle cx="30" cy="22.5" r="1.8" fill="#ec407a"/>
+            </g>
+            <path d="M10,40 L7,33 M13,40 L13,31 M24,40 L27,33" fill="none" stroke="var(--kite-meadow-blade)" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="7" cy="33" r="2.3" fill="#ffd54f"/>
+            <circle cx="27" cy="34" r="2" fill="#ff7043"/>
+          </g>
+          <g transform="translate(762, 250) scale(0.95) rotate(24)">
+            <g transform="translate(0, 29)">
+              <g class="kite-tail-wave">
+                <path d="M0,0 Q-16,28 -38,54 Q-58,78 -80,104" fill="none" stroke="#ec407a" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M0,0 Q-8,32 -24,60 Q-40,86 -56,112" fill="none" stroke="#ffd54f" stroke-width="1.8" stroke-linecap="round"/>
+                <polygon points="-20,30 -27,26 -24,34" fill="#26c6da"/><polygon points="-20,30 -13,34 -16,26" fill="#26c6da"/>
+                <polygon points="-38,52 -45,48 -42,56" fill="#ff7043"/><polygon points="-38,52 -31,56 -34,48" fill="#ff7043"/>
+              </g>
+            </g>
+            <g class="kite-fly">
+              <polygon points="0,-30 -21,-5 0,-5" fill="#ff7043"/>
+              <polygon points="0,-30 21,-5 0,-5" fill="#ffd54f"/>
+              <polygon points="-21,-5 0,-5 0,30" fill="#ec407a"/>
+              <polygon points="0,-5 21,-5 0,30" fill="#7e57c2"/>
+              <polygon points="0,-30 21,-5 0,30 -21,-5" fill="none" stroke="rgba(255,248,230,0.58)" stroke-width="1.1" stroke-linejoin="round"/>
+              <line x1="0" y1="-30" x2="0" y2="30" stroke="#6d442b" stroke-width="1.3"/>
+              <line x1="-21" y1="-5" x2="21" y2="-5" stroke="#6d442b" stroke-width="1.3"/>
+              <circle cx="0" cy="0" r="2" fill="#fff8e1" stroke="#6d442b" stroke-width="0.8"/>
+            </g>
+          </g>
+        </svg>
+        <div class="about-kite-scrim"></div>
+      </div>
       <div class="about-left">
         <img class="about-avatar" src="Assets/Profile%20Picture%201.jpg" alt="Hari Prabhu" onerror="if(this.src.indexOf('raw.githubusercontent.com')===-1)this.src='https://raw.githubusercontent.com/hari161008/About/main/Assets/Profile%20Picture%201.jpg'"/>
         <div class="about-details">
@@ -5760,13 +7505,38 @@ footer span{color:var(--gold)}
   if(max > 0) bar.style.width = ((window.scrollY / max) * 100) + '%';
 })();
 
-// Cursor spotlight tracker with dynamic chromatic reaction
+// Cursor spotlight tracker with dynamic chromatic reaction (Idle-zero rAF)
 (function(){
   const cg = document.getElementById('cg');
   if(!cg || window.matchMedia('(hover:none)').matches) return;
   let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
   let curX = mouseX, curY = mouseY;
   let isVisible = false;
+  let rafId = null;
+
+  function isCustomScene(){
+    const s = document.documentElement.getAttribute('data-bg-scene');
+    return s === 'village' || s === 'kite';
+  }
+
+  function renderCursor(){
+    rafId = null;
+    if(document.hidden || !isVisible || isCustomScene()) return;
+    const dx = mouseX - curX;
+    const dy = mouseY - curY;
+    curX += dx * 0.14;
+    curY += dy * 0.14;
+    cg.style.transform = `translate3d(${curX}px, ${curY}px, 0)`;
+    if(Math.abs(dx) > 0.25 || Math.abs(dy) > 0.25){
+      rafId = requestAnimationFrame(renderCursor);
+    }
+  }
+
+  function schedule(){
+    if(!rafId && !document.hidden && isVisible && !isCustomScene()){
+      rafId = requestAnimationFrame(renderCursor);
+    }
+  }
 
   window.addEventListener('mousemove', e => {
     mouseX = e.clientX;
@@ -5775,19 +7545,12 @@ footer span{color:var(--gold)}
       isVisible = true;
       cg.style.opacity = '1';
     }
-  });
+    schedule();
+  }, { passive: true });
   window.addEventListener('mouseleave', () => {
     isVisible = false;
     cg.style.opacity = '0';
   });
-
-  function renderCursor(){
-    curX += (mouseX - curX) * 0.14;
-    curY += (mouseY - curY) * 0.14;
-    cg.style.transform = `translate3d(${curX}px, ${curY}px, 0)`;
-    requestAnimationFrame(renderCursor);
-  }
-  renderCursor();
 
   // Gold aura glow reaction over showcase cards
   document.querySelectorAll('.app-showcase-card').forEach(card=>{
@@ -6712,6 +8475,157 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
   paintIcon();
 })();
 
+// Background scene theme toggle: cycles Mountainscape -> Rainy Village -> Kite Meadow
+(function(){
+  const root = document.documentElement;
+  const btn = document.getElementById('scene-toggle');
+  if(!btn) return;
+  const KEY = 'svhp-bg-scene';
+  const SCENES = ['default', 'village', 'kite'];
+  const LABELS = {
+    default: 'Theme: Mountainscape (Switch to Rainy Village)',
+    village: 'Theme: Rainy Village (Switch to Kite Meadow)',
+    kite: 'Theme: Kite Meadow (Switch to Mountainscape)'
+  };
+
+  function getSavedScene(){
+    try { return localStorage.getItem(KEY); } catch(e) { return null; }
+  }
+  function saveScene(val){
+    try { localStorage.setItem(KEY, val); } catch(e) {}
+  }
+
+  window.__sceneCloudRange = window.__sceneCloudRange || { vilMin: -380, vilMax: 1760, kiteMin: -360, kiteMax: 1760 };
+  window.__rainGroundBounds = window.__rainGroundBounds || { siteTop: 0.90, siteBottom: 0.975, aboutTop: 0.875, aboutBottom: 0.965 };
+
+  const siteVilSvg = document.querySelector('.site-village-svg');
+  const siteVilCloudsAnchor = document.getElementById('site-vil-clouds-anchor');
+  const siteKiteSvg = document.querySelector('.site-kite-svg');
+  const siteKiteSkyAnchor = document.getElementById('site-kite-sky-anchor');
+  const siteKiteSunGroup = document.getElementById('site-kite-sun-group');
+  const aboutWrapEl = document.querySelector('.about-wrap');
+  const aboutVilSvg = document.querySelector('.about-village-svg');
+  const aboutVilCloudsAnchor = document.getElementById('about-vil-clouds-anchor');
+  const aboutKiteSvg = document.querySelector('.about-kite-svg');
+  const aboutKiteSkyAnchor = document.getElementById('about-kite-sky-anchor');
+
+  function syncSceneFraming(){
+    const winW = window.innerWidth || 1200;
+    const winH = window.innerHeight || 800;
+    const aspect = (winW + 72) / Math.max(1, winH + 72);
+    const cr = window.__sceneCloudRange;
+    const rb = window.__rainGroundBounds;
+
+    if(aspect < 1.12){
+      const vbW = Math.round(Math.max(540, Math.min(1120, 540 + (aspect - 0.48) * 760)));
+      const vbX = Math.round(800 - vbW / 2);
+      const vbH = Math.round(vbW / Math.max(0.32, aspect));
+      const vbY = 560 - vbH;
+      const siteVb = vbX + ' ' + vbY + ' ' + vbW + ' ' + vbH;
+      if(siteVilSvg) siteVilSvg.setAttribute('viewBox', siteVb);
+      if(siteKiteSvg) siteKiteSvg.setAttribute('viewBox', siteVb);
+
+      const skyShiftY = vbY < -20 ? Math.round(vbY + 26) : 0;
+      if(siteVilCloudsAnchor){
+        if(skyShiftY) siteVilCloudsAnchor.setAttribute('transform', 'translate(0, ' + skyShiftY + ')');
+        else siteVilCloudsAnchor.removeAttribute('transform');
+      }
+      if(siteKiteSkyAnchor){
+        if(skyShiftY) siteKiteSkyAnchor.setAttribute('transform', 'translate(0, ' + skyShiftY + ')');
+        else siteKiteSkyAnchor.removeAttribute('transform');
+      }
+      if(siteKiteSunGroup){
+        const sunTargetX = vbX + vbW - Math.min(115, vbW * 0.17);
+        const sunDx = Math.min(0, Math.round(sunTargetX - 1140));
+        if(sunDx) siteKiteSunGroup.setAttribute('transform', 'translate(' + sunDx + ', 0)');
+        else siteKiteSunGroup.removeAttribute('transform');
+      }
+      cr.vilMin = vbX - 240;
+      cr.vilMax = vbX + vbW + 140;
+      cr.kiteMin = vbX - 220;
+      cr.kiteMax = vbX + vbW + 140;
+      rb.siteTop = Math.max(0.75, Math.min(0.96, (502 - vbY) / vbH));
+      rb.siteBottom = Math.max(0.84, Math.min(0.992, (550 - vbY) / vbH));
+    } else {
+      if(siteVilSvg) siteVilSvg.setAttribute('viewBox', '0 0 1600 560');
+      if(siteKiteSvg) siteKiteSvg.setAttribute('viewBox', '0 0 1600 560');
+      if(siteVilCloudsAnchor) siteVilCloudsAnchor.removeAttribute('transform');
+      if(siteKiteSkyAnchor) siteKiteSkyAnchor.removeAttribute('transform');
+      if(siteKiteSunGroup) siteKiteSunGroup.removeAttribute('transform');
+      cr.vilMin = -380;
+      cr.vilMax = 1760;
+      cr.kiteMin = -360;
+      cr.kiteMax = 1760;
+      rb.siteTop = 0.90;
+      rb.siteBottom = 0.975;
+    }
+
+    if(aboutWrapEl && aboutWrapEl.clientWidth > 0 && aboutWrapEl.clientHeight > 0){
+      const aAspect = aboutWrapEl.clientWidth / aboutWrapEl.clientHeight;
+      if(aAspect < 1.25){
+        const aVilH = Math.round(540 / Math.max(0.35, aAspect));
+        const aVilY = 420 - aVilH;
+        if(aboutVilSvg) aboutVilSvg.setAttribute('viewBox', '285 ' + aVilY + ' 540 ' + aVilH);
+        const aVilSkyY = aVilY < -30 ? Math.round(aVilY * 0.52) : 0;
+        if(aboutVilCloudsAnchor){
+          if(aVilSkyY) aboutVilCloudsAnchor.setAttribute('transform', 'translate(0, ' + aVilSkyY + ')');
+          else aboutVilCloudsAnchor.removeAttribute('transform');
+        }
+        rb.aboutTop = Math.max(0.7, Math.min(0.955, (372 - aVilY) / aVilH));
+        rb.aboutBottom = Math.max(0.8, Math.min(0.99, (412 - aVilY) / aVilH));
+
+        const aKiteH = Math.round(445 / Math.max(0.35, aAspect));
+        const aKiteY = 420 - aKiteH;
+        if(aboutKiteSvg) aboutKiteSvg.setAttribute('viewBox', '390 ' + aKiteY + ' 445 ' + aKiteH);
+        const aKiteSkyY = aKiteY < -30 ? Math.round(aKiteY * 0.54) : 0;
+        if(aboutKiteSkyAnchor){
+          if(aKiteSkyY) aboutKiteSkyAnchor.setAttribute('transform', 'translate(0, ' + aKiteSkyY + ')');
+          else aboutKiteSkyAnchor.removeAttribute('transform');
+        }
+      } else {
+        if(aboutVilSvg) aboutVilSvg.setAttribute('viewBox', '0 0 900 420');
+        if(aboutKiteSvg) aboutKiteSvg.setAttribute('viewBox', '0 0 900 420');
+        if(aboutVilCloudsAnchor) aboutVilCloudsAnchor.removeAttribute('transform');
+        if(aboutKiteSkyAnchor) aboutKiteSkyAnchor.removeAttribute('transform');
+        rb.aboutTop = 0.875;
+        rb.aboutBottom = 0.965;
+      }
+    }
+  }
+  window.__syncSceneFraming = syncSceneFraming;
+
+  function applyScene(scene){
+    const active = SCENES.includes(scene) ? scene : 'default';
+    if(active === 'default'){
+      root.removeAttribute('data-bg-scene');
+    } else {
+      root.setAttribute('data-bg-scene', active);
+    }
+    btn.classList.toggle('is-village', active === 'village');
+    btn.classList.toggle('is-kite', active === 'kite');
+    btn.setAttribute('aria-pressed', active !== 'default' ? 'true' : 'false');
+    btn.setAttribute('aria-label', LABELS[active]);
+    btn.setAttribute('title', LABELS[active]);
+    syncSceneFraming();
+    if(typeof window.__syncSiteRain === 'function') window.__syncSiteRain();
+  }
+
+  btn.addEventListener('click', function(){
+    const current = root.getAttribute('data-bg-scene') || 'default';
+    const next = SCENES[(SCENES.indexOf(current) + 1) % SCENES.length];
+    saveScene(next);
+    applyScene(next);
+  });
+
+  window.addEventListener('resize', syncSceneFraming, { passive: true });
+  window.addEventListener('orientationchange', function(){ setTimeout(syncSceneFraming, 60); }, { passive: true });
+  if(aboutWrapEl && 'ResizeObserver' in window){
+    new ResizeObserver(syncSceneFraming).observe(aboutWrapEl);
+  }
+  applyScene(getSavedScene() || 'default');
+  if(typeof requestAnimationFrame === 'function') requestAnimationFrame(syncSceneFraming);
+})();
+
 // ── UNIFIED MASTER 60/120FPS GPU RENDER ENGINE (OPTIMIZED PARALLAX & SCROLL FX) ──
 (function(){
   if(window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
@@ -6741,6 +8655,32 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
   const mtnGroupFar = document.querySelector('.mtn-group-far');
   const mtnGroupMid = document.querySelector('.mtn-group-mid');
   const mtnGroupFore = document.querySelector('.mtn-group-fore');
+  const vilLayerSky = document.getElementById('vil-layer-sky');
+  const vilLayerClouds = document.getElementById('vil-layer-clouds');
+  const vilLayerFar = document.getElementById('vil-layer-far');
+  const vilLayerMid = document.getElementById('vil-layer-mid');
+  const vilLayerFore = document.getElementById('vil-layer-fore');
+  const siteRainCanvas = document.getElementById('site-village-rain-canvas');
+  const siteVilCloudData = Array.from(document.querySelectorAll('.site-vil-cloud')).map(c => ({
+    el: c,
+    x: parseFloat(c.dataset.x) || 0,
+    y: parseFloat(c.dataset.y) || 40,
+    speed: parseFloat(c.dataset.speed) || 12
+  }));
+  const kiteLayerSky = document.getElementById('kite-layer-sky');
+  const kiteLayerClouds = document.getElementById('kite-layer-clouds');
+  const kiteLayerFar = document.getElementById('kite-layer-far');
+  const kiteLayerMid = document.getElementById('kite-layer-mid');
+  const kiteLayerFore = document.getElementById('kite-layer-fore');
+  const siteKiteCloudData = Array.from(document.querySelectorAll('.site-kite-cloud')).map(c => ({
+    el: c,
+    x: parseFloat(c.dataset.x) || 0,
+    y: parseFloat(c.dataset.y) || 50,
+    speed: parseFloat(c.dataset.speed) || 10
+  }));
+  const isTouchOnly = window.matchMedia('(hover:none)').matches;
+  let lastScrollY = -1;
+  let masterRafId = null;
   const fujiSmoke = document.getElementById('fuji-volcano-smoke');
   const fujiSmokeRight = document.getElementById('fuji-smoke-right');
   const celestial = document.querySelector('.sky-celestial');
@@ -6817,6 +8757,10 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
   updateSmokePosition();
 
   function masterLoop(now){
+    if(document.hidden){
+      masterRafId = null;
+      return;
+    }
     const dt = Math.min((now - lastTime) / 1000, 0.1);
     lastTime = now;
 
@@ -6824,8 +8768,9 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
     const winW = window.innerWidth || 1200;
     const winH = window.innerHeight || 800;
 
-    // Smooth scroll progress bar
-    if(progressBar && maxScroll > 0){
+    // Smooth scroll progress bar (only update DOM when scrollY actually changes)
+    if(progressBar && maxScroll > 0 && scrollY !== lastScrollY){
+      lastScrollY = scrollY;
       progressBar.style.width = ((scrollY / maxScroll) * 100) + '%';
     }
 
@@ -6834,78 +8779,123 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
 
     const dx = (curMX - 0.5);
     const dy = (curMY - 0.5);
+    const activeScene = document.documentElement.getAttribute('data-bg-scene') || 'default';
 
-    // 1. Floating Developer Code Glyphs (High-Response Parallax)
-    if(shapeData.length && !window.matchMedia('(hover:none)').matches){
-      shapeData.forEach(s => {
-        const sx = dx * s.sp * 80;
-        const sy = dy * s.sp * 55 - (scrollY * s.sp * 0.12);
-        const r = dx * s.sp * 22 + (scrollY * 0.02 * s.sp);
-        s.el.style.transform = `translate3d(${sx}px,${sy}px,0) rotate(${r}deg) scale(${1 + Math.abs(dx) * 0.1 * s.sp})`;
+    if(activeScene === 'default'){
+      // 1. Floating Developer Code Glyphs (High-Response Parallax)
+      if(shapeData.length && !isTouchOnly){
+        shapeData.forEach(s => {
+          const sx = dx * s.sp * 80;
+          const sy = dy * s.sp * 55 - (scrollY * s.sp * 0.12);
+          const r = dx * s.sp * 22 + (scrollY * 0.02 * s.sp);
+          s.el.style.transform = `translate3d(${sx}px,${sy}px,0) rotate(${r}deg) scale(${1 + Math.abs(dx) * 0.1 * s.sp})`;
+        });
+      }
+
+      // 2. Space Fleet: Satellites, Hubble/JWST, ISS (Amplified Sky Motion)
+      vesselData.forEach((vd, idx) => {
+        vd.x += vd.speed * 28 * dt;
+        const vDepth = 0.8 + (idx % 3) * 0.5;
+        const totalX = (vd.x) % (winW + 360);
+        const renderX = totalX - 180 + (dx * 65 * vDepth);
+        const renderY = (winH * (vd.baseY / 100)) + (dy * 40 * vDepth) - (scrollY * 0.075 * vDepth);
+        vd.el.style.transform = `translate3d(${renderX}px, ${renderY}px, 0)`;
       });
+
+      // 3. Celestial Sun / Moon (Dynamic Reactive Sky Parallax)
+      if(celestial){
+        const cdx = dx * 52;
+        const cdy = dy * 35 - (scrollY * 0.08);
+        celestial.style.transform = `translate3d(${cdx}px, ${cdy}px, 0)`;
+      }
+
+      // 4. Aeroplane Cruise
+      if(plane){
+        planePos.x += planePos.speed * 42 * dt;
+        const totalPlaneX = (planePos.x) % (winW + 400);
+        const renderPlaneX = totalPlaneX - 250 + (dx * 40);
+        const renderPlaneY = (winH * (planePos.baseY / 100)) + (dy * 28) - (scrollY * 0.06);
+        plane.style.transform = `translate3d(${renderPlaneX}px, ${renderPlaneY}px, 0)`;
+      }
+
+      // 5. Sky Clouds Drift (Rich Multi-Layer Depth, Strong Mouse/Scroll Elasticity)
+      cloudData.forEach((cd, idx) => {
+        cd.x += cd.speed * 22 * dt;
+        const cDepth = 0.85 + (idx % 3) * 0.6;
+        const totalX = cd.x % (winW + 380);
+        const renderX = totalX - 290 + (dx * 65 * cDepth);
+        const renderY = (winH * (cd.baseY / 100)) + (dy * 48 * cDepth) - (scrollY * 0.095 * cDepth);
+        cd.el.style.transform = `translate3d(${renderX}px, ${renderY}px, 0)`;
+      });
+
+      // 6. Drifting Sunset Hot Air Balloons (Deep Sky Atmosphere Reaction)
+      balloonData.forEach((bd, idx) => {
+        bd.x += bd.speed * 28 * dt;
+        const bDepth = 0.9 + (idx % 3) * 0.55;
+        const totalX = bd.x % (winW + 360);
+        const renderX = totalX - 180 + (dx * 72 * bDepth);
+        const baseYPx = winH * (bd.baseYPercent / 100);
+        const renderY = baseYPx + (dy * 52 * bDepth) - (scrollY * 0.11 * bDepth);
+        bd.el.style.transform = `translate3d(${renderX}px, ${renderY}px, 0)`;
+      });
+
+      // 7. Mountain Layers & Wind Turbines Parallax (Crisp Synchronized Perspective Depth)
+      const scrollFarY = scrollY * 0.11 + dy * 24;
+      const scrollMidY = scrollY * 0.22 + dy * 48;
+      const scrollForeY = scrollY * 0.33 + dy * 72;
+
+      if(mtnGroupFar)    mtnGroupFar.style.transform    = `translate3d(${dx * 45}px, ${scrollFarY}px, 0)`;
+      if(fujiSmoke)      fujiSmoke.style.transform      = `translate3d(${dx * 45}px, ${scrollFarY}px, 0)`;
+      if(fujiSmokeRight) fujiSmokeRight.style.transform = `translate3d(${dx * 45}px, ${scrollFarY}px, 0) scale(0.78)`;
+      if(mtnGroupMid)    mtnGroupMid.style.transform    = `translate3d(${dx * 95}px, ${scrollMidY}px, 0)`;
+      if(mtnGroupFore)   mtnGroupFore.style.transform   = `translate3d(${dx * 145}px, ${scrollForeY}px, 0)`;
+    } else if(activeScene === 'village') {
+      // 8. Rainy Village Layers Parallax & Drifting Clouds (when Rain Mode is active)
+      if(vilLayerSky)    vilLayerSky.style.transform    = `translate3d(${dx * 28}px, ${dy * 16}px, 0)`;
+      if(vilLayerClouds) vilLayerClouds.style.transform = `translate3d(${dx * 58}px, ${dy * 32 - scrollY * 0.04}px, 0)`;
+      if(vilLayerFar)    vilLayerFar.style.transform    = `translate3d(${dx * 45}px, ${dy * 24 + scrollY * 0.05}px, 0)`;
+      if(vilLayerMid)    vilLayerMid.style.transform    = `translate3d(${dx * 88}px, ${dy * 42 + scrollY * 0.09}px, 0)`;
+      if(vilLayerFore)   vilLayerFore.style.transform   = `translate3d(${dx * 138}px, ${dy * 60 + scrollY * 0.13}px, 0)`;
+      if(siteRainCanvas) siteRainCanvas.style.transform = `translate3d(${dx * 36}px, ${dy * 22}px, 0)`;
+
+      const cr = window.__sceneCloudRange || { vilMin: -380, vilMax: 1760 };
+      const vSpan = Math.max(400, cr.vilMax - cr.vilMin);
+      for(let i = 0; i < siteVilCloudData.length; i++){
+        const sc = siteVilCloudData[i];
+        sc.x += sc.speed * dt;
+        if(sc.x > cr.vilMax) sc.x = cr.vilMin + ((sc.x - cr.vilMin) % vSpan);
+        else if(sc.x < cr.vilMin) sc.x = cr.vilMin + (((sc.x - cr.vilMin) % vSpan + vSpan) % vSpan);
+        sc.el.setAttribute('transform', `translate(${sc.x.toFixed(1)}, ${sc.y})`);
+      }
+    } else if(activeScene === 'kite') {
+      // 9. Kite Meadow Layers Parallax & Drifting Clouds (when Kite Mode is active)
+      if(kiteLayerSky)    kiteLayerSky.style.transform    = `translate3d(${dx * 28}px, ${dy * 16}px, 0)`;
+      if(kiteLayerClouds) kiteLayerClouds.style.transform = `translate3d(${dx * 56}px, ${dy * 30 - scrollY * 0.04}px, 0)`;
+      if(kiteLayerFar)    kiteLayerFar.style.transform    = `translate3d(${dx * 45}px, ${dy * 24 + scrollY * 0.05}px, 0)`;
+      if(kiteLayerMid)    kiteLayerMid.style.transform    = `translate3d(${dx * 88}px, ${dy * 42 + scrollY * 0.09}px, 0)`;
+      if(kiteLayerFore)   kiteLayerFore.style.transform   = `translate3d(${dx * 138}px, ${dy * 60 + scrollY * 0.13}px, 0)`;
+
+      const cr = window.__sceneCloudRange || { kiteMin: -360, kiteMax: 1760 };
+      const kSpan = Math.max(400, cr.kiteMax - cr.kiteMin);
+      for(let i = 0; i < siteKiteCloudData.length; i++){
+        const kc = siteKiteCloudData[i];
+        kc.x += kc.speed * dt;
+        if(kc.x > cr.kiteMax) kc.x = cr.kiteMin + ((kc.x - cr.kiteMin) % kSpan);
+        else if(kc.x < cr.kiteMin) kc.x = cr.kiteMin + (((kc.x - cr.kiteMin) % kSpan + kSpan) % kSpan);
+        kc.el.setAttribute('transform', `translate(${kc.x.toFixed(1)}, ${kc.y})`);
+      }
     }
 
-    // 2. Space Fleet: Satellites, Hubble/JWST, ISS (Amplified Sky Motion)
-    vesselData.forEach((vd, idx) => {
-      vd.x += vd.speed * 28 * dt;
-      const vDepth = 0.8 + (idx % 3) * 0.5;
-      const totalX = (vd.x) % (winW + 360);
-      const renderX = totalX - 180 + (dx * 65 * vDepth);
-      const renderY = (winH * (vd.baseY / 100)) + (dy * 40 * vDepth) - (scrollY * 0.075 * vDepth);
-      vd.el.style.transform = `translate3d(${renderX}px, ${renderY}px, 0)`;
-    });
-
-    // 3. Celestial Sun / Moon (Dynamic Reactive Sky Parallax)
-    if(celestial){
-      const cdx = dx * 52;
-      const cdy = dy * 35 - (scrollY * 0.08);
-      celestial.style.transform = `translate3d(${cdx}px, ${cdy}px, 0)`;
-    }
-
-    // 4. Aeroplane Cruise
-    if(plane){
-      planePos.x += planePos.speed * 42 * dt;
-      const totalPlaneX = (planePos.x) % (winW + 400);
-      const renderPlaneX = totalPlaneX - 250 + (dx * 40);
-      const renderPlaneY = (winH * (planePos.baseY / 100)) + (dy * 28) - (scrollY * 0.06);
-      plane.style.transform = `translate3d(${renderPlaneX}px, ${renderPlaneY}px, 0)`;
-    }
-
-    // 5. Sky Clouds Drift (Rich Multi-Layer Depth, Strong Mouse/Scroll Elasticity)
-    cloudData.forEach((cd, idx) => {
-      cd.x += cd.speed * 22 * dt;
-      const cDepth = 0.85 + (idx % 3) * 0.6;
-      const totalX = cd.x % (winW + 380);
-      const renderX = totalX - 290 + (dx * 65 * cDepth);
-      const renderY = (winH * (cd.baseY / 100)) + (dy * 48 * cDepth) - (scrollY * 0.095 * cDepth);
-      cd.el.style.transform = `translate3d(${renderX}px, ${renderY}px, 0)`;
-    });
-
-    // 6. Drifting Sunset Hot Air Balloons (Deep Sky Atmosphere Reaction)
-    balloonData.forEach((bd, idx) => {
-      bd.x += bd.speed * 28 * dt;
-      const bDepth = 0.9 + (idx % 3) * 0.55;
-      const totalX = bd.x % (winW + 360);
-      const renderX = totalX - 180 + (dx * 72 * bDepth);
-      const baseYPx = winH * (bd.baseYPercent / 100);
-      const renderY = baseYPx + (dy * 52 * bDepth) - (scrollY * 0.11 * bDepth);
-      bd.el.style.transform = `translate3d(${renderX}px, ${renderY}px, 0)`;
-    });
-
-    // 7. Mountain Layers & Wind Turbines Parallax (Crisp Synchronized Perspective Depth)
-    const scrollFarY = scrollY * 0.11 + dy * 24;
-    const scrollMidY = scrollY * 0.22 + dy * 48;
-    const scrollForeY = scrollY * 0.33 + dy * 72;
-
-    if(mtnGroupFar)    mtnGroupFar.style.transform    = `translate3d(${dx * 45}px, ${scrollFarY}px, 0)`;
-    if(fujiSmoke)      fujiSmoke.style.transform      = `translate3d(${dx * 45}px, ${scrollFarY}px, 0)`;
-    if(fujiSmokeRight) fujiSmokeRight.style.transform = `translate3d(${dx * 45}px, ${scrollFarY}px, 0) scale(0.78)`;
-    if(mtnGroupMid)    mtnGroupMid.style.transform    = `translate3d(${dx * 95}px, ${scrollMidY}px, 0)`;
-    if(mtnGroupFore)   mtnGroupFore.style.transform   = `translate3d(${dx * 145}px, ${scrollForeY}px, 0)`;
-
-    requestAnimationFrame(masterLoop);
+    masterRafId = requestAnimationFrame(masterLoop);
   }
-  requestAnimationFrame(masterLoop);
+
+  document.addEventListener('visibilitychange', () => {
+    if(!document.hidden && !masterRafId){
+      lastTime = performance.now();
+      masterRafId = requestAnimationFrame(masterLoop);
+    }
+  });
+  masterRafId = requestAnimationFrame(masterLoop);
 })();
 
 // ── PHYSICALLY-ACCURATE SHOOTING METEOR & METEOROID PHYSICS SIMULATION ──
@@ -6938,6 +8928,8 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
 
   function isNightMode(){
     const root = document.documentElement;
+    const sc = root.getAttribute('data-bg-scene');
+    if(sc === 'village' || sc === 'kite') return false;
     const explicit = root.getAttribute('data-theme');
     if(explicit === 'dark') return true;
     if(explicit === 'light') return false;
@@ -7117,68 +9109,87 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
   setTimeout(() => { if(isNightMode()) spawnMeteor(); }, 80);
   setTimeout(() => { if(isNightMode()) spawnMeteor(); }, 400);
 
+  let meteorRafId = null;
+
   function meteorLoop(now){
+    if(document.hidden || !isNightMode()){
+      if(meteors.length) meteors.length = 0;
+      if(sparks.length) sparks.length = 0;
+      ctx.clearRect(0, 0, width, height);
+      meteorRafId = null;
+      return;
+    }
+
     const dt = Math.min((now - lastTime) / 1000, 0.1);
     lastTime = now;
+    ctx.clearRect(0, 0, width, height);
+    const isMobile = width < 760;
 
-    if(!document.hidden){
-      ctx.clearRect(0, 0, width, height);
-      const dark = isNightMode();
+    // Natural spawn scheduler (gentle cosmic intervals, fewer on mobile)
+    if(now >= nextSpawnTime){
+      spawnMeteor();
+      const isPair = !isMobile && Math.random() < 0.2;
+      const interval = isMobile ? (1800 + Math.random() * 2200) : (isPair ? (450 + Math.random() * 400) : (1300 + Math.random() * 1700));
+      nextSpawnTime = now + interval;
+    }
 
-      // In light mode, strictly disable all meteors & ablation sparks
-      if(!dark){
-        if(meteors.length) meteors.length = 0;
-        if(sparks.length) sparks.length = 0;
-        requestAnimationFrame(meteorLoop);
-        return;
+    // Update & render pure golden ablation sparks
+    for(let i = sparks.length - 1; i >= 0; i--){
+      const sp = sparks[i];
+      sp.life += dt;
+      if(sp.life >= sp.maxLife){
+        sparks.splice(i, 1);
+        continue;
       }
+      sp.vx *= 0.96;
+      sp.vy *= 0.96;
+      sp.x += sp.vx * dt;
+      sp.y += sp.vy * dt;
+      const spT = sp.life / sp.maxLife;
+      const spAlpha = (1 - spT) * 0.85;
 
-      const isMobile = width < 760;
+      ctx.beginPath();
+      ctx.arc(sp.x, sp.y, sp.size * (1 - spT * 0.5), 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(215, 162, 22, ${spAlpha})`;
+      ctx.fill();
+    }
 
-      // Natural spawn scheduler (gentle cosmic intervals, fewer on mobile)
-      if(now >= nextSpawnTime){
-        spawnMeteor();
-        const isPair = !isMobile && Math.random() < 0.2;
-        const interval = isMobile ? (1800 + Math.random() * 2200) : (isPair ? (450 + Math.random() * 400) : (1300 + Math.random() * 1700));
-        nextSpawnTime = now + interval;
-      }
-
-      // Update & render pure golden ablation sparks
-      for(let i = sparks.length - 1; i >= 0; i--){
-        const sp = sparks[i];
-        sp.life += dt;
-        if(sp.life >= sp.maxLife){
-          sparks.splice(i, 1);
-          continue;
-        }
-        sp.vx *= 0.96;
-        sp.vy *= 0.96;
-        sp.x += sp.vx * dt;
-        sp.y += sp.vy * dt;
-        const spT = sp.life / sp.maxLife;
-        const spAlpha = (1 - spT) * 0.85;
-
-        ctx.beginPath();
-        ctx.arc(sp.x, sp.y, sp.size * (1 - spT * 0.5), 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(215, 162, 22, ${spAlpha})`;
-        ctx.fill();
-      }
-
-      // Update & render active meteors
-      for(let i = meteors.length - 1; i >= 0; i--){
-        const m = meteors[i];
-        m.update(dt);
-        if(!m.alive){
-          meteors.splice(i, 1);
-        } else {
-          m.draw(ctx, dark);
-        }
+    // Update & render active meteors
+    for(let i = meteors.length - 1; i >= 0; i--){
+      const m = meteors[i];
+      m.update(dt);
+      if(!m.alive){
+        meteors.splice(i, 1);
+      } else {
+        m.draw(ctx, true);
       }
     }
 
-    requestAnimationFrame(meteorLoop);
+    meteorRafId = requestAnimationFrame(meteorLoop);
   }
-  requestAnimationFrame(meteorLoop);
+
+  function syncMeteorLoop(){
+    if(!document.hidden && isNightMode()){
+      if(!meteorRafId){
+        lastTime = performance.now();
+        nextSpawnTime = Math.max(nextSpawnTime, lastTime + 200);
+        meteorRafId = requestAnimationFrame(meteorLoop);
+      }
+    } else if(meteorRafId){
+      cancelAnimationFrame(meteorRafId);
+      meteorRafId = null;
+      ctx.clearRect(0, 0, width, height);
+    }
+  }
+
+  document.addEventListener('visibilitychange', syncMeteorLoop);
+  new MutationObserver(syncMeteorLoop).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme', 'data-bg-scene']
+  });
+  const sysMq = window.matchMedia('(prefers-color-scheme: light)');
+  if(sysMq.addEventListener) sysMq.addEventListener('change', syncMeteorLoop);
+  syncMeteorLoop();
 })();
 
 // ── HERO PFP SLIDESHOW (Auto-Discovery of "Profile Picture X.png/.jpg" in Assets) ──
@@ -7464,8 +9475,10 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
     if(!document.hidden) discoverPfps();
   });
 
-  // Periodic poll every 30s to pick up hot additions
-  setInterval(discoverPfps, 30000);
+  // Periodic poll every 30s when tab is visible to pick up hot additions
+  setInterval(() => {
+    if(!document.hidden) discoverPfps();
+  }, 30000);
 
   function nextSlide(){
     if(pfpList.length <= 1) return;
@@ -7548,6 +9561,322 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
   });
 
   updateSlideshowState();
+})();
+
+// Shared Whimsical 2D Storybook Village Live Rain, Puddle Ripples & Distant Lightning Engine
+(function(){
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function isLightTheme(){
+    const attr = document.documentElement.getAttribute('data-theme');
+    if(attr === 'light') return true;
+    if(attr === 'dark') return false;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+  }
+
+  function createRainEngine(canvas, hostEl, opts){
+    if(!canvas || !hostEl) return null;
+    const ctx = canvas.getContext('2d');
+    if(!ctx) return null;
+
+    let width = 0, height = 0, dpr = 1;
+    let isVisible = !!opts.alwaysVisible;
+    let rafId = null;
+    let lastTime = 0;
+    let windBias = -0.24;
+    let targetWind = -0.24;
+
+    const drops = [];
+    const ripples = [];
+    const splashes = [];
+    const lightning = { active: false, alpha: 0, timer: 5.0 + Math.random() * 4.0, segments: [] };
+
+    function resize(){
+      const rect = opts.isViewport
+        ? { width: window.innerWidth, height: window.innerHeight }
+        : hostEl.getBoundingClientRect();
+      width = Math.max(1, Math.round(rect.width));
+      height = Math.max(1, Math.round(rect.height));
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      initDrops();
+      if(reducedMotion) drawFrame(0);
+    }
+
+    function makeDrop(randomY){
+      const depth = Math.random();
+      const speed = (opts.isViewport ? 310 : 260) + depth * 290;
+      const len = (opts.isViewport ? 13 : 11) + depth * 18;
+      return {
+        x: Math.random() * (width + 180) - 90,
+        y: randomY ? Math.random() * height : -len - Math.random() * 90,
+        speed,
+        len,
+        depth,
+        alpha: 0.16 + depth * 0.36,
+        width: 0.9 + depth * 0.95
+      };
+    }
+
+    function initDrops(){
+      const density = opts.density || 0.085;
+      const minD = opts.minDrops || 42;
+      const maxD = opts.maxDrops || 88;
+      const targetCount = Math.max(minD, Math.min(maxD, Math.round(width * density)));
+      drops.length = 0;
+      for(let i = 0; i < targetCount; i++){
+        drops.push(makeDrop(true));
+      }
+    }
+
+    function spawnRipple(x, y){
+      if(ripples.length > (opts.maxRipples || 26)) return;
+      ripples.push({ x, y, rx: 2, maxRx: 9 + Math.random() * 10, alpha: 0.58 });
+      if(Math.random() < 0.52 && splashes.length < 36){
+        const dir = Math.random() < 0.5 ? -1 : 1;
+        splashes.push(
+          { x, y, vx: -18 - Math.random() * 20, vy: -32 - Math.random() * 26, life: 1 },
+          { x, y, vx: (16 + Math.random() * 22) * dir, vy: -28 - Math.random() * 24, life: 1 }
+        );
+      }
+    }
+
+    function buildBolt(){
+      const startX = width * (0.55 + Math.random() * 0.28);
+      const startY = height * 0.07;
+      const segs = [];
+      let cx = startX, cy = startY;
+      const steps = 6;
+      const stepY = (height * (opts.isViewport ? 0.36 : 0.42)) / steps;
+      for(let i = 0; i < steps; i++){
+        const nx = cx + (Math.random() - 0.35) * 30;
+        const ny = cy + stepY * (0.85 + Math.random() * 0.3);
+        segs.push([cx, cy, nx, ny, 2.0]);
+        if(i === 2 || i === 3){
+          const bx = nx + (Math.random() < 0.5 ? -1 : 1) * (16 + Math.random() * 24);
+          const by = ny + stepY * 1.1;
+          segs.push([nx, ny, bx, by, 1.1]);
+        }
+        cx = nx;
+        cy = ny;
+      }
+      return segs;
+    }
+
+    function drawFrame(dt){
+      ctx.clearRect(0, 0, width, height);
+      const light = isLightTheme();
+      const rainRGB = light ? '74,104,158' : '228,220,255';
+      const rainHiRGB = light ? '255,255,255' : '255,244,214';
+      const rippleRGB = light ? '255,255,255' : '212,200,255';
+      const boltRGB = light ? '255,252,235' : '255,246,204';
+
+      windBias += (targetWind - windBias) * Math.min(1, dt * 4);
+      const gb = typeof opts.getGroundBounds === 'function' ? opts.getGroundBounds() : null;
+      const groundTop = height * (gb ? gb.top : (opts.groundTop || 0.875));
+      const groundBottom = height * (gb ? gb.bottom : (opts.groundBottom || 0.965));
+
+      lightning.timer -= dt;
+      if(lightning.timer <= 0){
+        lightning.active = true;
+        lightning.alpha = 1;
+        lightning.segments = buildBolt();
+        lightning.timer = 7.5 + Math.random() * 6.5;
+      }
+      if(lightning.active){
+        ctx.save();
+        ctx.fillStyle = `rgba(${boltRGB},${(lightning.alpha * (light ? 0.13 : 0.08)).toFixed(3)})`;
+        ctx.fillRect(0, 0, width, height);
+        ctx.strokeStyle = `rgba(${boltRGB},${(lightning.alpha * 0.85).toFixed(3)})`;
+        ctx.lineCap = 'round';
+        for(let i = 0; i < lightning.segments.length; i++){
+          const s = lightning.segments[i];
+          ctx.lineWidth = s[4];
+          ctx.beginPath();
+          ctx.moveTo(s[0], s[1]);
+          ctx.lineTo(s[2], s[3]);
+          ctx.stroke();
+        }
+        ctx.restore();
+        lightning.alpha -= dt * 3.4;
+        if(lightning.alpha <= 0){
+          lightning.active = false;
+          lightning.alpha = 0;
+        }
+      }
+
+      ctx.lineCap = 'round';
+      for(let i = 0; i < drops.length; i++){
+        const d = drops[i];
+        const dx = windBias * d.len;
+        const dy = d.len;
+
+        ctx.strokeStyle = d.depth > 0.78
+          ? `rgba(${rainHiRGB},${(d.alpha * 0.95).toFixed(3)})`
+          : `rgba(${rainRGB},${d.alpha.toFixed(3)})`;
+        ctx.lineWidth = d.width;
+        ctx.beginPath();
+        ctx.moveTo(d.x, d.y);
+        ctx.lineTo(d.x + dx, d.y + dy);
+        ctx.stroke();
+
+        if(dt > 0){
+          d.x += windBias * d.speed * dt;
+          d.y += d.speed * dt;
+          const hitLine = groundTop + (d.depth * (groundBottom - groundTop));
+          if(d.y >= hitLine){
+            if(d.depth > 0.48 && d.x > 0 && d.x < width){
+              spawnRipple(d.x, hitLine);
+            }
+            const fresh = makeDrop(false);
+            d.x = fresh.x;
+            d.y = fresh.y;
+          }
+        }
+      }
+
+      for(let i = ripples.length - 1; i >= 0; i--){
+        const r = ripples[i];
+        ctx.strokeStyle = `rgba(${rippleRGB},${r.alpha.toFixed(3)})`;
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.ellipse(r.x, r.y, r.rx, r.rx * 0.28, 0, 0, Math.PI * 2);
+        ctx.stroke();
+
+        if(dt > 0){
+          r.rx += 26 * dt;
+          r.alpha -= 1.25 * dt;
+          if(r.alpha <= 0 || r.rx >= r.maxRx) ripples.splice(i, 1);
+        }
+      }
+
+      for(let i = splashes.length - 1; i >= 0; i--){
+        const s = splashes[i];
+        ctx.fillStyle = `rgba(${rippleRGB},${(s.life * 0.65).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, 1.15, 0, Math.PI * 2);
+        ctx.fill();
+
+        if(dt > 0){
+          s.x += s.vx * dt;
+          s.y += s.vy * dt;
+          s.vy += 170 * dt;
+          s.life -= 2.8 * dt;
+          if(s.life <= 0) splashes.splice(i, 1);
+        }
+      }
+    }
+
+    function shouldRun(){
+      return isVisible && !document.hidden && (!opts.isEnabled || opts.isEnabled());
+    }
+
+    function loop(now){
+      if(!shouldRun()){
+        rafId = null;
+        return;
+      }
+      const dt = lastTime ? Math.min(0.05, (now - lastTime) / 1000) : 0.016;
+      lastTime = now;
+      drawFrame(dt);
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function syncRunState(){
+      if(reducedMotion){
+        if(shouldRun()) drawFrame(0);
+        return;
+      }
+      if(shouldRun()){
+        if(!rafId){
+          lastTime = 0;
+          rafId = requestAnimationFrame(loop);
+        }
+      } else if(rafId){
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+
+    const pointerTarget = opts.isViewport ? window : hostEl;
+    pointerTarget.addEventListener('mousemove', (e) => {
+      const rect = opts.isViewport ? { left: 0, width: window.innerWidth } : hostEl.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+      targetWind = -0.24 + nx * 0.16;
+    }, { passive: true });
+    if(!opts.isViewport){
+      hostEl.addEventListener('mouseleave', () => { targetWind = -0.24; }, { passive: true });
+    }
+
+    if(opts.isViewport){
+      window.addEventListener('resize', resize, { passive: true });
+    } else if('ResizeObserver' in window){
+      const ro = new ResizeObserver(resize);
+      ro.observe(hostEl);
+    } else {
+      window.addEventListener('resize', resize, { passive: true });
+    }
+
+    if(!opts.alwaysVisible && 'IntersectionObserver' in window){
+      const ioRain = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          isVisible = entry.isIntersecting;
+          syncRunState();
+        });
+      }, { threshold: 0.05 });
+      ioRain.observe(hostEl);
+    } else {
+      isVisible = true;
+    }
+
+    document.addEventListener('visibilitychange', syncRunState);
+    resize();
+    syncRunState();
+    return { sync: syncRunState, resize };
+  }
+
+  // 1. About ("The mind behind the apps") card vignette rain (active only in Rain Mode)
+  const aboutCanvas = document.getElementById('about-rain-canvas');
+  const aboutWrap = aboutCanvas ? aboutCanvas.closest('.about-wrap') : null;
+  const aboutEngine = createRainEngine(aboutCanvas, aboutWrap, {
+    density: 0.085,
+    minDrops: 42,
+    maxDrops: 88,
+    maxRipples: 26,
+    groundTop: 0.875,
+    groundBottom: 0.965,
+    getGroundBounds: () => {
+      const rb = window.__rainGroundBounds;
+      return rb ? { top: rb.aboutTop, bottom: rb.aboutBottom } : { top: 0.875, bottom: 0.965 };
+    },
+    isEnabled: () => document.documentElement.getAttribute('data-bg-scene') === 'village'
+  });
+
+  // 2. Full-site Rainy Village scene rain (active when data-bg-scene="village")
+  const siteCanvas = document.getElementById('site-village-rain-canvas');
+  const siteBackdrop = document.getElementById('site-village-backdrop');
+  const siteEngine = createRainEngine(siteCanvas, siteBackdrop, {
+    isViewport: true,
+    alwaysVisible: true,
+    density: 0.075,
+    minDrops: 55,
+    maxDrops: 120,
+    maxRipples: 32,
+    groundTop: 0.90,
+    groundBottom: 0.975,
+    getGroundBounds: () => {
+      const rb = window.__rainGroundBounds;
+      return rb ? { top: rb.siteTop, bottom: rb.siteBottom } : { top: 0.90, bottom: 0.975 };
+    },
+    isEnabled: () => document.documentElement.getAttribute('data-bg-scene') === 'village'
+  });
+
+  window.__syncSiteRain = function(){
+    if(aboutEngine) aboutEngine.sync();
+    if(siteEngine) siteEngine.sync();
+  };
 })();
 
 </script>
