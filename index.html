@@ -270,19 +270,19 @@
 
 <style>
 :root{
-  --gold:#eac435;
-  --gold-dark:#b39318;
-  --gold-dim:rgba(234,196,53,.14);
-  --gold-mid:rgba(234,196,53,.22);
-  --gold-glow:rgba(234,196,53,.35);
-  --bg:#0c0b08;
-  --s1:#14130f;
-  --s2:#1c1a14;
-  --s3:#25231b;
-  --s4:#302d23;
-  --text:#f5f2ea;
-  --text2:rgba(245,242,234,.65);
-  --text3:rgba(245,242,234,.38);
+  --gold:#ff8cb8;
+  --gold-dark:#d95d8f;
+  --gold-dim:rgba(255,140,184,.15);
+  --gold-mid:rgba(255,140,184,.24);
+  --gold-glow:rgba(255,140,184,.38);
+  --bg:#110d17;
+  --s1:#181320;
+  --s2:#211a2b;
+  --s3:#2b2237;
+  --s4:#372c46;
+  --text:#faf4f7;
+  --text2:rgba(250,244,247,.70);
+  --text3:rgba(250,244,247,.44);
   --bd-06:transparent;
   --bd-05:transparent;
   --bd-04:transparent;
@@ -291,7 +291,7 @@
   --sh-6:rgba(0,0,0,.6);
   --sh-75:rgba(0,0,0,.75);
   --sh-8:rgba(0,0,0,.85);
-  --nav-bg:rgba(20,19,15,.88);
+  --nav-bg:rgba(24,19,32,.88);
   --pfp-blur-filter:blur(24px) brightness(.32) saturate(.45);
   --pfp-blur-op:1;
   --vil-sky-1:#161124;
@@ -329,29 +329,15 @@
   --drm-sky-2:#1b2038;
   --drm-sky-3:#2a253e;
   --drm-scrim:linear-gradient(180deg,rgba(14,16,28,.72) 0%,rgba(20,20,34,.42) 54%,rgba(20,20,34,0) 100%);
-  --drm-sun:#ffd466;
-  --drm-hill-left:#5e4732;
-  --drm-hill-left-hi:#7a5d3e;
-  --drm-hill-right:#733f24;
-  --drm-hill-right-hi:#8f4e2a;
-  --drm-hill-mid:#634a28;
-  --drm-hill-mid-hi:#7d5e31;
-  --drm-bridge:#7a361d;
-  --drm-bridge-brick:rgba(46,16,7,.34);
-  --drm-bridge-arch:#461c0e;
-  --drm-bridge-rim:#9e4926;
-  --drm-tree:#35593c;
-  --drm-tree-hi:#4c7a4f;
-  --drm-spire:#9c3e26;
-  --drm-trunk:#361e12;
-  --drm-car:#d94b3d;
-  --drm-lamp:#ffe484;
-  --drm-foliage-1:#4d2a16;
-  --drm-foliage-2:#63361c;
-  --drm-star:rgba(255,228,150,.75);
+  --drm-star:rgba(255,224,242,.75);
   --fuji-sky-1:#0b0e1c;
   --fuji-sky-2:#171a32;
   --fuji-sky-3:#2c233d;
+  --fuji-scrim:linear-gradient(180deg,rgba(15,12,24,.72) 0%,rgba(23,20,38,.42) 56%,rgba(23,20,38,0) 100%);
+  --fuji-left-bg:rgba(22,17,36,.78);
+  --fuji-sun-op:0;
+  --fuji-moon-op:1;
+  --fuji-star-op:1;
   --fuji-horizon:rgba(240,178,122,.24);
   --fuji-cloud-1:#343256;
   --fuji-cloud-2:#252443;
@@ -441,19 +427,19 @@
 /* ── LIGHT THEME (Material You Expressive) ── */
 @media(prefers-color-scheme:light){
   :root:not([data-theme="dark"]){
-    --gold:#6e5d00;
-    --gold-dark:#4f4300;
-    --gold-dim:rgba(110,93,0,.12);
-    --gold-mid:rgba(110,93,0,.18);
-    --gold-glow:rgba(110,93,0,.28);
-    --bg:#fbf9f2;
+    --gold:#b8326a;
+    --gold-dark:#8f1d4e;
+    --gold-dim:rgba(184,50,106,.12);
+    --gold-mid:rgba(184,50,106,.19);
+    --gold-glow:rgba(219,84,136,.34);
+    --bg:#fdf7f9;
     --s1:#ffffff;
-    --s2:#f4f1e8;
-    --s3:#eae6dc;
-    --s4:#dfdbcf;
-    --text:#1c1b16;
-    --text2:rgba(28,27,22,.68);
-    --text3:rgba(28,27,22,.42);
+    --s2:#f9edf2;
+    --s3:#f2dfe7;
+    --s4:#e8cdd8;
+    --text:#24141d;
+    --text2:rgba(36,20,29,.72);
+    --text3:rgba(36,20,29,.46);
     --bd-06:transparent;
     --bd-05:transparent;
     --bd-04:transparent;
@@ -462,7 +448,7 @@
     --sh-6:rgba(0,0,0,.08);
     --sh-75:rgba(0,0,0,.1);
     --sh-8:rgba(0,0,0,.12);
-    --nav-bg:rgba(255,255,255,.9);
+    --nav-bg:rgba(255,250,252,.92);
     --pfp-blur-filter:blur(24px) brightness(1.25) saturate(.5);
     --pfp-blur-op:0;
     --vil-sky-1:#ebe5fa;
@@ -499,30 +485,16 @@
     --drm-sky-1:#dfb0d0;
     --drm-sky-2:#f5c0cb;
     --drm-sky-3:#ffd8c4;
-    --drm-scrim:linear-gradient(180deg,rgba(251,249,242,.82) 0%,rgba(251,249,242,.48) 54%,rgba(251,249,242,0) 100%);
-    --drm-sun:#ff9472;
-    --drm-hill-left:#ebd68b;
-    --drm-hill-left-hi:#f4e3a4;
-    --drm-hill-right:#f29b38;
-    --drm-hill-right-hi:#f7ae52;
-    --drm-hill-mid:#edc64a;
-    --drm-hill-mid-hi:#f5d569;
-    --drm-bridge:#e46b29;
-    --drm-bridge-brick:rgba(176,66,14,.28);
-    --drm-bridge-arch:#b54a16;
-    --drm-bridge-rim:#f28844;
-    --drm-tree:#4b7a38;
-    --drm-tree-hi:#69994a;
-    --drm-spire:#d95436;
-    --drm-trunk:#5c3318;
-    --drm-car:#d94336;
-    --drm-lamp:#fff1a8;
-    --drm-foliage-1:#ef8d1e;
-    --drm-foliage-2:#f7a42e;
+    --drm-scrim:linear-gradient(180deg,rgba(253,247,249,.84) 0%,rgba(253,247,249,.48) 54%,rgba(253,247,249,0) 100%);
     --drm-star:rgba(255,255,255,.45);
     --fuji-sky-1:#dfb0d0;
     --fuji-sky-2:#f5c0cb;
     --fuji-sky-3:#ffd8c4;
+    --fuji-scrim:linear-gradient(180deg,rgba(253,247,249,.84) 0%,rgba(253,247,249,.48) 56%,rgba(253,247,249,0) 100%);
+    --fuji-left-bg:rgba(255,244,248,.82);
+    --fuji-sun-op:1;
+    --fuji-moon-op:0;
+    --fuji-star-op:0.14;
     --fuji-horizon:rgba(255,166,148,.34);
     --fuji-cloud-1:#fff3f0;
     --fuji-cloud-2:#f2ccd4;
@@ -606,19 +578,19 @@
   }
 }
 :root[data-theme="light"]{
-  --gold:#6e5d00;
-  --gold-dark:#4f4300;
-  --gold-dim:rgba(110,93,0,.12);
-  --gold-mid:rgba(110,93,0,.18);
-  --gold-glow:rgba(110,93,0,.28);
-  --bg:#fbf9f2;
+  --gold:#b8326a;
+  --gold-dark:#8f1d4e;
+  --gold-dim:rgba(184,50,106,.12);
+  --gold-mid:rgba(184,50,106,.19);
+  --gold-glow:rgba(219,84,136,.34);
+  --bg:#fdf7f9;
   --s1:#ffffff;
-  --s2:#f4f1e8;
-  --s3:#eae6dc;
-  --s4:#dfdbcf;
-  --text:#1c1b16;
-  --text2:rgba(28,27,22,.68);
-  --text3:rgba(28,27,22,.42);
+  --s2:#f9edf2;
+  --s3:#f2dfe7;
+  --s4:#e8cdd8;
+  --text:#24141d;
+  --text2:rgba(36,20,29,.72);
+  --text3:rgba(36,20,29,.46);
   --bd-06:transparent;
   --bd-05:transparent;
   --bd-04:transparent;
@@ -627,7 +599,7 @@
   --sh-6:rgba(0,0,0,.08);
   --sh-75:rgba(0,0,0,.1);
   --sh-8:rgba(0,0,0,.12);
-  --nav-bg:rgba(255,255,255,.9);
+  --nav-bg:rgba(255,250,252,.92);
   --pfp-blur-filter:blur(24px) brightness(1.25) saturate(.5);
   --pfp-blur-op:0;
   --vil-sky-1:#ebe5fa;
@@ -664,30 +636,16 @@
   --drm-sky-1:#dfb0d0;
   --drm-sky-2:#f5c0cb;
   --drm-sky-3:#ffd8c4;
-  --drm-scrim:linear-gradient(180deg,rgba(251,249,242,.82) 0%,rgba(251,249,242,.48) 54%,rgba(251,249,242,0) 100%);
-  --drm-sun:#ff9472;
-  --drm-hill-left:#ebd68b;
-  --drm-hill-left-hi:#f4e3a4;
-  --drm-hill-right:#f29b38;
-  --drm-hill-right-hi:#f7ae52;
-  --drm-hill-mid:#edc64a;
-  --drm-hill-mid-hi:#f5d569;
-  --drm-bridge:#e46b29;
-  --drm-bridge-brick:rgba(176,66,14,.28);
-  --drm-bridge-arch:#b54a16;
-  --drm-bridge-rim:#f28844;
-  --drm-tree:#4b7a38;
-  --drm-tree-hi:#69994a;
-  --drm-spire:#d95436;
-  --drm-trunk:#5c3318;
-  --drm-car:#d94336;
-  --drm-lamp:#fff1a8;
-  --drm-foliage-1:#ef8d1e;
-  --drm-foliage-2:#f7a42e;
+  --drm-scrim:linear-gradient(180deg,rgba(253,247,249,.84) 0%,rgba(253,247,249,.48) 54%,rgba(253,247,249,0) 100%);
   --drm-star:rgba(255,255,255,.45);
   --fuji-sky-1:#dfb0d0;
   --fuji-sky-2:#f5c0cb;
   --fuji-sky-3:#ffd8c4;
+  --fuji-scrim:linear-gradient(180deg,rgba(253,247,249,.84) 0%,rgba(253,247,249,.48) 56%,rgba(253,247,249,0) 100%);
+  --fuji-left-bg:rgba(255,244,248,.82);
+  --fuji-sun-op:1;
+  --fuji-moon-op:0;
+  --fuji-star-op:0.14;
   --fuji-horizon:rgba(255,166,148,.34);
   --fuji-cloud-1:#fff3f0;
   --fuji-cloud-2:#f2ccd4;
@@ -775,15 +733,15 @@ body{background:var(--bg);color:var(--text);font-family:'Nunito','Segoe UI',sans
 
 ::-webkit-scrollbar{width:3px}
 ::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:rgba(204,180,59,.3);border-radius:99px}
+::-webkit-scrollbar-thumb{background:var(--gold-glow);border-radius:99px}
 svg.icon{display:inline-block;vertical-align:middle;flex-shrink:0}
 
 /* ── GRID BACKGROUND ── */
 body::after{
   content:'';position:fixed;inset:0;
   background-image:
-    linear-gradient(rgba(204,180,59,.025) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(204,180,59,.025) 1px,transparent 1px);
+    linear-gradient(rgba(255,140,184,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,140,184,.03) 1px,transparent 1px);
   background-size:48px 48px;
   pointer-events:none;z-index:0
 }
@@ -794,8 +752,8 @@ body::after{
   top:0;left:0;
   height:3px;
   width:0%;
-  background:linear-gradient(90deg,var(--gold),#f9e37c,var(--gold));
-  box-shadow:0 0 12px rgba(204,180,59,.75);
+  background:linear-gradient(90deg,var(--gold),#ffc2da,var(--gold));
+  box-shadow:0 0 12px var(--gold-glow);
   z-index:1000;
   transition:width .12s cubic-bezier(0,0,.2,1);
   pointer-events:none;
@@ -814,13 +772,13 @@ body::after{
 .amb-a{
   width:420px;height:420px;
   top:-80px;left:-80px;
-  background:radial-gradient(circle,rgba(204,180,59,.18) 0%,rgba(127,82,255,.08) 55%,transparent 70%);
+  background:radial-gradient(circle,rgba(255,140,184,.18) 0%,rgba(127,82,255,.08) 55%,transparent 70%);
   animation:ambFloatA 20s ease-in-out infinite alternate;
 }
 .amb-b{
   width:480px;height:480px;
   bottom:15%;right:-120px;
-  background:radial-gradient(circle,rgba(66,133,244,.14) 0%,rgba(204,180,59,.1) 50%,transparent 70%);
+  background:radial-gradient(circle,rgba(66,133,244,.14) 0%,rgba(255,140,184,.1) 50%,transparent 70%);
   animation:ambFloatB 24s ease-in-out infinite alternate;
 }
 @keyframes ambFloatA{
@@ -841,7 +799,7 @@ body::after{
   top:0;left:0;
   margin-left:-250px;margin-top:-250px;
   border-radius:50%;
-  background:radial-gradient(circle,rgba(204,180,59,.08) 0%,rgba(204,180,59,.02) 40%,transparent 70%);
+  background:radial-gradient(circle,var(--gold-dim) 0%,rgba(255,140,184,.02) 40%,transparent 70%);
   pointer-events:none;
   z-index:0;
   opacity:0;
@@ -874,7 +832,7 @@ body::after{
 #theme-toggle.is-light svg.icon{filter:drop-shadow(0 0 7px rgba(232,201,74,.85)) drop-shadow(0 0 2px rgba(255,238,180,.9))}
 #theme-toggle.is-dark{color:#7c7c7c}
 #theme-toggle.is-dark svg.icon{filter:none}
-#theme-toggle:hover{transform:scale(1.1);box-shadow:0 0 16px rgba(204,180,59,.25)}
+#theme-toggle:hover{transform:scale(1.1);box-shadow:0 0 16px var(--gold-mid)}
 #theme-toggle:active{transform:scale(.92)}
 #theme-toggle svg.icon{width:19px;height:19px}
 @media(max-width:760px){
@@ -928,7 +886,7 @@ body::after{
   box-shadow:0 8px 24px var(--sh-6);
 }
 #ui-hide-toggle svg.icon{width:19px;height:19px}
-#ui-hide-toggle:hover{transform:scale(1.1);color:var(--gold);box-shadow:0 0 16px rgba(204,180,59,.22)}
+#ui-hide-toggle:hover{transform:scale(1.1);color:var(--gold);box-shadow:0 0 16px var(--gold-mid)}
 #ui-hide-toggle:active{transform:scale(.92)}
 #ui-hide-toggle.is-hidden-ui{color:var(--gold)}
 @media(max-width:760px){
@@ -1733,7 +1691,7 @@ nav{
   font-weight:700;font-size:15px;color:var(--gold);
   letter-spacing:-.02em;margin-right:6px
 }
-.nav-sep{width:1.5px;height:20px;background:rgba(234,196,53,.25);margin:0 4px}
+.nav-sep{width:1.5px;height:20px;background:var(--gold-mid);margin:0 4px}
 nav a{
   color:var(--text2);text-decoration:none;
   font-size:13px;font-weight:700;
@@ -1753,18 +1711,18 @@ nav a:hover,nav a.active{
   transform:none;
 }
 :root[data-theme="light"] nav{
-  background:rgba(255,255,255,.88);
-  border:1px solid rgba(0,0,0,.08);
+  background:rgba(255,250,252,.9);
+  border:1px solid rgba(184,50,106,.1);
   box-shadow:0 12px 32px rgba(0,0,0,.08);
 }
 :root[data-theme="light"] nav a{
   background:transparent;
   border:none;
-  color:#524400;
+  color:#7a1c44;
 }
 :root[data-theme="light"] nav a:hover,:root[data-theme="light"] nav a.active{
-  background:#faeec2;
-  color:#1c1700;
+  background:#fbdbe7;
+  color:#4a0e29;
   box-shadow:none;
 }
 
@@ -1866,7 +1824,7 @@ nav a:hover,nav a.active{
   display:inline-flex;align-items:center;gap:8px;
   padding:5px 14px 5px 10px;
   background:var(--gold-dim);
-  border:1px solid rgba(234,196,53,.22);
+  border:1px solid var(--gold-mid);
   border-radius:var(--r-pill);
   animation:fu .8s var(--ease) .35s both
 }
@@ -1900,8 +1858,8 @@ nav a:hover,nav a.active{
 .hero-handle-tag{
   padding:3px 11px;
   border-radius:var(--r-pill);
-  background:rgba(234,196,53,.15);
-  border:1px solid rgba(234,196,53,.32);
+  background:var(--gold-dim);
+  border:1px solid var(--gold-mid);
   color:var(--gold);
   font-weight:800;
   letter-spacing:.05em
@@ -1944,9 +1902,9 @@ nav a:hover,nav a.active{
 .chip:hover{
   color:var(--gold);
   background:var(--gold-dim);
-  border-color:rgba(234,196,53,.35);
+  border-color:var(--gold-mid);
   transform:translateY(-3px) scale(1.04);
-  box-shadow:0 8px 20px rgba(234,196,53,.18);
+  box-shadow:0 8px 20px var(--gold-dim);
 }
 .chip:active{
   transform:scale(.96);
@@ -1986,159 +1944,159 @@ nav a:hover,nav a.active{
   opacity:1;
 }
 .btn-gold{
-  background:#eac435;
-  color:#111000;
+  background:#ff8cb8;
+  color:#240613;
   border:none;
-  box-shadow:0 8px 24px rgba(234,196,53,.35);
+  box-shadow:0 8px 24px rgba(255,140,184,.36);
 }
 .btn-gold:hover{
-  background:#f7cf38;
-  color:#000000;
+  background:#ffa8ca;
+  color:#19030b;
   transform:translateY(-3px) scale(1.04);
-  box-shadow:0 14px 36px rgba(234,196,53,.5);
+  box-shadow:0 14px 36px rgba(255,140,184,.5);
 }
 .btn-ghost{
-  background:rgba(28,26,20,.9);
+  background:rgba(24,19,32,.9);
   border:1px solid rgba(255,255,255,.11);
   color:var(--text);
   box-shadow:0 4px 16px var(--sh-5);
   font-weight:800;
 }
 .btn-ghost:hover{
-  background:rgba(234,196,53,.2);
-  border-color:rgba(234,196,53,.45);
+  background:rgba(255,140,184,.18);
+  border-color:rgba(255,140,184,.45);
   color:var(--gold);
   transform:translateY(-3px) scale(1.04);
   box-shadow:0 8px 28px var(--gold-glow);
 }
 :root[data-theme="light"] .hero-eyebrow{
-  color:#594900;
-  background:#faeec2;
-  border-color:rgba(110,93,0,.25);
+  color:#7a1c44;
+  background:#fbdbe7;
+  border-color:rgba(184,50,106,.25);
 }
 :root[data-theme="light"] .hero-eyebrow span{
-  background:#594900;
+  background:#7a1c44;
 }
 :root[data-theme="light"] .hero-handle-tag{
-  background:#faeec2;
-  border-color:rgba(110,93,0,.3);
-  color:#594900;
+  background:#fbdbe7;
+  border-color:rgba(184,50,106,.3);
+  color:#7a1c44;
 }
 :root[data-theme="light"] .hero-handle-sep{
-  color:#1c1b16;
+  color:#24141d;
   opacity:.4;
 }
 :root[data-theme="light"] .hero-handle-role{
-  color:rgba(28,27,22,.8);
+  color:rgba(36,20,29,.8);
   font-weight:500;
 }
 :root[data-theme="light"] .hero-bio{
-  color:rgba(28,27,22,.78);
+  color:rgba(36,20,29,.78);
   font-weight:400;
 }
 :root[data-theme="light"] .hero-bio strong{
-  color:#1c1b16;
+  color:#24141d;
   font-weight:600;
 }
 :root[data-theme="light"] .chip{
   background:#ffffff;
   border:1px solid rgba(0,0,0,.1);
-  color:#1c1b16;
+  color:#24141d;
   box-shadow:0 4px 14px rgba(0,0,0,.06);
 }
 :root[data-theme="light"] .chip:hover{
-  background:#faeec2;
-  color:#4f4300;
-  border-color:rgba(110,93,0,.35);
-  box-shadow:0 8px 20px rgba(110,93,0,.15);
+  background:#fbdbe7;
+  color:#7a1c44;
+  border-color:rgba(184,50,106,.35);
+  box-shadow:0 8px 20px rgba(184,50,106,.16);
 }
 :root[data-theme="light"] .btn-gold{
-  background:#f2c724;
-  color:#161300;
+  background:#d94680;
+  color:#ffffff;
   border:none;
-  box-shadow:0 8px 24px rgba(212,167,19,.4);
+  box-shadow:0 8px 24px rgba(217,70,128,.34);
 }
 :root[data-theme="light"] .btn-gold:hover{
-  background:#ffd83b;
-  color:#000000;
-  box-shadow:0 14px 36px rgba(212,167,19,.55);
+  background:#c4326b;
+  color:#ffffff;
+  box-shadow:0 14px 36px rgba(196,50,107,.45);
 }
 :root[data-theme="light"] .btn-ghost{
   background:#ffffff;
   border:1px solid rgba(0,0,0,.12);
-  color:#1c1b16;
+  color:#24141d;
   box-shadow:0 4px 16px rgba(0,0,0,.06);
 }
 :root[data-theme="light"] .btn-ghost:hover{
-  background:#faeec2;
-  border-color:rgba(110,93,0,.35);
-  color:#3b3200;
-  box-shadow:0 8px 24px rgba(180,140,0,.24);
+  background:#fbdbe7;
+  border-color:rgba(184,50,106,.35);
+  color:#7a1c44;
+  box-shadow:0 8px 24px rgba(184,50,106,.22);
 }
 @media(prefers-color-scheme:light){
   :root:not([data-theme="dark"]) .hero-eyebrow{
-    color:#594900;
-    background:#faeec2;
-    border-color:rgba(110,93,0,.25);
+    color:#7a1c44;
+    background:#fbdbe7;
+    border-color:rgba(184,50,106,.25);
   }
   :root:not([data-theme="dark"]) .hero-eyebrow span{
-    background:#594900;
+    background:#7a1c44;
   }
   :root:not([data-theme="dark"]) .hero-handle-tag{
-    background:#faeec2;
-    border-color:rgba(110,93,0,.3);
-    color:#594900;
+    background:#fbdbe7;
+    border-color:rgba(184,50,106,.3);
+    color:#7a1c44;
   }
   :root:not([data-theme="dark"]) .hero-handle-sep{
-    color:#1c1b16;
+    color:#24141d;
     opacity:.4;
   }
   :root:not([data-theme="dark"]) .hero-handle-role{
-    color:rgba(28,27,22,.8);
+    color:rgba(36,20,29,.8);
     font-weight:500;
   }
   :root:not([data-theme="dark"]) .hero-bio{
-    color:rgba(28,27,22,.78);
+    color:rgba(36,20,29,.78);
     font-weight:400;
   }
   :root:not([data-theme="dark"]) .hero-bio strong{
-    color:#1c1b16;
+    color:#24141d;
     font-weight:600;
   }
   :root:not([data-theme="dark"]) .chip{
     background:#ffffff;
     border:1px solid rgba(0,0,0,.1);
-    color:#1c1b16;
+    color:#24141d;
     box-shadow:0 4px 14px rgba(0,0,0,.06);
   }
   :root:not([data-theme="dark"]) .chip:hover{
-    background:#faeec2;
-    color:#4f4300;
-    border-color:rgba(110,93,0,.35);
-    box-shadow:0 8px 20px rgba(110,93,0,.15);
+    background:#fbdbe7;
+    color:#7a1c44;
+    border-color:rgba(184,50,106,.35);
+    box-shadow:0 8px 20px rgba(184,50,106,.16);
   }
   :root:not([data-theme="dark"]) .btn-gold{
-    background:#f2c724;
-    color:#161300;
+    background:#d94680;
+    color:#ffffff;
     border:none;
-    box-shadow:0 8px 24px rgba(212,167,19,.4);
+    box-shadow:0 8px 24px rgba(217,70,128,.34);
   }
   :root:not([data-theme="dark"]) .btn-gold:hover{
-    background:#ffd83b;
-    color:#000000;
-    box-shadow:0 14px 36px rgba(212,167,19,.55);
+    background:#c4326b;
+    color:#ffffff;
+    box-shadow:0 14px 36px rgba(196,50,107,.45);
   }
   :root:not([data-theme="dark"]) .btn-ghost{
     background:#ffffff;
     border:1px solid rgba(0,0,0,.12);
-    color:#1c1b16;
+    color:#24141d;
     box-shadow:0 4px 16px rgba(0,0,0,.06);
   }
   :root:not([data-theme="dark"]) .btn-ghost:hover{
-    background:#faeec2;
-    border-color:rgba(110,93,0,.35);
-    color:#3b3200;
-    box-shadow:0 8px 24px rgba(180,140,0,.24);
+    background:#fbdbe7;
+    border-color:rgba(184,50,106,.35);
+    color:#7a1c44;
+    box-shadow:0 8px 24px rgba(184,50,106,.22);
   }
 }
 .btn:active{transform:scale(.96)}
@@ -2189,10 +2147,13 @@ nav a:hover,nav a.active{
 :root[data-bg-scene="village"] .about-village-bg{
   opacity:1;visibility:visible;content-visibility:visible;
 }
+:root[data-bg-scene="village"] .about-left{
+  background:var(--vil-left-bg);
+}
 .about-dream-bg{
   position:absolute;inset:0;z-index:0;
   pointer-events:none;overflow:hidden;border-radius:inherit;
-  background:linear-gradient(180deg,var(--drm-sky-1) 0%,var(--drm-sky-2) 54%,var(--drm-sky-3) 100%);
+  background:linear-gradient(180deg,var(--fuji-sky-1) 0%,var(--fuji-sky-2) 54%,var(--fuji-sky-3) 100%);
   opacity:1;visibility:visible;content-visibility:visible;
   transition:opacity .5s var(--ease),visibility .5s var(--ease),background .35s var(--ease);
 }
@@ -2340,6 +2301,12 @@ nav a:hover,nav a.active{
   pointer-events:none;
 }
 @media(max-width:760px),(orientation:portrait) and (max-width:1024px){
+  .about-dream-scrim{
+    background:linear-gradient(180deg,rgba(15,12,24,.78) 0%,rgba(23,20,38,.44) 56%,rgba(23,20,38,0) 76%);
+  }
+  :root[data-theme="light"] .about-dream-scrim{
+    background:linear-gradient(180deg,rgba(253,247,249,.86) 0%,rgba(253,247,249,.48) 56%,rgba(253,247,249,0) 76%);
+  }
   :root[data-bg-scene="village"] .about-village-scrim{
     background:linear-gradient(180deg,rgba(19,14,32,.78) 0%,rgba(19,14,32,.46) 56%,rgba(19,14,32,0) 76%);
   }
@@ -2457,29 +2424,23 @@ nav a:hover,nav a.active{
 }
 .about-dream-scrim{
   position:absolute;inset:0;z-index:1;
-  background:var(--drm-scrim);
+  background:var(--fuji-scrim);
   pointer-events:none;
 }
-.drm-car-drive{animation:drmCarDrive 16s linear infinite}
-.drm-lamp-glow{transform-box:fill-box;transform-origin:50% 50%;animation:vilLantern 3.4s ease-in-out infinite}
+.about-fuji-sun{opacity:var(--fuji-sun-op);transition:opacity .45s var(--ease)}
+.about-fuji-moon{opacity:var(--fuji-moon-op);transition:opacity .45s var(--ease)}
+.about-fuji-star{opacity:var(--fuji-star-op);transition:opacity .45s var(--ease)}
+.about-fuji-rotor{transform-box:fill-box;transform-origin:50% 50%;animation:spinTurbine 4.6s linear infinite}
+.about-fuji-sunspin{transform-box:fill-box;transform-origin:50% 50%;animation:spinTurbine 32s linear infinite}
 .drm-twinkle{transform-box:fill-box;transform-origin:50% 50%;animation:drmTwinkle 3.8s ease-in-out infinite alternate}
 .drm-twinkle-2{animation-delay:-1.4s}
 .drm-twinkle-3{animation-delay:-2.6s}
-.drm-foliage-drift{animation:drmFoliage 9s ease-in-out infinite alternate}
-@keyframes drmCarDrive{
-  0%{transform:translateX(-90px)}
-  100%{transform:translateX(980px)}
-}
 @keyframes drmTwinkle{
   0%{opacity:.22}
   100%{opacity:.95}
 }
-@keyframes drmFoliage{
-  0%{transform:translateX(-6px)}
-  100%{transform:translateX(6px)}
-}
 @media(prefers-reduced-motion:reduce){
-  .drm-car-drive,.drm-lamp-glow,.drm-twinkle,.drm-foliage-drift{animation:none!important}
+  .drm-twinkle,.about-fuji-rotor,.about-fuji-sunspin{animation:none!important}
 }
 .about-village-svg{
   position:absolute;inset:0;width:100%;height:100%;
@@ -2553,7 +2514,7 @@ nav a:hover,nav a.active{
 }
 .about-left{
   position:relative;z-index:2;
-  background:var(--vil-left-bg);
+  background:var(--fuji-left-bg);
   backdrop-filter:blur(12px);
   -webkit-backdrop-filter:blur(12px);
   display:flex;flex-direction:column;align-items:center;
@@ -2608,11 +2569,11 @@ nav a:hover,nav a.active{
 }
 .proj::before{
   content:'';position:absolute;inset:0;
-  background:linear-gradient(135deg,rgba(204,180,59,.04) 0%,transparent 60%);
+  background:linear-gradient(135deg,var(--gold-dim) 0%,transparent 60%);
   opacity:0;transition:opacity .4s;pointer-events:none;z-index:1;border-radius:inherit
 }
 .proj:hover{transform:translateY(-7px);box-shadow:0 28px 70px var(--sh-75)}
-.proj:hover::before{opacity:1}
+.proj:hover::before{opacity:.45}
 .proj:hover .proj-banner{transform:scale(1.05)}
 .proj:hover .proj-arr{background:var(--gold);color:#000;transform:translate(2px,-2px)}
 .banner-wrap{height:195px;overflow:hidden;position:relative;background:var(--s3)}
@@ -2641,15 +2602,15 @@ nav a:hover,nav a.active{
 }
 .proj-arr svg.icon{width:14px;height:14px}
 :root[data-theme="light"] .proj:hover .proj-arr{
-  background:#faeec2;
-  color:#1c1700;
-  box-shadow:0 4px 14px rgba(180,140,0,.25);
+  background:#fbdbe7;
+  color:#4a0e29;
+  box-shadow:0 4px 14px rgba(184,50,106,.24);
 }
 @media(prefers-color-scheme:light){
   :root:not([data-theme="dark"]) .proj:hover .proj-arr{
-    background:#faeec2;
-    color:#1c1700;
-    box-shadow:0 4px 14px rgba(180,140,0,.25);
+    background:#fbdbe7;
+    color:#4a0e29;
+    box-shadow:0 4px 14px rgba(184,50,106,.24);
   }
 }
 
@@ -2691,7 +2652,7 @@ nav a:hover,nav a.active{
 .sk-filter-btn.active{
   background:var(--gold);
   color:#000;
-  box-shadow:0 4px 18px rgba(204,180,59,.35);
+  box-shadow:0 4px 18px var(--gold-glow);
   transform:translateY(-2px);
 }
 .sk-filter-btn .sk-count{
@@ -2707,31 +2668,31 @@ nav a:hover,nav a.active{
   color:#000;
 }
 :root[data-theme="light"] .sk-filter-btn:hover{
-  background:#faeec2;
-  color:#1c1700;
+  background:#fbdbe7;
+  color:#4a0e29;
 }
 :root[data-theme="light"] .sk-filter-btn.active{
-  background:#faeec2;
-  color:#1c1700;
-  box-shadow:0 4px 16px rgba(180,140,0,.25);
+  background:#fbdbe7;
+  color:#4a0e29;
+  box-shadow:0 4px 16px rgba(184,50,106,.24);
 }
 :root[data-theme="light"] .sk-filter-btn.active .sk-count{
-  background:rgba(0,0,0,.08);
-  color:#1c1700;
+  background:rgba(184,50,106,.14);
+  color:#4a0e29;
 }
 @media(prefers-color-scheme:light){
   :root:not([data-theme="dark"]) .sk-filter-btn:hover{
-    background:#faeec2;
-    color:#1c1700;
+    background:#fbdbe7;
+    color:#4a0e29;
   }
   :root:not([data-theme="dark"]) .sk-filter-btn.active{
-    background:#faeec2;
-    color:#1c1700;
-    box-shadow:0 4px 16px rgba(180,140,0,.25);
+    background:#fbdbe7;
+    color:#4a0e29;
+    box-shadow:0 4px 16px rgba(184,50,106,.24);
   }
   :root:not([data-theme="dark"]) .sk-filter-btn.active .sk-count{
-    background:rgba(0,0,0,.08);
-    color:#1c1700;
+    background:rgba(184,50,106,.14);
+    color:#4a0e29;
   }
 }
 
@@ -2762,7 +2723,7 @@ nav a:hover,nav a.active{
   content:'';
   position:absolute;
   inset:0;
-  background:radial-gradient(circle at top right,var(--sk-glow,rgba(204,180,59,.12)) 0%,transparent 65%);
+  background:radial-gradient(circle at top right,var(--sk-glow,var(--gold-dim)) 0%,transparent 65%);
   opacity:0;
   transition:opacity .35s var(--ease);
   pointer-events:none;
@@ -2770,7 +2731,7 @@ nav a:hover,nav a.active{
 .skill-card:hover{
   transform:translateY(-6px) scale(1.02);
   background:var(--s2);
-  box-shadow:0 18px 45px var(--sh-6),0 0 24px var(--sk-glow,rgba(204,180,59,.1));
+  box-shadow:0 18px 45px var(--sh-6),0 0 24px var(--sk-glow,var(--gold-dim));
 }
 .skill-card:hover::before{
   opacity:1;
@@ -2795,14 +2756,14 @@ nav a:hover,nav a.active{
   display:flex;
   align-items:center;
   justify-content:center;
-  background:var(--sk-bg,rgba(204,180,59,.12));
+  background:var(--sk-bg,var(--gold-dim));
   border:none;
   transition:transform .38s var(--spring),box-shadow .38s var(--spring);
   flex-shrink:0;
 }
 .skill-card:hover .sk-ico-box{
   transform:scale(1.1) rotate(-4deg);
-  box-shadow:0 6px 18px var(--sk-glow,rgba(204,180,59,.2));
+  box-shadow:0 6px 18px var(--sk-glow,var(--gold-mid));
 }
 .sk-ico-box svg.icon{
   width:24px;
@@ -2829,15 +2790,15 @@ nav a:hover,nav a.active{
   transform:translate(2px,-2px) scale(1.08);
 }
 :root[data-theme="light"] .skill-card:hover .sk-ext-badge{
-  background:#faeec2;
-  color:#1c1700;
-  box-shadow:0 4px 12px rgba(180,140,0,.25);
+  background:#fbdbe7;
+  color:#4a0e29;
+  box-shadow:0 4px 12px rgba(184,50,106,.24);
 }
 @media(prefers-color-scheme:light){
   :root:not([data-theme="dark"]) .skill-card:hover .sk-ext-badge{
-    background:#faeec2;
-    color:#1c1700;
-    box-shadow:0 4px 12px rgba(180,140,0,.25);
+    background:#fbdbe7;
+    color:#4a0e29;
+    box-shadow:0 4px 12px rgba(184,50,106,.24);
   }
 }
 .sk-ext-badge svg.icon{
@@ -2918,13 +2879,13 @@ nav a:hover,nav a.active{
   background:var(--s1);border:none;
   border-radius:var(--r-card);padding:52px 40px;text-align:center;
   position:relative;overflow:hidden;
-  box-shadow:0 20px 60px var(--sh-8),0 0 30px rgba(234,196,53,.06);
+  box-shadow:0 20px 60px var(--sh-8),0 0 30px var(--gold-dim);
   transition:transform .25s var(--ease),box-shadow .4s var(--ease);
 }
 .contact-card::before{
   content:'';position:absolute;top:-140px;left:50%;transform:translateX(-50%);
   width:560px;height:560px;border-radius:50%;
-  background:radial-gradient(circle,rgba(234,196,53,.12) 0%,rgba(234,196,53,.02) 45%,transparent 70%);
+  background:radial-gradient(circle,var(--gold-dim) 0%,transparent 70%);
   pointer-events:none;
   animation:beaconPulse 6s ease-in-out infinite alternate;
 }
@@ -2932,14 +2893,14 @@ nav a:hover,nav a.active{
   content:'';
   position:absolute;
   inset:0;
-  background:radial-gradient(520px circle at var(--cmx, 50%) var(--cmy, 50%), rgba(234,196,53,.16) 0%, rgba(234,196,53,.03) 45%, transparent 70%);
+  background:radial-gradient(520px circle at var(--cmx, 50%) var(--cmy, 50%), var(--gold-mid) 0%, var(--gold-dim) 35%, transparent 70%);
   pointer-events:none;
   opacity:0;
   transition:opacity .35s ease;
   z-index:0;
 }
 :root[data-theme="light"] .contact-card::after{
-  background:radial-gradient(520px circle at var(--cmx, 50%) var(--cmy, 50%), rgba(212,167,19,.16) 0%, rgba(212,167,19,.03) 45%, transparent 70%);
+  background:radial-gradient(520px circle at var(--cmx, 50%) var(--cmy, 50%), var(--gold-mid) 0%, var(--gold-dim) 35%, transparent 70%);
 }
 .contact-card:hover::after{
   opacity:1;
@@ -2973,13 +2934,13 @@ nav a:hover,nav a.active{
 .pulse-beacon{
   width:8px;height:8px;border-radius:50%;
   background:var(--gold);
-  box-shadow:0 0 0 0 rgba(234,196,53,.7);
+  box-shadow:0 0 0 0 var(--gold-glow);
   animation:radarPulse 2s infinite;
 }
 @keyframes radarPulse{
-  0%{transform:scale(.95);box-shadow:0 0 0 0 rgba(234,196,53,.7)}
-  70%{transform:scale(1);box-shadow:0 0 0 10px rgba(234,196,53,0)}
-  100%{transform:scale(.95);box-shadow:0 0 0 0 rgba(234,196,53,0)}
+  0%{transform:scale(.95);box-shadow:0 0 0 0 var(--gold-glow)}
+  70%{transform:scale(1);box-shadow:0 0 0 10px rgba(255,140,184,0)}
+  100%{transform:scale(.95);box-shadow:0 0 0 0 rgba(255,140,184,0)}
 }
 .contact-card h2{
   font-family:'Space Grotesk',sans-serif;
@@ -3014,7 +2975,7 @@ nav a:hover,nav a.active{
 .cm.in:hover,
 .cm:hover{
   transform:translate3d(0,-6px,0) scale(1.03) !important;
-  box-shadow:0 18px 45px var(--sh-8),0 0 24px rgba(234,196,53,.2);
+  box-shadow:0 18px 45px var(--sh-8),0 0 24px var(--gold-mid);
   background:var(--s3);
 }
 .contact-card .cm:hover::after,
@@ -3033,7 +2994,7 @@ nav a:hover,nav a.active{
 :root[data-theme="light"] .cm.in:hover,
 :root[data-theme="light"] .cm:hover{
   background:var(--s3);
-  box-shadow:0 18px 45px var(--sh-8),0 0 24px rgba(110,93,0,.18);
+  box-shadow:0 18px 45px var(--sh-8),0 0 24px var(--gold-mid);
 }
 .cm-ico{
   width:50px;height:50px;border-radius:16px;
@@ -3097,8 +3058,8 @@ nav a:hover,nav a.active{
   color:var(--gold);
 }
 :root[data-theme="light"] .sk-toggle-btn:hover{
-  background:#faeec2;
-  color:#1c1700;
+  background:#fbdbe7;
+  color:#4a0e29;
 }
 
 /* ── DONATE ── */
@@ -3110,7 +3071,7 @@ nav a:hover,nav a.active{
   text-align:center;
   position:relative;
   overflow:hidden;
-  box-shadow:0 20px 60px var(--sh-8),0 0 30px rgba(234,196,53,.08);
+  box-shadow:0 20px 60px var(--sh-8),0 0 30px var(--gold-dim);
   transition:transform .25s var(--ease),box-shadow .4s var(--ease);
 }
 .donate-card::before{
@@ -3122,7 +3083,7 @@ nav a:hover,nav a.active{
   width:560px;
   height:560px;
   border-radius:50%;
-  background:radial-gradient(circle,rgba(234,196,53,.15) 0%,rgba(234,196,53,.02) 45%,transparent 70%);
+  background:radial-gradient(circle,var(--gold-dim) 0%,transparent 70%);
   pointer-events:none;
   animation:beaconPulse 6s ease-in-out infinite alternate;
 }
@@ -3136,10 +3097,10 @@ nav a:hover,nav a.active{
   gap:12px;
   padding:6px 18px 6px 12px;
   border-radius:var(--r-pill, 9999px);
-  background:linear-gradient(135deg, rgba(234,196,53,.12) 0%, rgba(234,74,170,.08) 100%);
-  border:1px solid rgba(234,196,53,.32);
+  background:linear-gradient(135deg, var(--gold-dim) 0%, rgba(234,74,170,.1) 100%);
+  border:1px solid var(--gold-mid);
   margin-bottom:24px;
-  box-shadow:0 4px 18px rgba(0,0,0,.15),0 0 18px rgba(234,196,53,.1);
+  box-shadow:0 4px 18px rgba(0,0,0,.15),0 0 18px var(--gold-dim);
   backdrop-filter:blur(10px);
   -webkit-backdrop-filter:blur(10px);
   position:relative;
@@ -3167,8 +3128,8 @@ nav a:hover,nav a.active{
 }
 .donate-badge-bar:hover{
   transform:translateY(-2px) scale(1.02);
-  border-color:rgba(234,196,53,.55);
-  box-shadow:0 8px 24px rgba(0,0,0,.22),0 0 28px rgba(234,74,170,.22);
+  border-color:var(--gold);
+  box-shadow:0 8px 24px rgba(0,0,0,.22),0 0 28px rgba(234,74,170,.24);
 }
 .donate-heart-beacon{
   width:28px;
@@ -3210,8 +3171,8 @@ nav a:hover,nav a.active{
   gap:5px;
   padding:3px 11px;
   border-radius:var(--r-pill, 9999px);
-  background:rgba(234,196,53,.18);
-  border:1px solid rgba(234,196,53,.3);
+  background:var(--gold-dim);
+  border:1px solid var(--gold-mid);
   color:var(--text, #fff);
   font-size:11px;
   font-weight:700;
@@ -3222,9 +3183,9 @@ nav a:hover,nav a.active{
   font-size:11px;
 }
 :root[data-theme="light"] .donate-badge-bar{
-  background:linear-gradient(135deg, rgba(180,135,0,.12) 0%, rgba(219,39,119,.08) 100%);
-  border-color:rgba(180,135,0,.35);
-  box-shadow:0 4px 16px rgba(180,135,0,.15);
+  background:linear-gradient(135deg, rgba(184,50,106,.1) 0%, rgba(219,39,119,.08) 100%);
+  border-color:rgba(184,50,106,.32);
+  box-shadow:0 4px 16px rgba(184,50,106,.14);
 }
 :root[data-theme="light"] .donate-heart-beacon{
   background:radial-gradient(circle, rgba(219,39,119,.25) 0%, rgba(219,39,119,.08) 100%);
@@ -3233,12 +3194,12 @@ nav a:hover,nav a.active{
   color:#be185d;
 }
 :root[data-theme="light"] .donate-badge-title{
-  color:#855e00;
+  color:var(--gold-dark);
 }
 :root[data-theme="light"] .donate-badge-pill{
-  background:rgba(180,135,0,.16);
-  border-color:rgba(180,135,0,.3);
-  color:#423000;
+  background:var(--gold-dim);
+  border-color:var(--gold-mid);
+  color:#4a0e29;
 }
 .donate-card h2{
   font-family:'Space Grotesk',sans-serif;
@@ -3299,7 +3260,7 @@ nav a:hover,nav a.active{
 }
 .donate-box:hover{
   transform:translateY(-6px) scale(1.015);
-  box-shadow:0 18px 45px var(--sh-8),0 0 28px rgba(234,196,53,.18);
+  box-shadow:0 18px 45px var(--sh-8),0 0 28px var(--gold-dim);
   background:var(--s3);
 }
 .donate-box:hover::after{
@@ -3341,9 +3302,9 @@ nav a:hover,nav a.active{
   margin:12px 0 20px;
   padding:12px;
   background:#ffffff;
-  border:2px solid rgba(234,196,53,.45);
+  border:2px solid var(--gold-glow);
   border-radius:24px;
-  box-shadow:0 12px 36px var(--sh-8),0 0 28px rgba(234,196,53,.22);
+  box-shadow:0 12px 36px var(--sh-8),0 0 28px var(--gold-mid);
   display:inline-flex;
   flex-direction:column;
   align-items:center;
@@ -3367,8 +3328,8 @@ nav a:hover,nav a.active{
 }
 :root[data-theme="light"] .upi-qr-wrapper{
   background:#ffffff;
-  border-color:rgba(180,140,0,.45);
-  box-shadow:0 12px 36px rgba(0,0,0,.09),0 0 20px rgba(180,140,0,.15);
+  border-color:var(--gold-glow);
+  box-shadow:0 12px 36px rgba(0,0,0,.09),0 0 20px var(--gold-dim);
 }
 .bmc-qr-wrapper{
   position:relative;
@@ -3530,7 +3491,7 @@ a.upi-badge-chip.gh-badge-chip:hover{
   display:inline-flex;
   align-items:center;
   gap:8px;
-  background:rgba(234,196,53,.15);
+  background:var(--gold-dim);
   color:var(--gold);
   padding:6px 16px;
   border-radius:var(--r-pill);
@@ -3539,7 +3500,7 @@ a.upi-badge-chip.gh-badge-chip:hover{
   font-weight:700;
   margin-bottom:18px;
   word-break:break-all;
-  border:1px dashed rgba(234,196,53,.35);
+  border:1px dashed var(--gold-glow);
   text-decoration:none;
   transition:all .3s var(--spring);
 }
@@ -3551,18 +3512,18 @@ a.upi-badge-chip:hover{
   border-color:var(--gold);
   color:var(--gold);
   transform:translateY(-2px) scale(1.02);
-  box-shadow:0 6px 18px rgba(234,196,53,.25);
+  box-shadow:0 6px 18px var(--gold-mid);
 }
 :root[data-theme="light"] .upi-badge-chip{
-  background:#faeec2;
-  color:#6e5d00;
-  border-color:rgba(110,93,0,.3);
+  background:#fbdbe7;
+  color:#7a1c44;
+  border-color:rgba(184,50,106,.32);
 }
 :root[data-theme="light"] a.upi-badge-chip:hover{
-  background:#faeec2;
-  color:#1c1700;
-  border-color:#6e5d00;
-  box-shadow:0 6px 18px rgba(110,93,0,.25);
+  background:#fbdbe7;
+  color:#4a0e29;
+  border-color:#b8326a;
+  box-shadow:0 6px 18px rgba(184,50,106,.24);
 }
 /* ── BUY ME A COFFEE FLOATING WIDGET (RESPONSIVE DESKTOP & BASE) ── */
 #bmc-wbtn + div,
@@ -3831,10 +3792,10 @@ div[style*="Avenir Book"]{
 }
 .copy-upi-btn:hover{
   background:var(--gold-dim);
-  border-color:rgba(234,196,53,.35);
+  border-color:var(--gold-glow);
   color:var(--gold);
   transform:translateY(-2px);
-  box-shadow:0 6px 18px rgba(234,196,53,.2);
+  box-shadow:0 6px 18px var(--gold-mid);
 }
 .copy-upi-btn:active{
   transform:scale(0.96);
@@ -3845,41 +3806,41 @@ div[style*="Avenir Book"]{
 }
 :root[data-theme="light"] .copy-upi-btn{
   background:#ffffff;
-  color:#1c1b16;
+  color:#24141d;
   border:1px solid rgba(0,0,0,.12);
   box-shadow:0 4px 14px rgba(0,0,0,.06);
 }
 :root[data-theme="light"] .copy-upi-btn:hover{
-  background:#faeec2;
-  border-color:rgba(110,93,0,.35);
-  color:#4f4300;
-  box-shadow:0 6px 18px rgba(110,93,0,.18);
+  background:#fbdbe7;
+  border-color:rgba(184,50,106,.35);
+  color:#7a1c44;
+  box-shadow:0 6px 18px rgba(184,50,106,.18);
 }
 @media(prefers-color-scheme:light){
   :root:not([data-theme="dark"]) .copy-upi-btn{
     background:#ffffff;
-    color:#1c1b16;
+    color:#24141d;
     border:1px solid rgba(0,0,0,.12);
     box-shadow:0 4px 14px rgba(0,0,0,.06);
   }
   :root:not([data-theme="dark"]) .copy-upi-btn:hover{
-    background:#faeec2;
-    border-color:rgba(110,93,0,.35);
-    color:#4f4300;
-    box-shadow:0 6px 18px rgba(110,93,0,.18);
+    background:#fbdbe7;
+    border-color:rgba(184,50,106,.35);
+    color:#7a1c44;
+    box-shadow:0 6px 18px rgba(184,50,106,.18);
   }
 }
 .donate-bmc-hero-ico{
   width:88px;
   height:88px;
   border-radius:26px;
-  background:linear-gradient(135deg,rgba(255,221,0,.25),rgba(234,196,53,.12));
+  background:linear-gradient(135deg,var(--gold-mid),var(--gold-dim));
   display:flex;
   align-items:center;
   justify-content:center;
   margin:18px 0 24px;
   color:var(--gold);
-  box-shadow:0 10px 28px rgba(234,196,53,.2);
+  box-shadow:0 10px 28px var(--gold-dim);
   transition:transform .35s var(--spring);
 }
 .donate-bmc-hero-ico svg.icon{
@@ -4830,9 +4791,9 @@ footer span{color:var(--gold)}
   justify-content:center;
 }
 :root[data-theme="light"] .f-glyph{
-  color:#826400;
-  opacity:.75;
-  text-shadow:0 0 10px rgba(180,140,0,.25);
+  color:#b8326a;
+  opacity:.72;
+  text-shadow:0 0 10px rgba(184,50,106,.24);
 }
 .g-curly{top:18%;left:5%}
 .g-square{top:32%;right:7%}
@@ -4850,7 +4811,7 @@ footer span{color:var(--gold)}
   width:420px;height:420px;
   top:45%;left:50%;
   transform:translate(-50%,-50%);
-  background:radial-gradient(circle,rgba(234,196,53,.14) 0%,rgba(234,196,53,.03) 48%,transparent 70%);
+  background:radial-gradient(circle,var(--gold-dim) 0%,transparent 70%);
   animation:ambFloatA 28s ease-in-out infinite alternate;
 }
 
@@ -4908,7 +4869,7 @@ footer span{color:var(--gold)}
   opacity:0.35;
 }
 :root[data-theme="light"] .app-showcase-card::before{
-  background:radial-gradient(circle at bottom right,rgba(212,167,19,.28) 0%,transparent 60%);
+  background:radial-gradient(circle at bottom right,var(--gold-glow) 0%,transparent 60%);
 }
 :root[data-theme="light"] .app-showcase-card:hover::before{
   opacity:0.4;
@@ -5076,25 +5037,25 @@ footer span{color:var(--gold)}
   transform:translate(2px,-2px);
 }
 :root[data-theme="light"] .app-sc-cta-btn{
-  background:rgba(110,93,0,.1);
-  color:#6e5d00;
+  background:var(--gold-dim);
+  color:var(--gold);
 }
 :root[data-theme="light"] .app-showcase-card:hover .app-sc-cta-btn,
 :root[data-theme="light"] .app-sc-cta-btn:hover{
-  background:#faeec2;
-  color:#1c1700;
-  box-shadow:0 0 20px rgba(212,167,19,.45), 0 2px 8px rgba(0,0,0,.06);
+  background:#fbdbe7;
+  color:#4a0e29;
+  box-shadow:0 0 20px rgba(184,50,106,.34), 0 2px 8px rgba(0,0,0,.06);
 }
 @media(prefers-color-scheme:light){
   :root:not([data-theme="dark"]) .app-sc-cta-btn{
-    background:rgba(110,93,0,.1);
-    color:#6e5d00;
+    background:var(--gold-dim);
+    color:var(--gold);
   }
   :root:not([data-theme="dark"]) .app-showcase-card:hover .app-sc-cta-btn,
   :root:not([data-theme="dark"]) .app-sc-cta-btn:hover{
-    background:#faeec2;
-    color:#1c1700;
-    box-shadow:0 0 20px rgba(212,167,19,.45), 0 2px 8px rgba(0,0,0,.06);
+    background:#fbdbe7;
+    color:#4a0e29;
+    box-shadow:0 0 20px rgba(184,50,106,.34), 0 2px 8px rgba(0,0,0,.06);
   }
 }
 
@@ -5102,7 +5063,7 @@ footer span{color:var(--gold)}
 .m3-ripple{
   position:absolute;
   border-radius:50%;
-  background:rgba(234,196,53,.2);
+  background:var(--gold-mid);
   transform:scale(0);
   animation:m3RippleOut .55s cubic-bezier(.2,0,0,1) forwards;
   pointer-events:none;
@@ -5182,7 +5143,7 @@ footer span{color:var(--gold)}
 }
 
 .proj-highlight{
-  box-shadow:0 0 0 3px rgba(204,180,59,.35),0 0 40px rgba(204,180,59,.25)!important;
+  box-shadow:0 0 0 3px var(--gold-glow),0 0 40px var(--gold-mid)!important;
   transform:translateY(-8px) scale(1.02)!important;
   transition:box-shadow .2s,transform .3s!important;
 }
@@ -8126,174 +8087,243 @@ footer span{color:var(--gold)}
     <div class="about-wrap rv-scale d2 scroll-fx">
       <div class="about-dream-bg" aria-hidden="true">
         <svg class="about-dream-svg" viewBox="0 0 900 420" preserveAspectRatio="xMidYMax slice">
-          <defs>
-            <pattern id="drm-brick-pat" width="18" height="10" patternUnits="userSpaceOnUse">
-              <rect width="18" height="10" fill="none"/>
-              <line x1="0" y1="5" x2="18" y2="5" stroke="var(--drm-bridge-brick)" stroke-width="1"/>
-              <line x1="0" y1="10" x2="18" y2="10" stroke="var(--drm-bridge-brick)" stroke-width="1"/>
-              <line x1="9" y1="0" x2="9" y2="5" stroke="var(--drm-bridge-brick)" stroke-width="1"/>
-              <line x1="0" y1="5" x2="0" y2="10" stroke="var(--drm-bridge-brick)" stroke-width="1"/>
-            </pattern>
-            <radialGradient id="drm-lamp-halo" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="var(--drm-lamp)" stop-opacity="0.65"/>
-              <stop offset="55%" stop-color="var(--drm-lamp)" stop-opacity="0.18"/>
-              <stop offset="100%" stop-color="var(--drm-lamp)" stop-opacity="0"/>
-            </radialGradient>
-            <linearGradient id="drm-headlight" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="var(--drm-lamp)" stop-opacity="0.55"/>
-              <stop offset="100%" stop-color="var(--drm-lamp)" stop-opacity="0"/>
-            </linearGradient>
-            <clipPath id="drm-bridge-clip">
-              <path fill-rule="evenodd" d="M0,294 L900,294 L900,390 L0,390 Z M170,390 A88,74 0 0,1 346,390 Z M504,390 A88,74 0 0,1 680,390 Z M800,390 A72,62 0 0,1 920,390 Z"/>
-            </clipPath>
-          </defs>
+          <!-- Soft Warm Horizon Band -->
+          <rect x="0" y="190" width="900" height="145" fill="var(--fuji-horizon)" opacity="0.55"/>
 
-          <!-- Dreamy twinkling twilight stars / golden dust motes -->
-          <g fill="var(--drm-star)">
-            <circle class="drm-twinkle" cx="310" cy="42" r="1.5"/>
-            <circle class="drm-twinkle drm-twinkle-2" cx="420" cy="68" r="2"/>
-            <circle class="drm-twinkle drm-twinkle-3" cx="515" cy="36" r="1.4"/>
-            <circle class="drm-twinkle" cx="635" cy="54" r="1.8"/>
-            <circle class="drm-twinkle drm-twinkle-2" cx="760" cy="38" r="1.5"/>
-            <circle class="drm-twinkle drm-twinkle-3" cx="840" cy="76" r="1.9"/>
-            <circle class="drm-twinkle" cx="355" cy="118" r="1.3"/>
-            <circle class="drm-twinkle drm-twinkle-2" cx="478" cy="108" r="1.7"/>
+          <!-- Twinkling Twilight Stars -->
+          <g class="about-fuji-star" fill="var(--fuji-snow-1)">
+            <circle class="drm-twinkle" cx="315" cy="40" r="1.5"/>
+            <circle class="drm-twinkle drm-twinkle-2" cx="418" cy="64" r="1.9"/>
+            <circle class="drm-twinkle drm-twinkle-3" cx="506" cy="34" r="1.4"/>
+            <circle class="drm-twinkle" cx="628" cy="46" r="1.8"/>
+            <circle class="drm-twinkle drm-twinkle-2" cx="764" cy="36" r="1.5"/>
+            <circle class="drm-twinkle drm-twinkle-3" cx="848" cy="70" r="1.8"/>
+            <circle class="drm-twinkle" cx="352" cy="112" r="1.3"/>
+            <circle class="drm-twinkle drm-twinkle-2" cx="468" cy="102" r="1.6"/>
+            <circle class="drm-twinkle drm-twinkle-3" cx="710" cy="104" r="1.4"/>
+            <circle class="drm-twinkle" cx="220" cy="52" r="1.4"/>
           </g>
 
-          <!-- Peeking distant storybook Mount Fuji & luminous orb in the valley notch -->
-          <g opacity="0.9">
-            <path d="M350,248 Q425,186 456,126 L468,131 L480,126 Q511,186 586,248 Z" fill="var(--fuji-fuji-1)" opacity="0.62"/>
-            <path d="M416,172 Q442,148 456,126 L468,131 L480,126 Q494,148 520,172 L506,184 L495,172 L485,188 L474,173 L463,189 L452,172 L441,186 L430,172 Z" fill="var(--fuji-snow-1)" opacity="0.72"/>
+          <!-- Day Sun (Solid 2D Google Storybook Pinkish-Orange, Zero Gradients) -->
+          <g class="about-fuji-sun" transform="translate(768, 86)">
+            <circle cx="0" cy="0" r="46" fill="#ff8ea3" opacity="0.16"/>
+            <circle cx="0" cy="0" r="35" fill="#ffa177" opacity="0.22"/>
+            <g class="about-fuji-sunspin">
+              <circle cx="0" cy="0" r="38" fill="none"/>
+              <path d="M0,-38 C2.4,-32 2.4,-28 0,-25 C-2.4,-28 -2.4,-32 0,-38 Z" fill="#ff9472" opacity="0.88"/>
+              <path d="M0,38 C2.4,32 2.4,28 0,25 C-2.4,28 -2.4,32 0,38 Z" fill="#ff9472" opacity="0.88"/>
+              <path d="M-38,0 C-32,2.4 -28,2.4 -25,0 C-28,-2.4 -32,-2.4 -38,0 Z" fill="#ff9472" opacity="0.88"/>
+              <path d="M38,0 C32,2.4 28,2.4 25,0 C28,-2.4 32,-2.4 38,0 Z" fill="#ff9472" opacity="0.88"/>
+              <path d="M-27,-27 C-21,-24 -19,-21 -18,-18 C-21,-19 -24,-21 -27,-27 Z" fill="#ffa178" opacity="0.82"/>
+              <path d="M27,27 C21,24 19,21 18,18 C21,19 24,21 27,27 Z" fill="#ffa178" opacity="0.82"/>
+              <path d="M-27,27 C-24,21 -21,19 -18,18 C-19,21 -21,24 -27,27 Z" fill="#ffa178" opacity="0.82"/>
+              <path d="M27,-27 C24,-21 21,-19 18,-18 C19,-21 21,-24 27,-27 Z" fill="#ffa178" opacity="0.82"/>
+              <circle cx="0" cy="0" r="30" fill="none" stroke="#ffac88" stroke-width="1.6" stroke-dasharray="3.5 7.5" stroke-linecap="round" opacity="0.72"/>
+            </g>
+            <circle cx="0" cy="0" r="22" fill="#ff9170"/>
+            <circle cx="-2.5" cy="-2.5" r="17" fill="#ffa77d" opacity="0.45"/>
+            <path d="M-11,-9 Q-4,-17 6,-14" fill="none" stroke="#ffd8c7" stroke-width="2" stroke-linecap="round" opacity="0.78"/>
           </g>
-          <circle cx="468" cy="210" r="56" fill="var(--drm-sun)" opacity="0.14"/>
-          <circle cx="468" cy="210" r="36" fill="var(--drm-sun)" opacity="0.24"/>
-          <circle cx="468" cy="210" r="22" fill="var(--drm-sun)"/>
 
-          <!-- Right tall sweeping hill with ridge spires -->
-          <g fill="var(--drm-spire)">
-            <polygon points="528,158 532,141 536,158"/>
-            <polygon points="544,149 547.5,134 551,149"/>
-            <polygon points="738,118 742,96 746,118"/>
-            <polygon points="822,162 826,144 830,162"/>
-            <polygon points="835,170 838.5,154 842,170"/>
+          <!-- Night Crescent Moon (Solid 2D Earthshine & Crescent, Zero Gradients) -->
+          <g class="about-fuji-moon" transform="translate(768, 86)">
+            <circle cx="0" cy="0" r="34" fill="#d9cef5" opacity="0.06"/>
+            <circle cx="0" cy="0" r="27" fill="#8b7eb8" opacity="0.14"/>
+            <path d="M7,-22 C-9,-23 -23,-12 -24,3 C-25,18 -13,29 2,29 C11,29 19,25 23,18 C10,20 -2,13 -4,1 C-7,-10 0,-19 7,-22 Z" fill="#fff5d6"/>
+            <path d="M4,-20 C-9,-19 -20,-9 -21,3 C-21,15 -11,25 1,27 C-8,23 -14,14 -13,2 C-12,-9 -5,-17 4,-20 Z" fill="#ffffff" opacity="0.5"/>
+            <circle cx="-15" cy="0" r="2.2" fill="#e4cfa0" opacity="0.32"/>
+            <circle cx="-10" cy="14" r="1.8" fill="#e4cfa0" opacity="0.28"/>
+            <path d="M19,-14 L20.2,-9.8 L24.4,-8.6 L20.2,-7.4 L19,-3.2 L17.8,-7.4 L13.6,-8.6 L17.8,-9.8 Z" fill="#fff7d6"/>
+            <path d="M26,4 L26.9,6.9 L29.8,7.8 L26.9,8.7 L26,11.6 L25.1,8.7 L22.2,7.8 L25.1,6.9 Z" fill="#ffe699"/>
           </g>
-          <path d="M402,240 Q636,78 900,248 L900,315 L402,315 Z" fill="var(--drm-hill-right)"/>
-          <path d="M402,240 Q636,78 900,248 L900,256 Q636,88 408,245 Z" fill="var(--drm-hill-right-hi)" opacity="0.55"/>
 
-          <!-- Cypress trees on right tall hill -->
+          <!-- Pillowy Storybook Clouds -->
+          <g class="vil-mist-drift" opacity="0.88">
+            <g transform="translate(360, 88)">
+              <path d="M-36,8 Q-36,-4 -22,-5 Q-16,-18 -2,-17 Q14,-18 20,-6 Q35,-5 36,8 Z" fill="var(--fuji-cloud-2)"/>
+              <path d="M-32,6 Q-32,-5 -19,-6 Q-13,-17 0,-16 Q13,-17 19,-7 Q31,-5 32,6 Z" fill="var(--fuji-cloud-1)"/>
+              <path d="M-20,-4 Q-10,-15 4,-14 Q14,-12 20,-4" fill="none" stroke="var(--fuji-cloud-hi)" stroke-width="2" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(656, 118) scale(0.84)">
+              <path d="M-34,8 Q-34,-4 -20,-5 Q-14,-17 0,-16 Q14,-17 20,-5 Q34,-4 34,8 Z" fill="var(--fuji-cloud-2)"/>
+              <path d="M-30,6 Q-30,-4 -18,-5 Q-12,-15 0,-14 Q12,-15 18,-6 Q29,-4 30,6 Z" fill="var(--fuji-cloud-1)"/>
+              <path d="M-18,-3 Q-8,-13 5,-12 Q13,-10 18,-3" fill="none" stroke="var(--fuji-cloud-hi)" stroke-width="2" stroke-linecap="round"/>
+            </g>
+          </g>
+
+          <!-- Far Mountain Silhouette Range -->
+          <path d="M0,256 Q95,212 185,232 Q280,192 385,236 Q485,216 585,244 Q690,196 798,224 Q856,208 910,238 L910,330 L0,330 Z" fill="var(--fuji-mtn-far-2)" opacity="0.72"/>
+          <path d="M0,264 Q120,224 236,246 Q336,214 435,248 Q640,214 776,242 Q845,222 910,252 L910,330 L0,330 Z" fill="var(--fuji-mtn-far-1)" opacity="0.82"/>
+
+          <!-- Volcanic Smoke Puffs Rising from Mount Fuji Summit -->
+          <g fill="var(--fuji-smoke)">
+            <ellipse class="vil-smoke" cx="566" cy="110" rx="10" ry="6"/>
+            <ellipse class="vil-smoke vil-smoke-2" cx="576" cy="106" rx="13" ry="7.5"/>
+            <ellipse class="vil-smoke vil-smoke-3" cx="570" cy="108" rx="9" ry="5.5"/>
+          </g>
+
+          <!-- Iconic 2D Storybook Mount Fuji Peak & Fluted Snowcap -->
+          <g>
+            <!-- Fuji mountain cone -->
+            <path d="M326,282 Q458,238 544,116 L574,122 L604,116 Q690,238 824,282 Z" fill="var(--fuji-fuji-1)"/>
+            <!-- Right shaded volcanic slope -->
+            <path d="M574,122 L604,116 Q690,238 824,282 L574,282 Z" fill="var(--fuji-fuji-2)" opacity="0.62"/>
+            <!-- Warm rim highlight along left slope -->
+            <path d="M342,277 Q462,235 544,116 L552,118 Q468,238 354,279 Z" fill="var(--fuji-fuji-hi)" opacity="0.8"/>
+            <!-- Crisp scalloped snowcap -->
+            <path d="M487,184 Q519,154 544,116 L574,122 L604,116 Q629,154 661,184 L641,196 L624,179 L606,202 L589,181 L574,205 L559,181 L542,202 L524,179 L507,196 Z" fill="var(--fuji-snow-1)"/>
+            <!-- Right shaded snowcap facets -->
+            <path d="M574,122 L604,116 Q629,154 661,184 L641,196 L624,179 L606,202 L589,181 L574,205 Z" fill="var(--fuji-snow-2)" opacity="0.65"/>
+            <!-- Subtle volcanic crest line -->
+            <path d="M544,116 L574,122 L604,116" fill="none" stroke="var(--fuji-snow-1)" stroke-width="2" stroke-linecap="round"/>
+          </g>
+
+          <!-- Valley Foothill Mist -->
+          <g class="vil-mist-drift" opacity="0.48">
+            <path d="M120,276 Q290,256 460,274 Q640,256 890,276 L890,298 L120,298 Z" fill="var(--fuji-mist)"/>
+          </g>
+
+          <!-- Midground Sage Rolling Mountains & Pine Ridge -->
+          <g>
+            <path d="M0,282 Q130,236 270,276 Q410,238 548,284 Q690,242 910,282 L910,360 L0,360 Z" fill="var(--fuji-mtn-mid-2)"/>
+            <path d="M0,294 Q180,252 360,290 Q540,248 730,288 Q825,264 910,286 L910,360 L0,360 Z" fill="var(--fuji-mtn-mid-1)"/>
+            <!-- Stylized pine ridge silhouettes -->
+            <g fill="var(--fuji-pine)" opacity="0.72">
+              <polygon points="392,286 398,266 404,286"/>
+              <polygon points="404,288 411,264 418,288"/>
+              <polygon points="418,290 424,270 430,290"/>
+              <polygon points="734,282 740,263 746,282"/>
+              <polygon points="746,284 753,259 760,284"/>
+              <polygon points="760,286 766,267 772,286"/>
+            </g>
+          </g>
+
+          <!-- Crisp Storybook Wind Turbine on Right Slope -->
+          <g>
+            <polygon points="776,308 780,224 783,224 787,308" fill="var(--fuji-turbine-pole)" stroke="var(--fuji-turbine-stroke)" stroke-width="1.3" stroke-linejoin="round"/>
+            <ellipse cx="781.5" cy="224" rx="5.5" ry="3.4" fill="var(--fuji-turbine-pole)" stroke="var(--fuji-turbine-stroke)" stroke-width="1.3"/>
+            <g transform="translate(778, 224)">
+              <g class="about-fuji-rotor">
+                <circle cx="0" cy="0" r="36" fill="none"/>
+                <g transform="rotate(0)">
+                  <path d="M-2.2,0 L-1.4,-34 Q0,-36.5 1.4,-34 L2.2,0 Z" fill="var(--fuji-turbine-blade)" stroke="var(--fuji-turbine-stroke)" stroke-width="1.15" stroke-linejoin="round"/>
+                  <path d="M-1.5,-26 L-1.4,-34 Q0,-36.5 1.4,-34 L1.5,-26 Z" fill="var(--fuji-blade-accent)"/>
+                </g>
+                <g transform="rotate(120)">
+                  <path d="M-2.2,0 L-1.4,-34 Q0,-36.5 1.4,-34 L2.2,0 Z" fill="var(--fuji-turbine-blade)" stroke="var(--fuji-turbine-stroke)" stroke-width="1.15" stroke-linejoin="round"/>
+                  <path d="M-1.5,-26 L-1.4,-34 Q0,-36.5 1.4,-34 L1.5,-26 Z" fill="var(--fuji-blade-accent)"/>
+                </g>
+                <g transform="rotate(240)">
+                  <path d="M-2.2,0 L-1.4,-34 Q0,-36.5 1.4,-34 L2.2,0 Z" fill="var(--fuji-turbine-blade)" stroke="var(--fuji-turbine-stroke)" stroke-width="1.15" stroke-linejoin="round"/>
+                  <path d="M-1.5,-26 L-1.4,-34 Q0,-36.5 1.4,-34 L1.5,-26 Z" fill="var(--fuji-blade-accent)"/>
+                </g>
+              </g>
+              <circle cx="0" cy="0" r="3.4" fill="var(--fuji-turbine-hub)" stroke="var(--fuji-turbine-stroke)" stroke-width="1.1"/>
+            </g>
+          </g>
+
+          <!-- Foreground Meadow Hills -->
+          <path d="M-10,334 Q180,298 370,322 Q560,292 745,320 Q835,302 910,322 L910,425 L-10,425 Z" fill="var(--fuji-mtn-fore-1)"/>
+          <path d="M-10,334 Q180,298 370,322 Q560,292 745,320 Q835,302 910,322 L910,330 Q835,310 745,328 Q560,300 370,330 Q180,306 -10,342 Z" fill="var(--fuji-fore-hi)" opacity="0.58"/>
+          <path d="M-10,368 Q220,342 465,362 Q705,338 910,364 L910,425 L-10,425 Z" fill="var(--fuji-mtn-fore-2)"/>
+
+          <!-- Cozy Alpine Timber Cottage with Chimney Smoke -->
+          <g transform="translate(648, 326)">
+            <g fill="var(--fuji-smoke)">
+              <circle class="vil-smoke" cx="12" cy="-30" r="4"/>
+              <circle class="vil-smoke vil-smoke-2" cx="14" cy="-36" r="5"/>
+            </g>
+            <rect x="8" y="-26" width="7" height="12" rx="1.5" fill="var(--fuji-hut-roof)"/>
+            <rect x="-20" y="-12" width="40" height="24" rx="2.5" fill="var(--fuji-hut-wall)"/>
+            <path d="M-25,-10 L0,-28 L25,-10 Z" fill="var(--fuji-hut-roof)"/>
+            <path d="M-25,-10 L0,-28 L25,-10" fill="none" stroke="var(--fuji-hut-trim)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Glowing cottage window & timber door -->
+            <rect x="-13" y="-4" width="11" height="10" rx="2" fill="#ffe082"/>
+            <line x1="-7.5" y1="-4" x2="-7.5" y2="6" stroke="var(--fuji-hut-trim)" stroke-width="1.3"/>
+            <line x1="-13" y1="1" x2="-2" y2="1" stroke="var(--fuji-hut-trim)" stroke-width="1.3"/>
+            <rect x="4" y="-3" width="9" height="15" rx="4.5" fill="var(--fuji-hut-trim)"/>
+            <circle cx="10.5" cy="5" r="1.1" fill="#ffe082"/>
+          </g>
+
+          <!-- Warm Campfire on Meadow Slope -->
+          <g transform="translate(558, 354)">
+            <circle class="river-fire-glow" cx="0" cy="-6" r="22" fill="#ff944d" opacity="0.22"/>
+            <circle cx="0" cy="-6" r="12" fill="#ffb84d" opacity="0.28"/>
+            <rect x="-8" y="0" width="16" height="3.6" rx="1.6" transform="rotate(-14)" fill="#5c3a28"/>
+            <rect x="-8" y="0" width="16" height="3.6" rx="1.6" transform="rotate(14)" fill="#704832"/>
+            <path class="river-flame-outer" d="M-6,1 Q-8,-8 0,-16 Q8,-8 6,1 Z" fill="#ff7043"/>
+            <path class="river-flame-inner" d="M-3.5,1 Q-4.5,-5 0,-11 Q4.5,-5 3.5,1 Z" fill="#ffd54f"/>
+          </g>
+
+          <!-- Pink Sakura Blossom Trees Across Hills & Foreground -->
           <g class="vil-sway">
-            <rect x="598" y="168" width="3" height="8" fill="var(--drm-trunk)"/>
-            <path d="M599.5,142 C606,154 606,169 599.5,170 C593,169 593,154 599.5,142 Z" fill="var(--drm-tree)"/>
-            <rect x="742" y="198" width="2.8" height="7" fill="var(--drm-trunk)"/>
-            <path d="M743.4,174 C749,185 749,199 743.4,200 C738,199 738,185 743.4,174 Z" fill="var(--drm-tree)"/>
-            <rect x="754" y="198" width="2.8" height="7" fill="var(--drm-trunk)"/>
-            <path d="M755.4,174 C761,185 761,199 755.4,200 C750,199 750,185 755.4,174 Z" fill="var(--drm-tree)"/>
-            <rect x="854" y="218" width="2.8" height="7" fill="var(--drm-trunk)"/>
-            <path d="M855.4,194 C861,205 861,219 855.4,220 C850,219 850,205 855.4,194 Z" fill="var(--drm-tree)"/>
+            <!-- Left Foreground Sakura -->
+            <g transform="translate(342, 344)">
+              <rect x="-2.4" y="-22" width="4.8" height="24" rx="2" fill="var(--fuji-trunk)"/>
+              <path d="M0,-12 L-8,-19" stroke="var(--fuji-trunk)" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="-11" cy="-24" r="11" fill="var(--fuji-sakura-1)"/>
+              <circle cx="10" cy="-22" r="10.5" fill="var(--fuji-sakura-1)"/>
+              <circle cx="0" cy="-32" r="13.5" fill="var(--fuji-sakura-2)"/>
+              <circle cx="-4" cy="-35" r="7.5" fill="var(--fuji-sakura-hi)" opacity="0.88"/>
+            </g>
+            <!-- Right Meadow Sakura -->
+            <g transform="translate(718, 346) scale(0.95)">
+              <rect x="-2.4" y="-20" width="4.8" height="22" rx="2" fill="var(--fuji-trunk)"/>
+              <circle cx="-10" cy="-21" r="10" fill="var(--fuji-sakura-1)"/>
+              <circle cx="9" cy="-20" r="9.5" fill="var(--fuji-sakura-1)"/>
+              <circle cx="0" cy="-29" r="12.5" fill="var(--fuji-sakura-2)"/>
+              <circle cx="-3" cy="-32" r="6.8" fill="var(--fuji-sakura-hi)" opacity="0.88"/>
+            </g>
           </g>
 
-          <!-- Left sweeping dune-hill -->
-          <path d="M0,136 Q240,80 510,296 L0,296 Z" fill="var(--drm-hill-left)"/>
-          <path d="M0,136 Q240,80 510,296 L496,296 Q234,90 0,145 Z" fill="var(--drm-hill-left-hi)" opacity="0.55"/>
-
-          <!-- Midground golden rounded hill -->
-          <path d="M448,296 Q675,204 900,292 L900,305 L448,305 Z" fill="var(--drm-hill-mid)"/>
-          <path d="M448,296 Q675,204 900,292 L900,298 Q675,212 460,298 Z" fill="var(--drm-hill-mid-hi)" opacity="0.5"/>
-
-          <!-- Cypress & Pink Sakura Blossom Trees along hills & valley -->
           <g class="vil-sway-2">
-            <rect x="292" y="284" width="2.8" height="10" fill="var(--drm-trunk)"/>
-            <path d="M293.4,262 C299,272 299,285 293.4,286 C288,285 288,272 293.4,262 Z" fill="var(--drm-tree)"/>
-            <g transform="translate(362, 286)">
-              <rect x="-1.5" y="-8" width="3" height="10" fill="var(--fuji-trunk)"/>
-              <circle cx="-6" cy="-10" r="6" fill="var(--fuji-sakura-1)"/>
-              <circle cx="6" cy="-9.5" r="5.5" fill="var(--fuji-sakura-1)"/>
-              <circle cx="0" cy="-15" r="7.5" fill="var(--fuji-sakura-2)"/>
-              <circle cx="-2" cy="-17" r="4" fill="var(--fuji-sakura-hi)" opacity="0.85"/>
+            <!-- Midground Sakura Near Slope -->
+            <g transform="translate(476, 326) scale(0.82)">
+              <rect x="-2.2" y="-19" width="4.4" height="21" rx="2" fill="var(--fuji-trunk)"/>
+              <circle cx="-9" cy="-20" r="9.5" fill="var(--fuji-sakura-1)"/>
+              <circle cx="8" cy="-19" r="9" fill="var(--fuji-sakura-1)"/>
+              <circle cx="0" cy="-27" r="11.5" fill="var(--fuji-sakura-2)"/>
+              <circle cx="-3" cy="-30" r="6" fill="var(--fuji-sakura-hi)" opacity="0.88"/>
             </g>
-            <rect x="442" y="280" width="3" height="14" fill="var(--drm-trunk)"/>
-            <path d="M443.5,256 C449.5,267 449.5,281 443.5,282 C437.5,281 437.5,267 443.5,256 Z" fill="var(--drm-tree)"/>
-            <rect x="458" y="276" width="3.2" height="18" fill="var(--drm-trunk)"/>
-            <path d="M459.6,250 C466,262 466,277 459.6,278 C453,277 453,262 459.6,250 Z" fill="var(--drm-tree-hi)"/>
-            <g transform="translate(558, 285)">
-              <rect x="-1.5" y="-8" width="3" height="10" fill="var(--fuji-trunk)"/>
-              <circle cx="-6" cy="-10" r="6" fill="var(--fuji-sakura-1)"/>
-              <circle cx="6" cy="-9.5" r="5.5" fill="var(--fuji-sakura-1)"/>
-              <circle cx="0" cy="-15" r="7.5" fill="var(--fuji-sakura-2)"/>
-              <circle cx="-2" cy="-17" r="4" fill="var(--fuji-sakura-hi)" opacity="0.85"/>
+            <!-- Far Left Sakura Tree (for Mobile View Balance) -->
+            <g transform="translate(136, 336) scale(0.9)">
+              <rect x="-2.4" y="-20" width="4.8" height="22" rx="2" fill="var(--fuji-trunk)"/>
+              <circle cx="-10" cy="-21" r="10" fill="var(--fuji-sakura-1)"/>
+              <circle cx="9" cy="-20" r="9.5" fill="var(--fuji-sakura-1)"/>
+              <circle cx="0" cy="-29" r="12" fill="var(--fuji-sakura-2)"/>
+              <circle cx="-3" cy="-32" r="6.5" fill="var(--fuji-sakura-hi)" opacity="0.88"/>
             </g>
-            <rect x="760" y="282" width="3" height="12" fill="var(--drm-trunk)"/>
-            <path d="M761.5,258 C767.5,269 767.5,283 761.5,284 C755.5,283 755.5,269 761.5,258 Z" fill="var(--drm-tree)"/>
-          </g>
-
-          <!-- Background landscape visible UNDER the bridge arches -->
-          <g>
-            <path d="M140,395 L140,298 L900,298 L900,395 Z" fill="var(--drm-hill-left)" opacity="0.88"/>
-            <path d="M310,395 L410,318 L480,395 Z" fill="var(--drm-hill-mid)" opacity="0.72"/>
-            <!-- Tiny cypress trees framed inside the arches -->
-            <rect x="330" y="346" width="2.8" height="16" fill="var(--drm-trunk)"/>
-            <path d="M331.4,322 C337,333 337,347 331.4,348 C326,347 326,333 331.4,322 Z" fill="var(--drm-tree)"/>
-            <rect x="646" y="348" width="2.8" height="14" fill="var(--drm-trunk)"/>
-            <path d="M647.4,324 C653,335 653,349 647.4,350 C642,349 642,335 647.4,324 Z" fill="var(--drm-tree)"/>
-          </g>
-
-          <!-- Iconic Arched Brick Viaduct Bridge -->
-          <g>
-            <!-- Inner arch rim shadow -->
-            <path d="M162,390 A94,80 0 0,1 354,390 L346,390 A88,74 0 0,0 170,390 Z" fill="var(--drm-bridge-arch)"/>
-            <path d="M496,390 A94,80 0 0,1 688,390 L680,390 A88,74 0 0,0 504,390 Z" fill="var(--drm-bridge-arch)"/>
-            <!-- Brick bridge body -->
-            <g clip-path="url(#drm-bridge-clip)">
-              <rect x="0" y="294" width="900" height="96" fill="var(--drm-bridge)"/>
-              <rect x="0" y="294" width="900" height="96" fill="url(#drm-brick-pat)"/>
-              <rect x="0" y="294" width="900" height="3.5" fill="var(--drm-bridge-rim)"/>
+            <!-- Far Right Ridge Sakura -->
+            <g transform="translate(852, 342) scale(1.02)">
+              <rect x="-2.4" y="-21" width="4.8" height="23" rx="2" fill="var(--fuji-trunk)"/>
+              <circle cx="-10" cy="-22" r="10" fill="var(--fuji-sakura-1)"/>
+              <circle cx="10" cy="-21" r="9.5" fill="var(--fuji-sakura-1)"/>
+              <circle cx="0" cy="-30" r="12.5" fill="var(--fuji-sakura-2)"/>
+              <circle cx="-3" cy="-33" r="6.8" fill="var(--fuji-sakura-hi)" opacity="0.88"/>
             </g>
-            <!-- Bridge parapet crenellations -->
-            <path d="M0,290 H900 V294 H0 Z" fill="var(--drm-bridge-rim)"/>
-            <path d="M0,290 H900" stroke="var(--drm-bridge-arch)" stroke-width="2" stroke-dasharray="6 5"/>
           </g>
 
-          <!-- Vintage Double-Arm Bridge Streetlamps with Warm Glowing Halos -->
-          <g>
-            <!-- Lamp 1 -->
-            <circle class="drm-lamp-glow" cx="408" cy="260" r="24" fill="url(#drm-lamp-halo)"/>
-            <rect x="406" y="264" width="4" height="26" rx="1.5" fill="var(--drm-tree)"/>
-            <rect x="404.5" y="282" width="7" height="8" rx="1.5" fill="var(--drm-tree)"/>
-            <path d="M399,264 Q408,257 417,264" fill="none" stroke="var(--drm-tree)" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="399" cy="265" r="2.5" fill="var(--drm-lamp)"/>
-            <circle cx="417" cy="265" r="2.5" fill="var(--drm-lamp)"/>
-
-            <!-- Lamp 2 -->
-            <circle class="drm-lamp-glow" cx="642" cy="260" r="24" fill="url(#drm-lamp-halo)"/>
-            <rect x="640" y="264" width="4" height="26" rx="1.5" fill="var(--drm-tree)"/>
-            <rect x="638.5" y="282" width="7" height="8" rx="1.5" fill="var(--drm-tree)"/>
-            <path d="M633,264 Q642,257 651,264" fill="none" stroke="var(--drm-tree)" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="633" cy="265" r="2.5" fill="var(--drm-lamp)"/>
-            <circle cx="651" cy="265" r="2.5" fill="var(--drm-lamp)"/>
+          <!-- Whimsical Blooming Storybook Cacti -->
+          <g transform="translate(418, 356)">
+            <rect x="-3" y="-20" width="6" height="21" rx="3" fill="var(--fuji-cactus-1)"/>
+            <path d="M-3,-10 H-9 Q-11,-10 -11,-13 V-18" fill="none" stroke="var(--fuji-cactus-2)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M3,-13 H9 Q11,-13 11,-16 V-20" fill="none" stroke="var(--fuji-cactus-2)" stroke-width="3.6" stroke-linecap="round"/>
+            <circle cx="0" cy="-21" r="2.8" fill="var(--fuji-cactus-flower)"/>
+          </g>
+          <g transform="translate(806, 366) scale(0.85)">
+            <rect x="-3" y="-20" width="6" height="21" rx="3" fill="var(--fuji-cactus-1)"/>
+            <path d="M-3,-11 H-8.5 Q-10.5,-11 -10.5,-14 V-18" fill="none" stroke="var(--fuji-cactus-2)" stroke-width="3.8" stroke-linecap="round"/>
+            <path d="M3,-14 H8 Q10,-14 10,-17 V-20" fill="none" stroke="var(--fuji-cactus-2)" stroke-width="3.4" stroke-linecap="round"/>
+            <circle cx="0" cy="-21" r="2.8" fill="var(--fuji-cactus-flower)"/>
           </g>
 
-          <!-- Tiny Red Vintage Car Driving Across the Bridge -->
-          <g class="drm-car-drive">
-            <!-- Soft headlight cone -->
-            <polygon points="35,283 84,274 84,290 35,286" fill="url(#drm-headlight)"/>
-            <!-- Car body -->
-            <rect x="4" y="280" width="32" height="7" rx="3" fill="var(--drm-car)"/>
-            <path d="M10,280 L14,273.5 L26,273.5 L29,280 Z" fill="var(--drm-car)"/>
-            <rect x="14.5" y="275" width="5" height="4" rx="0.8" fill="var(--drm-lamp)" opacity="0.85"/>
-            <rect x="21" y="275" width="4.5" height="4" rx="0.8" fill="var(--drm-lamp)" opacity="0.85"/>
-            <!-- Wheels -->
-            <circle cx="11" cy="287.5" r="3" fill="#1c1917"/>
-            <circle cx="11" cy="287.5" r="1.2" fill="#a8a29e"/>
-            <circle cx="29" cy="287.5" r="3" fill="#1c1917"/>
-            <circle cx="29" cy="287.5" r="1.2" fill="#a8a29e"/>
-            <!-- Headlight -->
-            <circle cx="35.5" cy="283.5" r="1.6" fill="var(--drm-lamp)"/>
-          </g>
-
-          <!-- Scalloped Billowing Foreground Foliage along the Bottom -->
-          <g class="drm-foliage-drift">
-            <path d="M-20,382 Q15,356 48,376 Q82,354 118,374 Q158,348 198,372 Q235,354 272,378 Q312,358 352,378 Q396,358 438,376 Q482,354 524,376 Q568,354 612,374 Q656,348 702,370 Q748,346 792,368 Q838,348 880,368 Q905,356 925,374 L925,425 L-20,425 Z" fill="var(--drm-foliage-1)"/>
-            <path d="M-20,398 Q26,374 72,394 Q120,372 168,392 Q216,372 264,394 Q314,374 364,394 Q414,376 464,394 Q514,374 564,392 Q614,372 664,392 Q714,370 764,390 Q814,368 864,388 Q900,374 925,388 L925,425 L-20,425 Z" fill="var(--drm-foliage-2)"/>
+          <!-- Gentle Falling Snowflakes / Sakura Petals -->
+          <g opacity="0.72">
+            <circle class="drm-twinkle" cx="385" cy="212" r="2" fill="var(--fuji-sakura-hi)"/>
+            <circle class="drm-twinkle drm-twinkle-2" cx="496" cy="252" r="1.8" fill="var(--fuji-snow-1)"/>
+            <circle class="drm-twinkle drm-twinkle-3" cx="614" cy="226" r="2.1" fill="var(--fuji-sakura-hi)"/>
+            <circle class="drm-twinkle" cx="732" cy="268" r="1.7" fill="var(--fuji-snow-1)"/>
+            <circle class="drm-twinkle drm-twinkle-2" cx="826" cy="204" r="1.9" fill="var(--fuji-sakura-hi)"/>
           </g>
         </svg>
         <div class="about-dream-scrim"></div>
@@ -9594,18 +9624,17 @@ footer span{color:var(--gold)}
     cg.style.opacity = '0';
   });
 
-  // Gold aura glow reaction over showcase cards
+  // Accent aura glow reaction over showcase cards
   document.querySelectorAll('.app-showcase-card').forEach(card=>{
     card.addEventListener('mouseenter',()=>{
-      const gold = getComputedStyle(document.documentElement).getPropertyValue('--gold').trim() || '#eac435';
-      cg.style.background = `radial-gradient(circle, rgba(234,196,53,.22) 0%, rgba(234,196,53,.05) 45%, transparent 70%)`;
+      cg.style.background = 'radial-gradient(circle, var(--gold-mid) 0%, var(--gold-dim) 45%, transparent 70%)';
       cg.style.width = '620px';
       cg.style.height = '620px';
       cg.style.marginLeft = '-310px';
       cg.style.marginTop = '-310px';
     });
     card.addEventListener('mouseleave',()=>{
-      cg.style.background = 'radial-gradient(circle,rgba(204,180,59,.08) 0%,rgba(204,180,59,.02) 40%,transparent 70%)';
+      cg.style.background = 'radial-gradient(circle, var(--gold-dim) 0%, transparent 70%)';
       cg.style.width = '500px';
       cg.style.height = '500px';
       cg.style.marginLeft = '-250px';
