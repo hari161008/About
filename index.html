@@ -375,7 +375,13 @@
   --fuji-hut-trim:#e0b86e;
   --fuji-turbine-pole:#dce2ec;
   --fuji-turbine-blade:#f5eedc;
+  --fuji-turbine-stroke:rgba(255,255,255,.28);
   --fuji-turbine-hub:#e89c54;
+  --fuji-blade-accent:#e89c54;
+  --fuji-sakura-1:#c96b8e;
+  --fuji-sakura-2:#e38ba9;
+  --fuji-sakura-hi:#f5b5c8;
+  --fuji-trunk:#3d2a2d;
   --fuji-cactus-1:#2c5944;
   --fuji-cactus-2:#3d7559;
   --fuji-cactus-flower:#ff8a80;
@@ -494,7 +500,7 @@
     --drm-sky-2:#f5c0cb;
     --drm-sky-3:#ffd8c4;
     --drm-scrim:linear-gradient(180deg,rgba(251,249,242,.82) 0%,rgba(251,249,242,.48) 54%,rgba(251,249,242,0) 100%);
-    --drm-sun:#ffe075;
+    --drm-sun:#ff9472;
     --drm-hill-left:#ebd68b;
     --drm-hill-left-hi:#f4e3a4;
     --drm-hill-right:#f29b38;
@@ -538,9 +544,15 @@
     --fuji-hut-wall:#f5ead8;
     --fuji-hut-roof:#d65a3c;
     --fuji-hut-trim:#7d4e2d;
-    --fuji-turbine-pole:#ffffff;
-    --fuji-turbine-blade:#f7f3ea;
-    --fuji-turbine-hub:#e86a3a;
+    --fuji-turbine-pole:#fff6f3;
+    --fuji-turbine-blade:#fffaf7;
+    --fuji-turbine-stroke:#5e445c;
+    --fuji-turbine-hub:#e65c40;
+    --fuji-blade-accent:#eb6a4d;
+    --fuji-sakura-1:#e86f93;
+    --fuji-sakura-2:#f493af;
+    --fuji-sakura-hi:#ffc2d4;
+    --fuji-trunk:#5e3b38;
     --fuji-cactus-1:#4f8f54;
     --fuji-cactus-2:#6eb36b;
     --fuji-cactus-flower:#ff7b6b;
@@ -653,7 +665,7 @@
   --drm-sky-2:#f5c0cb;
   --drm-sky-3:#ffd8c4;
   --drm-scrim:linear-gradient(180deg,rgba(251,249,242,.82) 0%,rgba(251,249,242,.48) 54%,rgba(251,249,242,0) 100%);
-  --drm-sun:#ffe075;
+  --drm-sun:#ff9472;
   --drm-hill-left:#ebd68b;
   --drm-hill-left-hi:#f4e3a4;
   --drm-hill-right:#f29b38;
@@ -697,9 +709,15 @@
   --fuji-hut-wall:#f5ead8;
   --fuji-hut-roof:#d65a3c;
   --fuji-hut-trim:#7d4e2d;
-  --fuji-turbine-pole:#ffffff;
-  --fuji-turbine-blade:#f7f3ea;
-  --fuji-turbine-hub:#e86a3a;
+  --fuji-turbine-pole:#fff6f3;
+  --fuji-turbine-blade:#fffaf7;
+  --fuji-turbine-stroke:#5e445c;
+  --fuji-turbine-hub:#e65c40;
+  --fuji-blade-accent:#eb6a4d;
+  --fuji-sakura-1:#e86f93;
+  --fuji-sakura-2:#f493af;
+  --fuji-sakura-hi:#ffc2d4;
+  --fuji-trunk:#5e3b38;
   --fuji-cactus-1:#4f8f54;
   --fuji-cactus-2:#6eb36b;
   --fuji-cactus-flower:#ff7b6b;
@@ -4401,23 +4419,34 @@ footer span{color:var(--gold)}
 }
 .turbine-tower{
   fill:var(--fuji-turbine-pole);
-  stroke:none;
+  stroke:var(--fuji-turbine-stroke);
+  stroke-width:1.4;
+  stroke-linejoin:round;
 }
 .turbine-base-pad{
   fill:var(--fuji-turbine-hub);
-  stroke:none;
+  stroke:var(--fuji-turbine-stroke);
+  stroke-width:1.1;
 }
 .turbine-nacelle{
   fill:var(--fuji-turbine-pole);
-  stroke:none;
+  stroke:var(--fuji-turbine-stroke);
+  stroke-width:1.3;
 }
 .turbine-hub{
   fill:var(--fuji-turbine-hub);
+  stroke:var(--fuji-turbine-stroke);
+  stroke-width:1.1;
 }
 .turbine-blade{
   fill:var(--fuji-turbine-blade);
+  stroke:var(--fuji-turbine-stroke);
+  stroke-width:1.3;
+  stroke-linejoin:round;
+}
+.turbine-blade-tip{
+  fill:var(--fuji-blade-accent);
   stroke:none;
-  opacity:.95;
 }
 .turbine-rotor{
   transform-box:view-box;
@@ -4435,21 +4464,14 @@ footer span{color:var(--gold)}
   from{transform:rotate(0deg)}
   to{transform:rotate(360deg)}
 }
-:root[data-theme="light"] .turbine-tower{
-  fill:#ffffff;
-  stroke:#9a7400;
-  stroke-width:1.8;
-}
-:root[data-theme="light"] .turbine-nacelle{
-  fill:#eae6dc;
-  stroke:#8a6800;
-}
-:root[data-theme="light"] .turbine-hub{
-  fill:#8a6800;
-}
-:root[data-theme="light"] .turbine-blade{
-  fill:rgba(180,140,0,.3);
-  stroke:#8a6800;
+.fuji-snow-canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  display:block;
+  z-index:8;
 }
 
 
@@ -4476,9 +4498,6 @@ footer span{color:var(--gold)}
   fill:var(--fuji-sky-3) !important;
   stroke:none !important;
 }
-.mtn-layer{
-  will-change:transform;
-}
 .mtn-layer-far{
   fill:url(#fuji-far-mtn-grad);
   stroke:none;
@@ -4490,7 +4509,6 @@ footer span{color:var(--gold)}
 .mtn-fuji-snow{
   fill:url(#fuji-snow-grad);
   stroke:none;
-  will-change:transform;
 }
 .mtn-layer-mid{
   fill:url(#fuji-mid-mtn-grad);
@@ -5793,8 +5811,19 @@ footer span{color:var(--gold)}
     bottom:calc(clamp(280px, 38vh, 380px) * 0.9538 - 14px);
     transform:scale(0.85);
   }
-  .fuji-smoke-right{
+  .fuji-smoke-right,
+  .fuji-smoke-container .s-2,
+  .fuji-smoke-container .s-4,
+  .fuji-smoke-container .s-6,
+  .landscape-campfire.cp-left,
+  .landscape-campfire.cp-right{
     display:none !important;
+  }
+  .mtn-group,
+  .sky-cloud,
+  .fuji-smoke-container,
+  .smoke-puff{
+    will-change:auto;
   }
 
   /* Balanced, breezy clouds with proportional mobile sizing */
@@ -6035,7 +6064,7 @@ footer span{color:var(--gold)}
 </style>
 <script>
 (function(){
-  var featured = ['village', 'kite', 'river'];
+  var featured = ['default', 'village', 'kite', 'river'];
   var prev = null;
   try { prev = sessionStorage.getItem('svhp-last-featured') || localStorage.getItem('svhp-last-featured'); } catch(e) {}
   if(!prev){
@@ -6061,7 +6090,8 @@ footer span{color:var(--gold)}
     sessionStorage.setItem('svhp-last-featured', next);
     localStorage.setItem('svhp-last-featured', next);
   } catch(e) {}
-  document.documentElement.setAttribute('data-bg-scene', next);
+  if(next === 'default') document.documentElement.removeAttribute('data-bg-scene');
+  else document.documentElement.setAttribute('data-bg-scene', next);
   document.documentElement.setAttribute('data-about-offscreen', 'true');
 })();
 </script>
@@ -6222,42 +6252,45 @@ footer span{color:var(--gold)}
   <div class="sky-celestial">
     <div class="sky-sun" id="sky-sun-el">
       <svg class="sun-svg" viewBox="0 0 140 140">
-        <!-- Soft Solid Pastel Halo Rings -->
-        <circle cx="70" cy="70" r="64" fill="#ffb6a3" opacity="0.18"/>
-        <circle cx="70" cy="70" r="50" fill="#ffd28a" opacity="0.24"/>
+        <!-- Soft Solid Pinkish-Peach Outer Aura -->
+        <circle cx="70" cy="70" r="64" fill="#ff8ea3" opacity="0.16"/>
+        <circle cx="70" cy="70" r="50" fill="#ffa177" opacity="0.22"/>
         <g class="sun-rays-spin">
-          <!-- Solid Rounded Storybook Ray Petals -->
-          <path d="M70,8 C73,16 73,21 70,25 C67,21 67,16 70,8 Z" fill="#ffe073" opacity="0.86"/>
-          <path d="M70,132 C73,124 73,119 70,115 C67,119 67,124 70,132 Z" fill="#ffe073" opacity="0.86"/>
-          <path d="M8,70 C16,73 21,73 25,70 C21,67 16,67 8,70 Z" fill="#ffe073" opacity="0.86"/>
-          <path d="M132,70 C124,73 119,73 115,70 C119,67 124,67 132,70 Z" fill="#ffe073" opacity="0.86"/>
-          <path d="M26,26 C34,29 37,33 38,38 C33,37 29,34 26,26 Z" fill="#ffe073" opacity="0.8"/>
-          <path d="M114,114 C106,111 103,107 102,102 C107,103 111,106 114,114 Z" fill="#ffe073" opacity="0.8"/>
-          <path d="M26,114 C29,106 33,103 38,102 C37,107 34,111 26,114 Z" fill="#ffe073" opacity="0.8"/>
-          <path d="M114,26 C111,34 107,37 102,38 C103,33 106,29 114,26 Z" fill="#ffe073" opacity="0.8"/>
-          <!-- Delicate Dotted Halo Orbit -->
-          <circle cx="70" cy="70" r="46" fill="none" stroke="#ffe699" stroke-width="2" stroke-dasharray="4 10" stroke-linecap="round" opacity="0.72"/>
+          <!-- Solid Rounded Pinkish-Orangish Ray Petals -->
+          <path d="M70,8 C73,16 73,21 70,25 C67,21 67,16 70,8 Z" fill="#ff9472" opacity="0.88"/>
+          <path d="M70,132 C73,124 73,119 70,115 C67,119 67,124 70,132 Z" fill="#ff9472" opacity="0.88"/>
+          <path d="M8,70 C16,73 21,73 25,70 C21,67 16,67 8,70 Z" fill="#ff9472" opacity="0.88"/>
+          <path d="M132,70 C124,73 119,73 115,70 C119,67 124,67 132,70 Z" fill="#ff9472" opacity="0.88"/>
+          <path d="M26,26 C34,29 37,33 38,38 C33,37 29,34 26,26 Z" fill="#ffa178" opacity="0.82"/>
+          <path d="M114,114 C106,111 103,107 102,102 C107,103 111,106 114,114 Z" fill="#ffa178" opacity="0.82"/>
+          <path d="M26,114 C29,106 33,103 38,102 C37,107 34,111 26,114 Z" fill="#ffa178" opacity="0.82"/>
+          <path d="M114,26 C111,34 107,37 102,38 C103,33 106,29 114,26 Z" fill="#ffa178" opacity="0.82"/>
+          <!-- Delicate Dotted Orbit -->
+          <circle cx="70" cy="70" r="46" fill="none" stroke="#ffac88" stroke-width="2" stroke-dasharray="4 10" stroke-linecap="round" opacity="0.72"/>
         </g>
-        <!-- Solid Luminous Storybook Sun Core -->
-        <circle cx="70" cy="70" r="34" fill="#ffe175"/>
-        <path d="M50,55 Q62,42 78,46" fill="none" stroke="#fff6cc" stroke-width="2.6" stroke-linecap="round" opacity="0.75"/>
+        <!-- Solid Coral-Pinkish-Orange Setting Sun Sphere -->
+        <circle cx="70" cy="70" r="34" fill="#ff9170"/>
+        <circle cx="66" cy="66" r="27" fill="#ffa77d" opacity="0.45"/>
+        <path d="M50,55 Q62,42 78,46" fill="none" stroke="#ffd8c7" stroke-width="2.6" stroke-linecap="round" opacity="0.78"/>
       </svg>
     </div>
     <div class="sky-moon" id="sky-moon-el">
       <svg class="moon-svg" viewBox="0 0 120 120">
-        <!-- Soft Solid Moonlight Halo Rings (Zero Gradients) -->
-        <circle cx="60" cy="60" r="54" fill="#ffeaa3" opacity="0.09"/>
-        <circle cx="60" cy="60" r="42" fill="#ffeaa3" opacity="0.14"/>
-        <!-- Plump Solid Crescent Moon -->
-        <path d="M66,16 C38,16 16,38 16,64 C16,90 38,112 66,112 C82,112 95,105 104,94 C73,92 51,70 51,44 C51,32 56,21 64,16.5 C64.8,16.1 65.4,16 66,16 Z" fill="#ffeaa3"/>
-        <!-- Solid Storybook Lunar Craters -->
-        <circle cx="34" cy="54" r="4.2" fill="#e6c66a" opacity="0.45"/>
-        <circle cx="42" cy="78" r="3" fill="#e6c66a" opacity="0.38"/>
-        <circle cx="28" cy="70" r="2" fill="#e6c66a" opacity="0.38"/>
-        <!-- Orbiting 4-Point Sparkling Star Gems -->
-        <path d="M92,23 L94,31 L102,33.5 L94,36 L92,44 L90,36 L82,33.5 L90,31 Z" fill="#fff6d1"/>
-        <path d="M106,64 L107.5,70 L113.5,71.5 L107.5,73 L106,79 L104.5,73 L98.5,71.5 L104.5,70 Z" fill="#ffe38f"/>
-        <path d="M22,26 L23.5,31 L28.5,32.5 L23.5,34 L22,39 L20.5,34 L15.5,32.5 L20.5,31 Z" fill="#fff6d1"/>
+        <!-- Subtle Earthshine Nightside Sphere & Clean Crescent Moon (Zero Gradients) -->
+        <circle cx="62" cy="60" r="45" fill="#d9cef5" opacity="0.06"/>
+        <circle cx="62" cy="60" r="38" fill="#8b7eb8" opacity="0.14"/>
+        <!-- Graceful Balanced Crescent Moon Silhouette -->
+        <path d="M74,20 C48,18 24,36 22,62 C20,88 40,108 66,108 C80,108 92,101 99,90 C78,94 58,82 54,62 C50,43 60,26 74,20 Z" fill="#fff5d6"/>
+        <!-- Subtle Crisp Inner Rim Highlight -->
+        <path d="M68,23 C46,24 28,41 27,63 C26,84 42,102 64,104 C49,98 39,82 40,62 C41,42 52,29 68,23 Z" fill="#ffffff" opacity="0.52"/>
+        <!-- Tiny Soft Lunar Craters -->
+        <ellipse cx="36" cy="58" rx="3.4" ry="4.2" transform="rotate(-12 36 58)" fill="#e4cfa0" opacity="0.32"/>
+        <circle cx="43" cy="80" r="2.6" fill="#e4cfa0" opacity="0.28"/>
+        <circle cx="34" cy="73" r="1.6" fill="#e4cfa0" opacity="0.26"/>
+        <!-- Clean Pinpoint Star Gems -->
+        <path d="M90,30 L91.8,36.2 L98,38 L91.8,39.8 L90,46 L88.2,39.8 L82,38 L88.2,36.2 Z" fill="#fff7d6"/>
+        <path d="M102,60 L103.2,64.2 L107.4,65.4 L103.2,66.6 L102,70.8 L100.8,66.6 L96.6,65.4 L100.8,64.2 Z" fill="#ffe699"/>
+        <circle cx="20" cy="30" r="1.8" fill="#fff7d6" opacity="0.85"/>
       </svg>
     </div>
   </div>
@@ -6488,28 +6521,108 @@ footer span{color:var(--gold)}
         <!-- Left Foothill Wind Turbine -->
         <g class="wind-turbine wt-1" transform="translate(310, 412)">
           <rect x="-7" y="0" width="14" height="10" rx="3" class="turbine-base-pad"/>
-          <polygon points="-3.6,2 3.6,2 1.4,-75 -1.4,-75" class="turbine-tower"/>
+          <polygon points="-3.8,2 3.8,2 1.5,-75 -1.5,-75" class="turbine-tower"/>
           <rect x="-4.5" y="-78.5" width="13" height="7" rx="3.5" class="turbine-nacelle"/>
           <g class="turbine-rotor" style="transform-origin: 0px -75px;">
+            <g>
+              <path class="turbine-blade" d="M0,-75 L-2.8,-80 C-2.6,-98 -1.6,-118 0,-123 C1.6,-118 2.6,-98 2.8,-80 Z"/>
+              <path class="turbine-blade-tip" d="M-1.5,-111 C-1,-116 -0.4,-121 0,-123 C0.4,-121 1,-116 1.5,-111 Z"/>
+            </g>
+            <g transform="rotate(120, 0, -75)">
+              <path class="turbine-blade" d="M0,-75 L-2.8,-80 C-2.6,-98 -1.6,-118 0,-123 C1.6,-118 2.6,-98 2.8,-80 Z"/>
+              <path class="turbine-blade-tip" d="M-1.5,-111 C-1,-116 -0.4,-121 0,-123 C0.4,-121 1,-116 1.5,-111 Z"/>
+            </g>
+            <g transform="rotate(240, 0, -75)">
+              <path class="turbine-blade" d="M0,-75 L-2.8,-80 C-2.6,-98 -1.6,-118 0,-123 C1.6,-118 2.6,-98 2.8,-80 Z"/>
+              <path class="turbine-blade-tip" d="M-1.5,-111 C-1,-116 -0.4,-121 0,-123 C0.4,-121 1,-116 1.5,-111 Z"/>
+            </g>
             <circle cx="0" cy="-75" r="5" class="turbine-hub"/>
-            <path class="turbine-blade" d="M0,-75 L-2.6,-80 C-2.4,-98 -1.5,-118 0,-123 C1.5,-118 2.4,-98 2.6,-80 Z"/>
-            <path class="turbine-blade" d="M0,-75 L-2.6,-80 C-2.4,-98 -1.5,-118 0,-123 C1.5,-118 2.4,-98 2.6,-80 Z" transform="rotate(120, 0, -75)"/>
-            <path class="turbine-blade" d="M0,-75 L-2.6,-80 C-2.4,-98 -1.5,-118 0,-123 C1.5,-118 2.4,-98 2.6,-80 Z" transform="rotate(240, 0, -75)"/>
-            <circle cx="0" cy="-75" r="2.2" fill="#ffffff" opacity="0.85"/>
+            <circle cx="0" cy="-75" r="2.1" fill="#ffffff" opacity="0.9"/>
           </g>
         </g>
 
         <!-- Right Foothill Wind Turbine -->
         <g class="wind-turbine wt-2" transform="translate(1120, 398)">
           <rect x="-6.5" y="0" width="13" height="9" rx="3" class="turbine-base-pad"/>
-          <polygon points="-3.4,2 3.4,2 1.3,-70 -1.3,-70" class="turbine-tower"/>
+          <polygon points="-3.6,2 3.6,2 1.4,-70 -1.4,-70" class="turbine-tower"/>
           <rect x="-4" y="-73.5" width="12" height="6.5" rx="3.2" class="turbine-nacelle"/>
           <g class="turbine-rotor" style="transform-origin: 0px -70px;">
+            <g>
+              <path class="turbine-blade" d="M0,-70 L-2.6,-75 C-2.4,-92 -1.4,-110 0,-115 C1.4,-110 2.4,-92 2.6,-75 Z"/>
+              <path class="turbine-blade-tip" d="M-1.4,-104 C-0.9,-109 -0.4,-113 0,-115 C0.4,-113 0.9,-109 1.4,-104 Z"/>
+            </g>
+            <g transform="rotate(120, 0, -70)">
+              <path class="turbine-blade" d="M0,-70 L-2.6,-75 C-2.4,-92 -1.4,-110 0,-115 C1.4,-110 2.4,-92 2.6,-75 Z"/>
+              <path class="turbine-blade-tip" d="M-1.4,-104 C-0.9,-109 -0.4,-113 0,-115 C0.4,-113 0.9,-109 1.4,-104 Z"/>
+            </g>
+            <g transform="rotate(240, 0, -70)">
+              <path class="turbine-blade" d="M0,-70 L-2.6,-75 C-2.4,-92 -1.4,-110 0,-115 C1.4,-110 2.4,-92 2.6,-75 Z"/>
+              <path class="turbine-blade-tip" d="M-1.4,-104 C-0.9,-109 -0.4,-113 0,-115 C0.4,-113 0.9,-109 1.4,-104 Z"/>
+            </g>
             <circle cx="0" cy="-70" r="4.5" class="turbine-hub"/>
-            <path class="turbine-blade" d="M0,-70 L-2.4,-75 C-2.2,-92 -1.3,-110 0,-115 C1.3,-110 2.2,-92 2.4,-75 Z"/>
-            <path class="turbine-blade" d="M0,-70 L-2.4,-75 C-2.2,-92 -1.3,-110 0,-115 C1.3,-110 2.2,-92 2.4,-75 Z" transform="rotate(120, 0, -70)"/>
-            <path class="turbine-blade" d="M0,-70 L-2.4,-75 C-2.2,-92 -1.3,-110 0,-115 C1.3,-110 2.2,-92 2.4,-75 Z" transform="rotate(240, 0, -70)"/>
-            <circle cx="0" cy="-70" r="2" fill="#ffffff" opacity="0.85"/>
+            <circle cx="0" cy="-70" r="1.9" fill="#ffffff" opacity="0.9"/>
+          </g>
+        </g>
+
+        <!-- Pink Sakura Blossom Trees (Visible on Both Desktop & Mobile Hills) -->
+        <g class="sakura-trees-group">
+          <!-- Sakura 1 (Left Meadow, x: 92) -->
+          <g transform="translate(92, 434)">
+            <path d="M-3,12 Q-2,-8 0,-22 M0,-10 Q-10,-18 -14,-24 M0,-12 Q11,-20 14,-25" fill="none" stroke="var(--fuji-trunk)" stroke-width="4.2" stroke-linecap="round"/>
+            <circle cx="-12" cy="-26" r="13" fill="var(--fuji-sakura-1)"/>
+            <circle cx="12" cy="-25" r="12" fill="var(--fuji-sakura-1)"/>
+            <circle cx="0" cy="-35" r="16" fill="var(--fuji-sakura-2)"/>
+            <circle cx="-4" cy="-39" r="9" fill="var(--fuji-sakura-hi)" opacity="0.82"/>
+            <circle cx="9" cy="-32" r="7" fill="var(--fuji-sakura-hi)" opacity="0.7"/>
+          </g>
+          <!-- Sakura 2 (Mid-Left Hill, x: 432) -->
+          <g transform="translate(432, 420)">
+            <path d="M-2.5,12 Q-1,-7 0,-20 M0,-9 Q-9,-16 -12,-21 M0,-11 Q9,-17 12,-22" fill="none" stroke="var(--fuji-trunk)" stroke-width="3.8" stroke-linecap="round"/>
+            <circle cx="-10" cy="-22" r="11" fill="var(--fuji-sakura-1)"/>
+            <circle cx="11" cy="-21" r="10.5" fill="var(--fuji-sakura-1)"/>
+            <circle cx="0" cy="-31" r="14" fill="var(--fuji-sakura-2)"/>
+            <circle cx="-3" cy="-34" r="8" fill="var(--fuji-sakura-hi)" opacity="0.82"/>
+          </g>
+          <!-- Sakura 3 (Near Cottage Left, x: 556 — Visible in Mobile Center!) -->
+          <g transform="translate(556, 398)">
+            <path d="M-3,13 Q-1,-8 0,-23 M0,-10 Q-11,-18 -15,-24 M0,-13 Q10,-20 14,-25" fill="none" stroke="var(--fuji-trunk)" stroke-width="4.2" stroke-linecap="round"/>
+            <circle cx="-13" cy="-25" r="13" fill="var(--fuji-sakura-1)"/>
+            <circle cx="12" cy="-24" r="12" fill="var(--fuji-sakura-1)"/>
+            <circle cx="0" cy="-36" r="16.5" fill="var(--fuji-sakura-2)"/>
+            <circle cx="-4" cy="-40" r="9.5" fill="var(--fuji-sakura-hi)" opacity="0.85"/>
+            <circle cx="10" cy="-31" r="6.5" fill="var(--fuji-sakura-hi)" opacity="0.72"/>
+          </g>
+          <!-- Sakura 4 (Right of Cottage, x: 702 — Visible in Mobile Center!) -->
+          <g transform="translate(702, 405)">
+            <path d="M-2.5,12 Q0,-7 1,-20 M1,-9 Q-8,-16 -11,-21 M1,-11 Q10,-17 12,-22" fill="none" stroke="var(--fuji-trunk)" stroke-width="3.6" stroke-linecap="round"/>
+            <circle cx="-9" cy="-21" r="10.5" fill="var(--fuji-sakura-1)"/>
+            <circle cx="11" cy="-21" r="10" fill="var(--fuji-sakura-1)"/>
+            <circle cx="1" cy="-30" r="13.5" fill="var(--fuji-sakura-2)"/>
+            <circle cx="-2" cy="-33" r="7.5" fill="var(--fuji-sakura-hi)" opacity="0.85"/>
+          </g>
+          <!-- Sakura 5 (Center-Right Valley Slope, x: 960 — Visible in Mobile!) -->
+          <g transform="translate(960, 422)">
+            <path d="M-3,13 Q-1,-8 0,-22 M0,-10 Q-10,-18 -14,-24 M0,-12 Q11,-19 14,-24" fill="none" stroke="var(--fuji-trunk)" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="-12" cy="-25" r="12.5" fill="var(--fuji-sakura-1)"/>
+            <circle cx="12" cy="-24" r="12" fill="var(--fuji-sakura-1)"/>
+            <circle cx="0" cy="-35" r="15.5" fill="var(--fuji-sakura-2)"/>
+            <circle cx="-4" cy="-38" r="9" fill="var(--fuji-sakura-hi)" opacity="0.84"/>
+          </g>
+          <!-- Sakura 6 (Right of Windmill, x: 1192) -->
+          <g transform="translate(1192, 406)">
+            <path d="M-2.5,12 Q-1,-7 0,-20 M0,-9 Q-9,-16 -12,-21 M0,-11 Q9,-17 12,-22" fill="none" stroke="var(--fuji-trunk)" stroke-width="3.8" stroke-linecap="round"/>
+            <circle cx="-10" cy="-22" r="11" fill="var(--fuji-sakura-1)"/>
+            <circle cx="11" cy="-21" r="10.5" fill="var(--fuji-sakura-1)"/>
+            <circle cx="0" cy="-31" r="14" fill="var(--fuji-sakura-2)"/>
+            <circle cx="-3" cy="-34" r="8" fill="var(--fuji-sakura-hi)" opacity="0.82"/>
+          </g>
+          <!-- Sakura 7 (Far-Right Hill, x: 1458) -->
+          <g transform="translate(1458, 416)">
+            <path d="M-3,12 Q-2,-8 0,-22 M0,-10 Q-10,-18 -14,-24 M0,-12 Q11,-20 14,-25" fill="none" stroke="var(--fuji-trunk)" stroke-width="4.2" stroke-linecap="round"/>
+            <circle cx="-12" cy="-26" r="13" fill="var(--fuji-sakura-1)"/>
+            <circle cx="12" cy="-25" r="12" fill="var(--fuji-sakura-1)"/>
+            <circle cx="0" cy="-35" r="16" fill="var(--fuji-sakura-2)"/>
+            <circle cx="-4" cy="-39" r="9" fill="var(--fuji-sakura-hi)" opacity="0.82"/>
           </g>
         </g>
 
@@ -6663,6 +6776,8 @@ footer span{color:var(--gold)}
       </g>
     </svg>
   </div>
+  <!-- Light Ambient Background Snowfall Canvas (Mount Fuji Theme) -->
+  <canvas id="fuji-snow-canvas" class="fuji-snow-canvas"></canvas>
 </div>
 
 <!-- FULL-SITE WHIMSICAL 2D STORYBOOK RAINY VILLAGE BACKDROP (OPTIONAL SCENE THEME) -->
@@ -8085,14 +8200,28 @@ footer span{color:var(--gold)}
           <path d="M448,296 Q675,204 900,292 L900,305 L448,305 Z" fill="var(--drm-hill-mid)"/>
           <path d="M448,296 Q675,204 900,292 L900,298 Q675,212 460,298 Z" fill="var(--drm-hill-mid-hi)" opacity="0.5"/>
 
-          <!-- Cypress trees along hills & valley -->
+          <!-- Cypress & Pink Sakura Blossom Trees along hills & valley -->
           <g class="vil-sway-2">
             <rect x="292" y="284" width="2.8" height="10" fill="var(--drm-trunk)"/>
             <path d="M293.4,262 C299,272 299,285 293.4,286 C288,285 288,272 293.4,262 Z" fill="var(--drm-tree)"/>
+            <g transform="translate(362, 286)">
+              <rect x="-1.5" y="-8" width="3" height="10" fill="var(--fuji-trunk)"/>
+              <circle cx="-6" cy="-10" r="6" fill="var(--fuji-sakura-1)"/>
+              <circle cx="6" cy="-9.5" r="5.5" fill="var(--fuji-sakura-1)"/>
+              <circle cx="0" cy="-15" r="7.5" fill="var(--fuji-sakura-2)"/>
+              <circle cx="-2" cy="-17" r="4" fill="var(--fuji-sakura-hi)" opacity="0.85"/>
+            </g>
             <rect x="442" y="280" width="3" height="14" fill="var(--drm-trunk)"/>
             <path d="M443.5,256 C449.5,267 449.5,281 443.5,282 C437.5,281 437.5,267 443.5,256 Z" fill="var(--drm-tree)"/>
             <rect x="458" y="276" width="3.2" height="18" fill="var(--drm-trunk)"/>
             <path d="M459.6,250 C466,262 466,277 459.6,278 C453,277 453,262 459.6,250 Z" fill="var(--drm-tree-hi)"/>
+            <g transform="translate(558, 285)">
+              <rect x="-1.5" y="-8" width="3" height="10" fill="var(--fuji-trunk)"/>
+              <circle cx="-6" cy="-10" r="6" fill="var(--fuji-sakura-1)"/>
+              <circle cx="6" cy="-9.5" r="5.5" fill="var(--fuji-sakura-1)"/>
+              <circle cx="0" cy="-15" r="7.5" fill="var(--fuji-sakura-2)"/>
+              <circle cx="-2" cy="-17" r="4" fill="var(--fuji-sakura-hi)" opacity="0.85"/>
+            </g>
             <rect x="760" y="282" width="3" height="12" fill="var(--drm-trunk)"/>
             <path d="M761.5,258 C767.5,269 767.5,283 761.5,284 C755.5,283 755.5,269 761.5,258 Z" fill="var(--drm-tree)"/>
           </g>
@@ -10455,7 +10584,7 @@ if(!window.matchMedia('(hover:none)').matches){
   const btn = document.getElementById('scene-toggle');
   if(!btn) return;
   const KEY = 'svhp-bg-scene';
-  const FEATURED_SCENES = ['village', 'kite', 'river'];
+  const FEATURED_SCENES = ['default', 'village', 'kite', 'river'];
   const SCENES = ['village', 'kite', 'river', 'default'];
   const LABELS = {
     default: 'Theme: Mountainscape (Switch to Rainy Village)',
@@ -11422,6 +11551,131 @@ if(!window.matchMedia('(hover:none)').matches){
   const sysMq = window.matchMedia('(prefers-color-scheme: light)');
   if(sysMq.addEventListener) sysMq.addEventListener('change', syncMeteorLoop);
   syncMeteorLoop();
+})();
+
+// ── LIGHT GENTLE BACKGROUND SNOWFALL FOR MOUNT FUJI THEME (LOW-RESOURCE CANVAS) ──
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  const canvas = document.getElementById('fuji-snow-canvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if(!ctx) return;
+
+  let width = 0, height = 0, dpr = 1;
+  let flakes = [];
+  let snowRafId = null;
+  let lastTime = performance.now();
+
+  function isFujiActive(){
+    const sc = document.documentElement.getAttribute('data-bg-scene');
+    return !sc || sc === 'default';
+  }
+  function isLightMode(){
+    const attr = document.documentElement.getAttribute('data-theme');
+    if(attr === 'light') return true;
+    if(attr === 'dark') return false;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+  }
+
+  function makeFlake(randomY){
+    const far = Math.random() < 0.55;
+    return {
+      x: Math.random() * (width || 1200),
+      y: randomY ? Math.random() * (height || 800) : -8 - Math.random() * 24,
+      r: far ? (1.1 + Math.random() * 0.9) : (1.9 + Math.random() * 1.1),
+      vy: far ? (16 + Math.random() * 14) : (26 + Math.random() * 18),
+      vx: -6 + Math.random() * 12,
+      phase: Math.random() * Math.PI * 2,
+      far
+    };
+  }
+
+  function resize(){
+    width = window.innerWidth || 1200;
+    height = window.innerHeight || 800;
+    const isMobile = width <= 760;
+    dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 1.25);
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = isMobile ? 15 : 32;
+    flakes = [];
+    for(let i = 0; i < count; i++) flakes.push(makeFlake(true));
+  }
+  window.addEventListener('resize', resize, { passive: true });
+  resize();
+
+  function snowLoop(now){
+    if(document.hidden || !isFujiActive()){
+      ctx.clearRect(0, 0, width, height);
+      snowRafId = null;
+      return;
+    }
+    const isMobile = width <= 760;
+    const elapsedMs = now - lastTime;
+    if(isMobile && elapsedMs < 34){
+      snowRafId = requestAnimationFrame(snowLoop);
+      return;
+    }
+    const dt = Math.min(elapsedMs / 1000, 0.08);
+    lastTime = now;
+
+    ctx.clearRect(0, 0, width, height);
+    const light = isLightMode();
+
+    // Update positions and draw in 2 batched alpha buckets (far vs near snowflakes)
+    ctx.fillStyle = light ? 'rgba(255,244,248,0.48)' : 'rgba(236,232,255,0.34)';
+    ctx.beginPath();
+    for(let i = 0; i < flakes.length; i++){
+      const f = flakes[i];
+      f.phase += dt * 1.1;
+      f.x += (f.vx + Math.sin(f.phase) * 8) * dt;
+      f.y += f.vy * dt;
+      if(f.y > height + 8){
+        f.y = -8;
+        f.x = Math.random() * width;
+      } else if(f.x < -10) f.x = width + 8;
+      else if(f.x > width + 10) f.x = -8;
+      if(f.far){
+        ctx.moveTo(f.x + f.r, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      }
+    }
+    ctx.fill();
+
+    ctx.fillStyle = light ? 'rgba(255,250,252,0.72)' : 'rgba(255,250,255,0.56)';
+    ctx.beginPath();
+    for(let i = 0; i < flakes.length; i++){
+      const f = flakes[i];
+      if(!f.far){
+        ctx.moveTo(f.x + f.r, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      }
+    }
+    ctx.fill();
+
+    snowRafId = requestAnimationFrame(snowLoop);
+  }
+
+  function syncSnowLoop(){
+    if(!document.hidden && isFujiActive()){
+      if(!snowRafId){
+        lastTime = performance.now();
+        snowRafId = requestAnimationFrame(snowLoop);
+      }
+    } else if(snowRafId){
+      cancelAnimationFrame(snowRafId);
+      snowRafId = null;
+      ctx.clearRect(0, 0, width, height);
+    }
+  }
+
+  document.addEventListener('visibilitychange', syncSnowLoop);
+  new MutationObserver(syncSnowLoop).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-bg-scene']
+  });
+  syncSnowLoop();
 })();
 
 // ── HERO PFP SLIDESHOW (Auto-Discovery of "Profile Picture X.png/.jpg" in Assets) ──
