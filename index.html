@@ -338,16 +338,16 @@
   --fuji-sun-op:0;
   --fuji-moon-op:1;
   --fuji-star-op:1;
-  --fuji-horizon:rgba(240,178,122,.24);
+  --fuji-horizon:rgba(255,134,186,.20);
   --fuji-cloud-1:#343256;
   --fuji-cloud-2:#252443;
-  --fuji-cloud-hi:rgba(255,226,184,.28);
+  --fuji-cloud-hi:rgba(255,208,228,.28);
   --fuji-mtn-far-1:#2a2c4a;
   --fuji-mtn-far-2:#1c1e36;
   --fuji-fuji-1:#3f3d6b;
   --fuji-fuji-2:#252547;
-  --fuji-fuji-hi:rgba(255,226,178,.24);
-  --fuji-snow-1:#f7f0e6;
+  --fuji-fuji-hi:rgba(255,182,214,.24);
+  --fuji-snow-1:#fbf2f7;
   --fuji-snow-2:#d3cae6;
   --fuji-mtn-mid-1:#233344;
   --fuji-mtn-mid-2:#172330;
@@ -2579,13 +2579,13 @@ nav a:hover,nav a.active{
 .banner-wrap{height:195px;overflow:hidden;position:relative;background:var(--s3)}
 .proj-banner{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s var(--ease)}
 .banner-fade{position:absolute;inset:0;background:linear-gradient(to top,var(--sh-75) 0%,transparent 55%)}
-.proj-body{padding:20px 24px 24px;display:flex;flex-direction:column;gap:12px;flex:1;position:relative;z-index:2}
+.proj-body{padding:20px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1;position:relative;z-index:2}
 .proj-head{display:flex;align-items:center;gap:14px}
 .proj-ico{width:50px;height:50px;border-radius:14px;overflow:hidden;flex-shrink:0;background:var(--s3);box-shadow:0 4px 16px var(--sh-5)}
 .proj-ico img{width:100%;height:100%;object-fit:cover;display:block}
-.proj-title{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.2;flex:1}
+.proj-title{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.25;color:var(--text);margin:0;flex:0 0 auto}
 .proj-desc{font-size:13.5px;color:var(--text2);line-height:1.72;flex:1}
-.proj-foot{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:auto}
+.proj-foot{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:auto;padding-top:4px}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 .tag{
   font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;
@@ -5080,7 +5080,7 @@ footer span{color:var(--gold)}
   margin-top:20px;
   padding:48px 0 max(36px,calc(24px + env(safe-area-inset-bottom,0px)));
   border-top:none;
-  background:var(--s1);
+  background:transparent;
   overflow-x:hidden;
   overflow-x:clip;
 }
@@ -5098,7 +5098,7 @@ footer span{color:var(--gold)}
   letter-spacing:-.03em;
 }
 .footer-tagline{
-  font-size:13px;color:var(--text3);max-width:300px;line-height:1.5;
+  font-size:13px;color:var(--text2);max-width:300px;line-height:1.5;
 }
 .footer-links{
   display:flex;gap:8px;flex-wrap:wrap;justify-content:center;
@@ -6425,41 +6425,41 @@ footer span{color:var(--gold)}
 
       <!-- FAR MOUNTAIN LAYER GROUP (Storybook Painted Peaks, Grand & Little Mount Fuji, Mist & Snowcaps) -->
       <g class="mtn-group mtn-group-far">
-        <!-- Mountain base silhouette occluding sky & falling stars behind mountains -->
-        <path class="mtn-layer mtn-layer-far mtn-silhouette-base" d="M-120,550 L-120,380 L-40,290 L60,340 L160,220 L270,310 L380,210 L510,320 L640,260 Q760,265 870,160 Q940,90 980,24 L1005,34 L1030,22 L1055,30 L1080,26 Q1120,90 1190,160 Q1300,265 1370,330 Q1450,250 1510,160 Q1545,110 1562,92 L1574,96 L1586,92 Q1603,110 1638,160 Q1698,250 1760,330 L1760,550 Z"/>
+        <!-- Mountain base silhouette matching exact curved ridge contours (zero protruding corners) -->
+        <path class="mtn-layer mtn-layer-far mtn-silhouette-base" d="M-120,550 L-120,380 Q-75,316 -40,292 Q12,316 64,340 Q114,262 160,224 Q214,264 272,308 Q330,254 380,214 Q444,268 514,318 Q582,282 642,262 Q695,280 738,295 Q805,232 872,162 Q940,94 980,26 Q1030,36 1080,26 Q1120,94 1188,162 Q1298,268 1372,330 Q1452,250 1510,160 Q1542,114 1560,94 Q1574,99 1588,94 Q1606,114 1638,160 Q1696,250 1760,330 L1760,550 Z"/>
 
         <!-- Distant Alpine Ridge Silhouette -->
-        <path class="mtn-layer mtn-layer-far" d="M-120,550 L-120,380 Q-75,315 -40,290 Q10,312 60,340 Q115,270 160,220 Q218,268 270,310 Q328,255 380,210 Q445,270 510,320 Q580,285 640,260 Q720,275 820,330 L820,550 Z"/>
+        <path class="mtn-layer mtn-layer-far" d="M-120,550 L-120,380 Q-75,316 -40,292 Q12,316 64,340 Q114,262 160,224 Q214,264 272,308 Q330,254 380,214 Q444,268 514,318 Q582,282 642,262 Q720,276 820,330 L820,550 Z"/>
 
         <!-- Grand Central Mount Fuji & Right Companion Fuji -->
-        <path class="mtn-layer mtn-fuji-body" d="M620,360 Q760,265 870,160 Q940,90 980,24 L1005,34 L1030,22 L1055,30 L1080,26 Q1120,90 1190,160 Q1300,265 1370,330 Q1450,250 1510,160 Q1545,110 1562,92 L1574,96 L1586,92 Q1603,110 1638,160 Q1698,250 1760,330 L1760,550 L620,550 Z"/>
+        <path class="mtn-layer mtn-fuji-body" d="M615,365 Q762,268 872,162 Q940,94 980,26 Q1030,36 1080,26 Q1120,94 1188,162 Q1298,268 1372,330 Q1452,250 1510,160 Q1542,114 1560,94 Q1574,99 1588,94 Q1606,114 1638,160 Q1696,250 1760,330 L1760,550 L615,550 Z"/>
         <!-- Soft Lit Left-Slope Highlight on Grand Fuji & Right Fuji -->
-        <path d="M655,342 Q768,262 872,162 Q942,92 980,24 L1018,32 Q955,148 840,295 Z" fill="var(--fuji-fuji-hi)"/>
-        <path d="M1380,322 Q1454,248 1510,160 Q1545,110 1562,92 L1574,96 Q1534,190 1475,295 Z" fill="var(--fuji-fuji-hi)" opacity="0.72"/>
+        <path d="M655,342 Q768,262 872,162 Q942,94 980,26 Q994,30 1006,33 Q950,152 835,298 Z" fill="var(--fuji-fuji-hi)"/>
+        <path d="M1382,324 Q1454,248 1510,160 Q1542,114 1560,94 Q1566,97 1572,98 Q1534,192 1472,298 Z" fill="var(--fuji-fuji-hi)" opacity="0.72"/>
 
-        <!-- Mount Fuji Iconic Fluted Snowcaps (Grand Central Fuji + Right Small Fuji) -->
-        <path class="mtn-layer mtn-fuji-snow" d="M890,140 Q940,85 980,24 L1005,34 L1030,22 L1055,30 L1080,26 Q1120,85 1170,140 Q1162,158 1155,175 Q1144,158 1135,145 Q1127,168 1120,190 Q1110,168 1100,150 Q1090,172 1080,195 Q1070,174 1060,155 Q1050,178 1040,200 Q1030,174 1020,150 Q1010,170 1000,190 Q990,167 980,145 Q970,162 960,180 Q950,162 940,145 Q930,160 920,175 Q912,160 905,145 Z M1510,160 Q1545,110 1562,92 L1574,96 L1586,92 Q1603,110 1638,160 Q1632,168 1626,176 Q1620,167 1614,158 Q1608,168 1602,178 Q1596,168 1590,158 Q1584,169 1578,180 Q1572,169 1566,158 Q1560,168 1554,178 Q1548,168 1542,158 Q1536,166 1530,174 Q1524,166 1518,158 Z"/>
+        <!-- Mount Fuji Iconic Fluted Snowcaps (Curved Caldera Saddle + Organic Snow Flutes) -->
+        <path class="mtn-layer mtn-fuji-snow" d="M890,142 Q942,88 980,26 Q1030,36 1080,26 Q1118,88 1170,142 Q1162,158 1154,174 Q1144,158 1135,146 Q1127,168 1120,188 Q1110,168 1100,150 Q1090,172 1080,192 Q1070,172 1060,155 Q1050,176 1040,196 Q1030,172 1020,150 Q1010,168 1000,188 Q990,166 980,146 Q970,162 960,178 Q950,162 940,146 Q930,160 920,174 Q912,160 905,146 Z M1510,160 Q1542,114 1560,94 Q1574,99 1588,94 Q1606,114 1638,160 Q1632,168 1626,175 Q1620,167 1614,158 Q1608,168 1602,177 Q1596,168 1590,158 Q1584,168 1578,178 Q1572,168 1566,158 Q1560,168 1554,177 Q1548,168 1542,158 Q1536,166 1530,174 Q1524,166 1518,158 Z"/>
 
-        <!-- Subtle Painterly Ridge Highlights -->
-        <path class="mtn-crest-line" d="M160,220 Q176,265 190,310 M380,210 Q396,260 410,310"/>
-        <path class="mtn-crest-line" d="M1030,22 Q1025,120 1000,280"/>
-        <path class="mtn-crest-line" d="M980,24 Q930,120 840,290"/>
-        <path class="mtn-crest-line" d="M1574,96 Q1572,160 1564,260"/>
+        <!-- Graceful Volcanic Flank & Ridge Curves (Zero Snowcap Bisectors) -->
+        <path class="mtn-crest-line" d="M160,224 Q176,262 198,302 M380,214 Q396,256 418,298"/>
+        <path class="mtn-crest-line" d="M884,150 Q818,220 732,296" opacity="0.52"/>
+        <path class="mtn-crest-line" d="M1174,150 Q1238,218 1316,288" opacity="0.34"/>
+        <path class="mtn-crest-line" d="M1508,164 Q1468,222 1420,278" opacity="0.45"/>
 
         <!-- Soft Horizon Valley Mist Ribbon -->
         <rect x="-120" y="245" width="1880" height="95" fill="url(#fuji-valley-mist)"/>
       </g>
 
-      <!-- MID MOUNTAIN LAYER GROUP (Painterly Rolling Hills & Whispering Pines) -->
+      <!-- MID MOUNTAIN LAYER GROUP (Smoothly Contoured Rolling Hills & Pine Ridge) -->
       <g class="mtn-group mtn-group-mid">
-        <path class="mtn-layer mtn-layer-mid" d="M-120,550 L-120,440 Q-20,385 60,340 Q108,280 140,260 Q188,308 240,350 Q320,270 380,224 Q438,280 500,334 Q575,286 640,270 Q708,314 760,356 Q832,276 890,234 Q952,294 1010,344 Q1082,286 1140,262 Q1204,310 1260,352 Q1324,274 1380,234 Q1438,288 1490,336 Q1554,278 1610,244 Q1664,296 1710,344 L1760,320 L1760,550 Z"/>
-        <path class="mtn-crest-line mtn-crest-sub" d="M140,260 Q162,312 180,360 M380,224 Q402,278 420,330 M890,234 Q912,288 930,340 M1380,234 Q1402,288 1420,340"/>
-        <!-- Storybook Mid-Ridge Pine Trees -->
+        <path class="mtn-layer mtn-layer-mid" d="M-120,550 L-120,440 Q-20,385 60,340 C102,294 126,264 146,264 C168,264 202,312 246,348 C306,294 352,228 380,228 C408,228 452,292 504,334 C560,296 608,272 642,272 C682,272 722,324 764,354 C818,302 862,238 892,238 C924,238 968,304 1014,344 C1066,298 1108,264 1142,264 C1180,264 1222,318 1262,350 C1314,296 1352,238 1380,238 C1410,238 1450,298 1492,336 C1542,292 1580,248 1612,248 C1642,248 1678,302 1712,344 L1760,320 L1760,550 Z"/>
+        <path class="mtn-crest-line mtn-crest-sub" d="M146,264 Q166,306 184,348 M380,228 Q402,276 420,326 M892,238 Q914,284 932,334 M1380,238 Q1402,284 1420,334"/>
+        <!-- Storybook Mid-Ridge Pine Trees Nestled on Hills -->
         <g fill="var(--fuji-pine)" opacity="0.82">
-          <path d="M268,342 L276,320 L284,342 Z M265,352 L276,326 L287,352 Z"/>
-          <path d="M518,328 L525,308 L532,328 Z M515,337 L525,314 L535,337 Z"/>
-          <path d="M1018,334 L1026,312 L1034,334 Z M1014,344 L1026,318 L1038,344 Z"/>
-          <path d="M1268,340 L1275,320 L1282,340 Z M1265,349 L1275,326 L1285,349 Z"/>
+          <path d="M268,348 L276,326 L284,348 Z M265,358 L276,332 L287,358 Z"/>
+          <path d="M518,334 L525,314 L532,334 Z M515,343 L525,320 L535,343 Z"/>
+          <path d="M1018,342 L1026,320 L1034,342 Z M1014,352 L1026,326 L1038,352 Z"/>
+          <path d="M1268,346 L1275,326 L1282,346 Z M1265,355 L1275,332 L1285,355 Z"/>
         </g>
         <rect x="-120" y="340" width="1880" height="70" fill="url(#fuji-valley-mist)" opacity="0.72"/>
       </g>
@@ -6469,15 +6469,6 @@ footer span{color:var(--gold)}
         <path class="mtn-layer mtn-layer-fore" d="M-120,550 L-120,470 Q140,370 380,430 Q620,360 880,440 Q1120,360 1380,430 Q1580,370 1760,450 L1760,550 Z"/>
         <!-- Soft Meadow Crest Highlight -->
         <path d="M-120,470 Q140,370 380,430 Q620,360 880,440 Q1120,360 1380,430 Q1580,370 1760,450 L1760,457 Q1580,378 1380,437 Q1120,368 880,447 Q620,368 380,437 Q140,378 -120,476 Z" fill="var(--fuji-fore-hi)" opacity="0.45"/>
-
-        <!-- Soft Storybook Meadow Shrubs -->
-        <g fill="var(--fuji-pine)" opacity="0.72">
-          <circle cx="95" cy="436" r="14"/><circle cx="110" cy="439" r="11"/><circle cx="82" cy="442" r="10"/>
-          <circle cx="578" cy="396" r="13"/><circle cx="592" cy="398" r="10"/>
-          <circle cx="688" cy="402" r="14"/><circle cx="704" cy="406" r="10"/>
-          <circle cx="1055" cy="410" r="12"/><circle cx="1070" cy="414" r="9"/>
-          <circle cx="1430" cy="412" r="15"/><circle cx="1448" cy="416" r="11"/>
-        </g>
 
         <!-- Left Foothill Wind Turbine -->
         <g class="wind-turbine wt-1" transform="translate(310, 412)">
@@ -6525,65 +6516,72 @@ footer span{color:var(--gold)}
           </g>
         </g>
 
-        <!-- Pink Sakura Blossom Trees (Visible on Both Desktop & Mobile Hills) -->
+        <!-- Large Lush Pink Sakura Blossom Trees with Grounded Shadows -->
         <g class="sakura-trees-group">
           <!-- Sakura 1 (Left Meadow, x: 92) -->
-          <g transform="translate(92, 434)">
-            <path d="M-3,12 Q-2,-8 0,-22 M0,-10 Q-10,-18 -14,-24 M0,-12 Q11,-20 14,-25" fill="none" stroke="var(--fuji-trunk)" stroke-width="4.2" stroke-linecap="round"/>
-            <circle cx="-12" cy="-26" r="13" fill="var(--fuji-sakura-1)"/>
-            <circle cx="12" cy="-25" r="12" fill="var(--fuji-sakura-1)"/>
-            <circle cx="0" cy="-35" r="16" fill="var(--fuji-sakura-2)"/>
-            <circle cx="-4" cy="-39" r="9" fill="var(--fuji-sakura-hi)" opacity="0.82"/>
-            <circle cx="9" cy="-32" r="7" fill="var(--fuji-sakura-hi)" opacity="0.7"/>
+          <g transform="translate(92, 444) scale(1.48)">
+            <ellipse cx="0" cy="1.5" rx="16" ry="3.8" fill="rgba(0,0,0,0.16)"/>
+            <path d="M-2.5,1 Q-1.5,-16 0,-28 M0,-14 Q-10,-22 -14,-28 M0,-16 Q11,-23 14,-28" fill="none" stroke="var(--fuji-trunk)" stroke-width="4.4" stroke-linecap="round"/>
+            <circle cx="-13" cy="-30" r="13.5" fill="var(--fuji-sakura-1)"/>
+            <circle cx="13" cy="-29" r="12.5" fill="var(--fuji-sakura-1)"/>
+            <circle cx="0" cy="-40" r="17" fill="var(--fuji-sakura-2)"/>
+            <circle cx="-4" cy="-44" r="9.5" fill="var(--fuji-sakura-hi)" opacity="0.84"/>
+            <circle cx="9" cy="-36" r="7" fill="var(--fuji-sakura-hi)" opacity="0.72"/>
           </g>
           <!-- Sakura 2 (Mid-Left Hill, x: 432) -->
-          <g transform="translate(432, 420)">
-            <path d="M-2.5,12 Q-1,-7 0,-20 M0,-9 Q-9,-16 -12,-21 M0,-11 Q9,-17 12,-22" fill="none" stroke="var(--fuji-trunk)" stroke-width="3.8" stroke-linecap="round"/>
-            <circle cx="-10" cy="-22" r="11" fill="var(--fuji-sakura-1)"/>
-            <circle cx="11" cy="-21" r="10.5" fill="var(--fuji-sakura-1)"/>
-            <circle cx="0" cy="-31" r="14" fill="var(--fuji-sakura-2)"/>
-            <circle cx="-3" cy="-34" r="8" fill="var(--fuji-sakura-hi)" opacity="0.82"/>
+          <g transform="translate(432, 438) scale(1.4)">
+            <ellipse cx="0" cy="1.5" rx="15" ry="3.6" fill="rgba(0,0,0,0.16)"/>
+            <path d="M-2.2,1 Q-1,-14 0,-26 M0,-13 Q-9,-20 -12,-25 M0,-15 Q9,-21 12,-26" fill="none" stroke="var(--fuji-trunk)" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="-11" cy="-27" r="12" fill="var(--fuji-sakura-1)"/>
+            <circle cx="12" cy="-26" r="11.5" fill="var(--fuji-sakura-1)"/>
+            <circle cx="0" cy="-36" r="15" fill="var(--fuji-sakura-2)"/>
+            <circle cx="-3" cy="-40" r="8.5" fill="var(--fuji-sakura-hi)" opacity="0.84"/>
           </g>
-          <!-- Sakura 3 (Near Cottage Left, x: 556 — Visible in Mobile Center!) -->
-          <g transform="translate(556, 398)">
-            <path d="M-3,13 Q-1,-8 0,-23 M0,-10 Q-11,-18 -15,-24 M0,-13 Q10,-20 14,-25" fill="none" stroke="var(--fuji-trunk)" stroke-width="4.2" stroke-linecap="round"/>
-            <circle cx="-13" cy="-25" r="13" fill="var(--fuji-sakura-1)"/>
-            <circle cx="12" cy="-24" r="12" fill="var(--fuji-sakura-1)"/>
-            <circle cx="0" cy="-36" r="16.5" fill="var(--fuji-sakura-2)"/>
-            <circle cx="-4" cy="-40" r="9.5" fill="var(--fuji-sakura-hi)" opacity="0.85"/>
-            <circle cx="10" cy="-31" r="6.5" fill="var(--fuji-sakura-hi)" opacity="0.72"/>
+          <!-- Sakura 3 (Near Cottage Left, x: 556) -->
+          <g transform="translate(556, 422) scale(1.52)">
+            <ellipse cx="0" cy="1.5" rx="16.5" ry="3.8" fill="rgba(0,0,0,0.16)"/>
+            <path d="M-2.5,1 Q-1,-15 0,-29 M0,-15 Q-11,-23 -15,-29 M0,-17 Q10,-24 14,-29" fill="none" stroke="var(--fuji-trunk)" stroke-width="4.4" stroke-linecap="round"/>
+            <circle cx="-14" cy="-31" r="13.5" fill="var(--fuji-sakura-1)"/>
+            <circle cx="13" cy="-30" r="12.5" fill="var(--fuji-sakura-1)"/>
+            <circle cx="0" cy="-41" r="17.5" fill="var(--fuji-sakura-2)"/>
+            <circle cx="-4" cy="-45" r="10" fill="var(--fuji-sakura-hi)" opacity="0.86"/>
+            <circle cx="10" cy="-36" r="7" fill="var(--fuji-sakura-hi)" opacity="0.72"/>
           </g>
-          <!-- Sakura 4 (Right of Cottage, x: 702 — Visible in Mobile Center!) -->
-          <g transform="translate(702, 405)">
-            <path d="M-2.5,12 Q0,-7 1,-20 M1,-9 Q-8,-16 -11,-21 M1,-11 Q10,-17 12,-22" fill="none" stroke="var(--fuji-trunk)" stroke-width="3.6" stroke-linecap="round"/>
-            <circle cx="-9" cy="-21" r="10.5" fill="var(--fuji-sakura-1)"/>
-            <circle cx="11" cy="-21" r="10" fill="var(--fuji-sakura-1)"/>
-            <circle cx="1" cy="-30" r="13.5" fill="var(--fuji-sakura-2)"/>
-            <circle cx="-2" cy="-33" r="7.5" fill="var(--fuji-sakura-hi)" opacity="0.85"/>
+          <!-- Sakura 4 (Right of Cottage, x: 702) -->
+          <g transform="translate(702, 426) scale(1.42)">
+            <ellipse cx="0" cy="1.5" rx="15" ry="3.6" fill="rgba(0,0,0,0.16)"/>
+            <path d="M-2.2,1 Q0,-14 1,-26 M1,-13 Q-8,-20 -11,-25 M1,-15 Q10,-21 12,-26" fill="none" stroke="var(--fuji-trunk)" stroke-width="3.8" stroke-linecap="round"/>
+            <circle cx="-10" cy="-27" r="11.5" fill="var(--fuji-sakura-1)"/>
+            <circle cx="11" cy="-26" r="11" fill="var(--fuji-sakura-1)"/>
+            <circle cx="1" cy="-36" r="14.5" fill="var(--fuji-sakura-2)"/>
+            <circle cx="-2" cy="-39" r="8" fill="var(--fuji-sakura-hi)" opacity="0.85"/>
           </g>
-          <!-- Sakura 5 (Center-Right Valley Slope, x: 960 — Visible in Mobile!) -->
-          <g transform="translate(960, 422)">
-            <path d="M-3,13 Q-1,-8 0,-22 M0,-10 Q-10,-18 -14,-24 M0,-12 Q11,-19 14,-24" fill="none" stroke="var(--fuji-trunk)" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="-12" cy="-25" r="12.5" fill="var(--fuji-sakura-1)"/>
-            <circle cx="12" cy="-24" r="12" fill="var(--fuji-sakura-1)"/>
-            <circle cx="0" cy="-35" r="15.5" fill="var(--fuji-sakura-2)"/>
-            <circle cx="-4" cy="-38" r="9" fill="var(--fuji-sakura-hi)" opacity="0.84"/>
+          <!-- Sakura 5 (Center-Right Valley Slope, x: 960) -->
+          <g transform="translate(960, 442) scale(1.48)">
+            <ellipse cx="0" cy="1.5" rx="16" ry="3.8" fill="rgba(0,0,0,0.16)"/>
+            <path d="M-2.5,1 Q-1,-15 0,-28 M0,-14 Q-10,-22 -14,-28 M0,-16 Q11,-23 14,-28" fill="none" stroke="var(--fuji-trunk)" stroke-width="4.2" stroke-linecap="round"/>
+            <circle cx="-13" cy="-30" r="13" fill="var(--fuji-sakura-1)"/>
+            <circle cx="13" cy="-29" r="12.5" fill="var(--fuji-sakura-1)"/>
+            <circle cx="0" cy="-40" r="16.5" fill="var(--fuji-sakura-2)"/>
+            <circle cx="-4" cy="-43" r="9.5" fill="var(--fuji-sakura-hi)" opacity="0.85"/>
           </g>
           <!-- Sakura 6 (Right of Windmill, x: 1192) -->
-          <g transform="translate(1192, 406)">
-            <path d="M-2.5,12 Q-1,-7 0,-20 M0,-9 Q-9,-16 -12,-21 M0,-11 Q9,-17 12,-22" fill="none" stroke="var(--fuji-trunk)" stroke-width="3.8" stroke-linecap="round"/>
-            <circle cx="-10" cy="-22" r="11" fill="var(--fuji-sakura-1)"/>
-            <circle cx="11" cy="-21" r="10.5" fill="var(--fuji-sakura-1)"/>
-            <circle cx="0" cy="-31" r="14" fill="var(--fuji-sakura-2)"/>
-            <circle cx="-3" cy="-34" r="8" fill="var(--fuji-sakura-hi)" opacity="0.82"/>
+          <g transform="translate(1192, 424) scale(1.44)">
+            <ellipse cx="0" cy="1.5" rx="15" ry="3.6" fill="rgba(0,0,0,0.16)"/>
+            <path d="M-2.2,1 Q-1,-14 0,-26 M0,-13 Q-9,-20 -12,-25 M0,-15 Q9,-21 12,-26" fill="none" stroke="var(--fuji-trunk)" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="-11" cy="-27" r="12" fill="var(--fuji-sakura-1)"/>
+            <circle cx="12" cy="-26" r="11.5" fill="var(--fuji-sakura-1)"/>
+            <circle cx="0" cy="-36" r="15" fill="var(--fuji-sakura-2)"/>
+            <circle cx="-3" cy="-40" r="8.5" fill="var(--fuji-sakura-hi)" opacity="0.84"/>
           </g>
           <!-- Sakura 7 (Far-Right Hill, x: 1458) -->
-          <g transform="translate(1458, 416)">
-            <path d="M-3,12 Q-2,-8 0,-22 M0,-10 Q-10,-18 -14,-24 M0,-12 Q11,-20 14,-25" fill="none" stroke="var(--fuji-trunk)" stroke-width="4.2" stroke-linecap="round"/>
-            <circle cx="-12" cy="-26" r="13" fill="var(--fuji-sakura-1)"/>
-            <circle cx="12" cy="-25" r="12" fill="var(--fuji-sakura-1)"/>
-            <circle cx="0" cy="-35" r="16" fill="var(--fuji-sakura-2)"/>
-            <circle cx="-4" cy="-39" r="9" fill="var(--fuji-sakura-hi)" opacity="0.82"/>
+          <g transform="translate(1458, 438) scale(1.5)">
+            <ellipse cx="0" cy="1.5" rx="16" ry="3.8" fill="rgba(0,0,0,0.16)"/>
+            <path d="M-2.5,1 Q-1.5,-16 0,-28 M0,-14 Q-10,-22 -14,-28 M0,-16 Q11,-23 14,-28" fill="none" stroke="var(--fuji-trunk)" stroke-width="4.4" stroke-linecap="round"/>
+            <circle cx="-13" cy="-30" r="13.5" fill="var(--fuji-sakura-1)"/>
+            <circle cx="13" cy="-29" r="12.5" fill="var(--fuji-sakura-1)"/>
+            <circle cx="0" cy="-40" r="17" fill="var(--fuji-sakura-2)"/>
+            <circle cx="-4" cy="-44" r="9.5" fill="var(--fuji-sakura-hi)" opacity="0.84"/>
           </g>
         </g>
 
@@ -6714,12 +6712,44 @@ footer span{color:var(--gold)}
           <path class="plains-cactus" d="M490,450 L500,450 Q505,450 505,444 L505,428 Q505,423 509,423 Q513,423 513,428 L513,442 Q513,458 500,458 L490,458 Z"/>
           <circle cx="471" cy="416" r="2.4" class="plains-cactus-flower"/>
 
-          <!-- Cactus 3: Prickly Pear Cluster (x: 780) -->
-          <ellipse class="plains-cactus" cx="780" cy="465" rx="10" ry="14" transform="rotate(-15 780 465)"/>
-          <ellipse class="plains-cactus-hi" cx="792" cy="455" rx="9" ry="12" transform="rotate(20 792 455)"/>
-          <ellipse class="plains-cactus" cx="774" cy="452" rx="7" ry="10" transform="rotate(-30 774 452)"/>
-          <circle cx="770" cy="442" r="2.8" class="plains-cactus-flower"/>
-          <circle cx="796" cy="443" r="2.4" class="plains-cactus-flower"/>
+          <!-- Cactus 3: Whimsical Storybook Center Saguaro & Blooming Barrel Cluster (x: 780) -->
+          <g transform="translate(780, 466)">
+            <ellipse cx="4" cy="2" rx="21" ry="4.6" fill="rgba(0,0,0,0.16)"/>
+            <!-- Small Companion Blooming Barrel Cactus -->
+            <ellipse class="plains-cactus" cx="18" cy="-7" rx="8" ry="9.5"/>
+            <ellipse class="plains-cactus-hi" cx="16.5" cy="-8" rx="4.5" ry="7.5"/>
+            <!-- Main Plump Saguaro Column -->
+            <rect class="plains-cactus" x="-6.5" y="-66" width="13" height="68" rx="6.5"/>
+            <rect class="plains-cactus-hi" x="-4.5" y="-62" width="4.5" height="60" rx="2.2"/>
+            <!-- Sweeping Curved Left & Right Arms -->
+            <path class="plains-cactus" d="M-6,-28 H-16 Q-22,-28 -22,-35 V-50 Q-22,-55 -17,-55 Q-12,-55 -12,-50 V-38 H-6 Z"/>
+            <path class="plains-cactus-hi" d="M-19.5,-36 V-50 Q-19.5,-53 -17,-53 Q-15.5,-53 -15.5,-50 V-36 Z"/>
+            <path class="plains-cactus" d="M6.5,-36 H16 Q22,-36 22,-43 V-58 Q22,-63 17,-63 Q12,-63 12,-58 V-46 H6.5 Z"/>
+            <path class="plains-cactus-hi" d="M14.5,-44 V-58 Q14.5,-61 17,-61 Q18.5,-61 18.5,-58 V-44 Z"/>
+            <!-- Subtle Crisp Rib / Spine Marks -->
+            <line x1="0" y1="-56" x2="0" y2="-10" class="cactus-spine" opacity="0.55"/>
+            <circle cx="-17" cy="-50" r="1" fill="rgba(255,255,255,0.45)"/>
+            <circle cx="17" cy="-57" r="1" fill="rgba(255,255,255,0.45)"/>
+            <!-- Layered Coral-Pink Desert Blooms -->
+            <g transform="translate(0, -68)">
+              <circle cx="-3" cy="0" r="2.6" class="plains-cactus-flower"/>
+              <circle cx="3" cy="0" r="2.6" class="plains-cactus-flower"/>
+              <circle cx="0" cy="-2.6" r="2.6" class="plains-cactus-flower"/>
+              <circle cx="0" cy="0" r="1.5" fill="#ffe082"/>
+            </g>
+            <g transform="translate(17, -64.5) scale(0.8)">
+              <circle cx="-2.8" cy="0" r="2.4" class="plains-cactus-flower"/>
+              <circle cx="2.8" cy="0" r="2.4" class="plains-cactus-flower"/>
+              <circle cx="0" cy="-2.4" r="2.4" class="plains-cactus-flower"/>
+              <circle cx="0" cy="0" r="1.4" fill="#ffe082"/>
+            </g>
+            <g transform="translate(18, -17.5) scale(0.76)">
+              <circle cx="-2.8" cy="0" r="2.4" class="plains-cactus-flower"/>
+              <circle cx="2.8" cy="0" r="2.4" class="plains-cactus-flower"/>
+              <circle cx="0" cy="-2.4" r="2.4" class="plains-cactus-flower"/>
+              <circle cx="0" cy="0" r="1.4" fill="#ffe082"/>
+            </g>
+          </g>
 
           <!-- Cactus 4: Right Plain (x: 1240) -->
           <path class="plains-cactus" d="M1242,475 L1242,390 Q1242,383 1247,383 Q1252,383 1252,390 L1252,475 Z"/>
@@ -7965,13 +7995,13 @@ footer span{color:var(--gold)}
   </div>
   <div class="showcase-grid">
 
-    <!-- 1. Ever Dialer SMS -->
+    <!-- 1. Ever Dialer And SMS -->
     <a class="app-showcase-card rv-left d1 scroll-fx" href="https://hariprabhu.com/Ever-Dialer" target="_blank" rel="noopener noreferrer">
       <div class="app-sc-header">
         <div class="app-sc-title-group">
-          <img class="app-sc-icon" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Assets/Banner%20and%20Icon/Ever%20Dialer%20icon.png" alt="Ever Dialer SMS" loading="lazy" decoding="async"/>
+          <img class="app-sc-icon" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Assets/Banner%20and%20Icon/Ever%20Dialer%20icon.png" alt="Ever Dialer And SMS" loading="lazy" decoding="async"/>
           <div>
-            <div class="app-sc-name">Ever Dialer SMS</div>
+            <div class="app-sc-name">Ever Dialer And SMS</div>
             <div class="app-sc-subtitle">Open-Source Google Dialer &amp; SMS Replacement</div>
           </div>
         </div>
@@ -7980,11 +8010,11 @@ footer span{color:var(--gold)}
         </div>
       </div>
       <div class="ss-scroll-strip" title="Drag or scroll to view screenshots">
-        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Screenshots/1.png" alt="Ever Dialer SMS Screenshot 1" loading="lazy" decoding="async"/>
-        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Screenshots/2.png" alt="Ever Dialer SMS Screenshot 2" loading="lazy" decoding="async"/>
-        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Screenshots/3.png" alt="Ever Dialer SMS Screenshot 3" loading="lazy" decoding="async"/>
-        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Screenshots/4.png" alt="Ever Dialer SMS Screenshot 4" loading="lazy" decoding="async"/>
-        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Screenshots/5.png" alt="Ever Dialer SMS Screenshot 5" loading="lazy" decoding="async"/>
+        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Screenshots/1.png" alt="Ever Dialer And SMS Screenshot 1" loading="lazy" decoding="async"/>
+        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Screenshots/2.png" alt="Ever Dialer And SMS Screenshot 2" loading="lazy" decoding="async"/>
+        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Screenshots/3.png" alt="Ever Dialer And SMS Screenshot 3" loading="lazy" decoding="async"/>
+        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Screenshots/4.png" alt="Ever Dialer And SMS Screenshot 4" loading="lazy" decoding="async"/>
+        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Screenshots/5.png" alt="Ever Dialer And SMS Screenshot 5" loading="lazy" decoding="async"/>
       </div>
       <div class="app-sc-footer">
         <span class="app-sc-desc">Fluid Material You dialer and SMS client with in-call popup notes and adaptive Android theming.</span>
@@ -8165,17 +8195,17 @@ footer span{color:var(--gold)}
           <!-- Iconic 2D Storybook Mount Fuji Peak & Fluted Snowcap -->
           <g>
             <!-- Fuji mountain cone -->
-            <path d="M326,282 Q458,238 544,116 L574,122 L604,116 Q690,238 824,282 Z" fill="var(--fuji-fuji-1)"/>
+            <path d="M326,282 Q458,238 544,116 Q574,125 604,116 Q690,238 824,282 Z" fill="var(--fuji-fuji-1)"/>
             <!-- Right shaded volcanic slope -->
-            <path d="M574,122 L604,116 Q690,238 824,282 L574,282 Z" fill="var(--fuji-fuji-2)" opacity="0.62"/>
-            <!-- Warm rim highlight along left slope -->
-            <path d="M342,277 Q462,235 544,116 L552,118 Q468,238 354,279 Z" fill="var(--fuji-fuji-hi)" opacity="0.8"/>
+            <path d="M574,121 Q590,120 604,116 Q690,238 824,282 L574,282 Z" fill="var(--fuji-fuji-2)" opacity="0.62"/>
+            <!-- Soft rim highlight along left slope -->
+            <path d="M342,277 Q462,235 544,116 L552,118 Q468,238 354,279 Z" fill="var(--fuji-fuji-hi)" opacity="0.72"/>
             <!-- Crisp scalloped snowcap -->
-            <path d="M487,184 Q519,154 544,116 L574,122 L604,116 Q629,154 661,184 L641,196 L624,179 L606,202 L589,181 L574,205 L559,181 L542,202 L524,179 L507,196 Z" fill="var(--fuji-snow-1)"/>
+            <path d="M487,184 Q519,154 544,116 Q574,125 604,116 Q629,154 661,184 Q651,191 641,196 Q632,186 624,179 Q615,191 606,202 Q597,190 589,181 Q581,194 574,205 Q566,193 559,181 Q550,192 542,202 Q533,190 524,179 Q515,188 507,196 Z" fill="var(--fuji-snow-1)"/>
             <!-- Right shaded snowcap facets -->
-            <path d="M574,122 L604,116 Q629,154 661,184 L641,196 L624,179 L606,202 L589,181 L574,205 Z" fill="var(--fuji-snow-2)" opacity="0.65"/>
-            <!-- Subtle volcanic crest line -->
-            <path d="M544,116 L574,122 L604,116" fill="none" stroke="var(--fuji-snow-1)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M574,121 Q590,120 604,116 Q629,154 661,184 Q651,191 641,196 Q632,186 624,179 Q615,191 606,202 Q597,190 589,181 Q581,194 574,205 Z" fill="var(--fuji-snow-2)" opacity="0.65"/>
+            <!-- Subtle curved volcanic caldera rim -->
+            <path d="M544,116 Q574,125 604,116" fill="none" stroke="var(--fuji-snow-1)" stroke-width="2" stroke-linecap="round"/>
           </g>
 
           <!-- Valley Foothill Mist -->
@@ -8255,10 +8285,11 @@ footer span{color:var(--gold)}
             <path class="river-flame-inner" d="M-3.5,1 Q-4.5,-5 0,-11 Q4.5,-5 3.5,1 Z" fill="#ffd54f"/>
           </g>
 
-          <!-- Pink Sakura Blossom Trees Across Hills & Foreground -->
+          <!-- Large Lush Pink Sakura Blossom Trees with Grounded Shadows -->
           <g class="vil-sway">
             <!-- Left Foreground Sakura -->
-            <g transform="translate(342, 344)">
+            <g transform="translate(342, 346) scale(1.24)">
+              <ellipse cx="0" cy="2" rx="13" ry="3.2" fill="rgba(0,0,0,0.15)"/>
               <rect x="-2.4" y="-22" width="4.8" height="24" rx="2" fill="var(--fuji-trunk)"/>
               <path d="M0,-12 L-8,-19" stroke="var(--fuji-trunk)" stroke-width="2.4" stroke-linecap="round"/>
               <circle cx="-11" cy="-24" r="11" fill="var(--fuji-sakura-1)"/>
@@ -8267,7 +8298,8 @@ footer span{color:var(--gold)}
               <circle cx="-4" cy="-35" r="7.5" fill="var(--fuji-sakura-hi)" opacity="0.88"/>
             </g>
             <!-- Right Meadow Sakura -->
-            <g transform="translate(718, 346) scale(0.95)">
+            <g transform="translate(718, 348) scale(1.18)">
+              <ellipse cx="0" cy="2" rx="12" ry="3" fill="rgba(0,0,0,0.15)"/>
               <rect x="-2.4" y="-20" width="4.8" height="22" rx="2" fill="var(--fuji-trunk)"/>
               <circle cx="-10" cy="-21" r="10" fill="var(--fuji-sakura-1)"/>
               <circle cx="9" cy="-20" r="9.5" fill="var(--fuji-sakura-1)"/>
@@ -8278,7 +8310,8 @@ footer span{color:var(--gold)}
 
           <g class="vil-sway-2">
             <!-- Midground Sakura Near Slope -->
-            <g transform="translate(476, 326) scale(0.82)">
+            <g transform="translate(476, 330) scale(1.06)">
+              <ellipse cx="0" cy="2" rx="11" ry="2.8" fill="rgba(0,0,0,0.14)"/>
               <rect x="-2.2" y="-19" width="4.4" height="21" rx="2" fill="var(--fuji-trunk)"/>
               <circle cx="-9" cy="-20" r="9.5" fill="var(--fuji-sakura-1)"/>
               <circle cx="8" cy="-19" r="9" fill="var(--fuji-sakura-1)"/>
@@ -8286,7 +8319,8 @@ footer span{color:var(--gold)}
               <circle cx="-3" cy="-30" r="6" fill="var(--fuji-sakura-hi)" opacity="0.88"/>
             </g>
             <!-- Far Left Sakura Tree (for Mobile View Balance) -->
-            <g transform="translate(136, 336) scale(0.9)">
+            <g transform="translate(136, 338) scale(1.18)">
+              <ellipse cx="0" cy="2" rx="12" ry="3" fill="rgba(0,0,0,0.15)"/>
               <rect x="-2.4" y="-20" width="4.8" height="22" rx="2" fill="var(--fuji-trunk)"/>
               <circle cx="-10" cy="-21" r="10" fill="var(--fuji-sakura-1)"/>
               <circle cx="9" cy="-20" r="9.5" fill="var(--fuji-sakura-1)"/>
@@ -8294,7 +8328,8 @@ footer span{color:var(--gold)}
               <circle cx="-3" cy="-32" r="6.5" fill="var(--fuji-sakura-hi)" opacity="0.88"/>
             </g>
             <!-- Far Right Ridge Sakura -->
-            <g transform="translate(852, 342) scale(1.02)">
+            <g transform="translate(852, 344) scale(1.26)">
+              <ellipse cx="0" cy="2" rx="13" ry="3.2" fill="rgba(0,0,0,0.15)"/>
               <rect x="-2.4" y="-21" width="4.8" height="23" rx="2" fill="var(--fuji-trunk)"/>
               <circle cx="-10" cy="-22" r="10" fill="var(--fuji-sakura-1)"/>
               <circle cx="10" cy="-21" r="9.5" fill="var(--fuji-sakura-1)"/>
@@ -8304,17 +8339,24 @@ footer span{color:var(--gold)}
           </g>
 
           <!-- Whimsical Blooming Storybook Cacti -->
-          <g transform="translate(418, 356)">
-            <rect x="-3" y="-20" width="6" height="21" rx="3" fill="var(--fuji-cactus-1)"/>
-            <path d="M-3,-10 H-9 Q-11,-10 -11,-13 V-18" fill="none" stroke="var(--fuji-cactus-2)" stroke-width="4" stroke-linecap="round"/>
-            <path d="M3,-13 H9 Q11,-13 11,-16 V-20" fill="none" stroke="var(--fuji-cactus-2)" stroke-width="3.6" stroke-linecap="round"/>
-            <circle cx="0" cy="-21" r="2.8" fill="var(--fuji-cactus-flower)"/>
+          <g transform="translate(418, 358)">
+            <ellipse cx="0" cy="1.5" rx="11" ry="2.8" fill="rgba(0,0,0,0.15)"/>
+            <rect x="-3.5" y="-24" width="7" height="25" rx="3.5" fill="var(--fuji-cactus-1)"/>
+            <rect x="-2.5" y="-22" width="2.4" height="21" rx="1.2" fill="var(--fuji-cactus-2)"/>
+            <path d="M-3.5,-11 H-9.5 Q-12,-11 -12,-14.5 V-19.5" fill="none" stroke="var(--fuji-cactus-2)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M3.5,-14 H9.5 Q12,-14 12,-17.5 V-22" fill="none" stroke="var(--fuji-cactus-2)" stroke-width="3.6" stroke-linecap="round"/>
+            <circle cx="-1.6" cy="-25" r="1.8" fill="var(--fuji-cactus-flower)"/>
+            <circle cx="1.6" cy="-25" r="1.8" fill="var(--fuji-cactus-flower)"/>
+            <circle cx="0" cy="-26.5" r="1.8" fill="var(--fuji-cactus-flower)"/>
+            <circle cx="0" cy="-25" r="1" fill="#ffe082"/>
           </g>
-          <g transform="translate(806, 366) scale(0.85)">
-            <rect x="-3" y="-20" width="6" height="21" rx="3" fill="var(--fuji-cactus-1)"/>
-            <path d="M-3,-11 H-8.5 Q-10.5,-11 -10.5,-14 V-18" fill="none" stroke="var(--fuji-cactus-2)" stroke-width="3.8" stroke-linecap="round"/>
-            <path d="M3,-14 H8 Q10,-14 10,-17 V-20" fill="none" stroke="var(--fuji-cactus-2)" stroke-width="3.4" stroke-linecap="round"/>
-            <circle cx="0" cy="-21" r="2.8" fill="var(--fuji-cactus-flower)"/>
+          <g transform="translate(806, 366) scale(0.9)">
+            <ellipse cx="0" cy="1.5" rx="10" ry="2.6" fill="rgba(0,0,0,0.14)"/>
+            <rect x="-3.5" y="-22" width="7" height="23" rx="3.5" fill="var(--fuji-cactus-1)"/>
+            <path d="M-3.5,-11 H-9 Q-11,-11 -11,-14.5 V-19" fill="none" stroke="var(--fuji-cactus-2)" stroke-width="3.8" stroke-linecap="round"/>
+            <path d="M3.5,-14 H8.5 Q10.5,-14 10.5,-17.5 V-21" fill="none" stroke="var(--fuji-cactus-2)" stroke-width="3.4" stroke-linecap="round"/>
+            <circle cx="0" cy="-23.5" r="2.6" fill="var(--fuji-cactus-flower)"/>
+            <circle cx="0" cy="-23.5" r="1" fill="#ffe082"/>
           </g>
 
           <!-- Gentle Falling Snowflakes / Sakura Petals -->
@@ -8957,13 +8999,14 @@ footer span{color:var(--gold)}
     </div>
     <div class="projects-grid">
 
-      <!-- Ever Dialer SMS -->
+      <!-- Ever Dialer And SMS -->
       <a href="https://hariprabhu.com/Ever-Dialer" target="_blank" class="proj rv-left d1" data-app="dialer">
         <div class="banner-wrap">
-          <img class="proj-banner" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Assets/Banner%20and%20Icon/Ever%20Dialer%20Banner.png" alt="Ever Dialer SMS Banner" loading="lazy" decoding="async"/>
+          <img class="proj-banner" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Assets/Banner%20and%20Icon/Ever%20Dialer%20Banner.png" alt="Ever Dialer And SMS Banner" loading="lazy" decoding="async"/>
           <div class="banner-fade"></div>
         </div>
         <div class="proj-body">
+          <h3 class="proj-title">Ever Dialer And SMS</h3>
           <p class="proj-desc">The best open-source Google Dialer &amp; SMS replacement. Material You, dynamic colors, contact notes, and a quick-note popup right during your calls — aesthetic and functional.</p>
           <div class="proj-foot">
             <div class="proj-arr"><svg class="icon"><use href="#ico-arrow-ne"/></svg></div>
@@ -8978,6 +9021,7 @@ footer span{color:var(--gold)}
           <div class="banner-fade"></div>
         </div>
         <div class="proj-body">
+          <h3 class="proj-title">Ever Dialer PC</h3>
           <p class="proj-desc">Native desktop companion for Windows 10/11 &amp; Linux. Wireless Bluetooth sync for contacts, SMS messaging, call logs, live telemetry, and wireless A2DP audio sink streaming.</p>
           <div class="proj-foot">
             <div class="proj-arr"><svg class="icon"><use href="#ico-arrow-ne"/></svg></div>
@@ -8992,6 +9036,7 @@ footer span{color:var(--gold)}
           <div class="banner-fade"></div>
         </div>
         <div class="proj-body">
+          <h3 class="proj-title">Ever Call Recorder</h3>
           <p class="proj-desc">The best NON-ROOT open-source call recorder. Uses Shizuku to capture both sides of a call cleanly and saves them as audio files. No root. No compromise.</p>
           <div class="proj-foot">
             <div class="proj-arr"><svg class="icon"><use href="#ico-arrow-ne"/></svg></div>
@@ -9006,6 +9051,7 @@ footer span{color:var(--gold)}
           <div class="banner-fade"></div>
         </div>
         <div class="proj-body">
+          <h3 class="proj-title">Ever Haptics</h3>
           <p class="proj-desc">Adds haptic feedback across your entire phone — apps, scrolling, buttons, charger connect, notifications, alarms, music and more. Makes your phone feel genuinely premium.</p>
           <div class="proj-foot">
             <div class="proj-arr"><svg class="icon"><use href="#ico-arrow-ne"/></svg></div>
@@ -9020,6 +9066,7 @@ footer span{color:var(--gold)}
           <div class="banner-fade"></div>
         </div>
         <div class="proj-body">
+          <h3 class="proj-title">Ever Wall</h3>
           <p class="proj-desc">Ever wall is a depth wallpaper app which gives you crazy features to customise your screen with a background/clock/subject or even add a music based wallpaper and make your home screen beautiful for FREE !</p>
           <div class="proj-foot">
             <div class="proj-arr"><svg class="icon"><use href="#ico-arrow-ne"/></svg></div>
@@ -9034,6 +9081,7 @@ footer span{color:var(--gold)}
           <div class="banner-fade"></div>
         </div>
         <div class="proj-body">
+          <h3 class="proj-title">Everlasting Android Tweak</h3>
           <p class="proj-desc">The true heart of Android — a powerful toolkit to unlock your device's full potential. Advanced gestures, system controls, customization, and smart utilities all in one.</p>
           <div class="proj-foot">
             <div class="proj-arr"><svg class="icon"><use href="#ico-arrow-ne"/></svg></div>
@@ -10838,37 +10886,44 @@ if(!window.matchMedia('(hover:none)').matches){
     gustTimer: 0.9,
     t: 0,
     trail: [],
-    trailTimer: 0
+    trailTimer: 0,
+    landed: false,
+    landFade: 1,
+    landVx: 0
   };
   function spawnKitePlane(cr){
     const minX = (cr && cr.kiteMin !== undefined) ? cr.kiteMin : -360;
     const maxX = (cr && cr.kiteMax !== undefined) ? cr.kiteMax : 1760;
     const mode = Math.floor(Math.random() * 4);
     if(mode === 0){
-      // Enter from left going randomly right/up/down
-      kitePlane.x = minX + 20;
-      kitePlane.y = 75 + Math.random() * 145;
-      kitePlane.angle = (Math.random() - 0.5) * 0.72;
+      kitePlane.x = minX + 120;
+      kitePlane.y = 75 + Math.random() * 140;
+      kitePlane.angle = (Math.random() - 0.5) * 0.6;
     } else if(mode === 1){
-      // Enter from right going randomly left/up/down
-      kitePlane.x = maxX - 20;
-      kitePlane.y = 75 + Math.random() * 145;
-      kitePlane.angle = Math.PI + (Math.random() - 0.5) * 0.72;
+      kitePlane.x = maxX - 120;
+      kitePlane.y = 75 + Math.random() * 140;
+      kitePlane.angle = Math.PI + (Math.random() - 0.5) * 0.6;
     } else if(mode === 2){
-      // Enter high left/center in a sweeping diagonal glide
-      kitePlane.x = minX + (maxX - minX) * (0.15 + Math.random() * 0.35);
-      kitePlane.y = 42;
-      kitePlane.angle = 0.22 + Math.random() * 0.42;
+      kitePlane.x = minX + (maxX - minX) * (0.2 + Math.random() * 0.3);
+      kitePlane.y = 58;
+      kitePlane.angle = 0.24 + Math.random() * 0.36;
     } else {
-      // Enter high right gliding diagonally left
-      kitePlane.x = minX + (maxX - minX) * (0.5 + Math.random() * 0.35);
-      kitePlane.y = 42;
-      kitePlane.angle = Math.PI - (0.22 + Math.random() * 0.42);
+      kitePlane.x = minX + (maxX - minX) * (0.5 + Math.random() * 0.3);
+      kitePlane.y = 58;
+      kitePlane.angle = Math.PI - (0.24 + Math.random() * 0.36);
     }
-    kitePlane.speed = 98 + Math.random() * 54;
-    kitePlane.angVel = (Math.random() - 0.5) * 0.35;
+    kitePlane.speed = 98 + Math.random() * 52;
+    kitePlane.angVel = (Math.random() - 0.5) * 0.32;
     kitePlane.trail.length = 0;
     kitePlane.trailTimer = 0;
+    kitePlane.landed = false;
+    kitePlane.landFade = 1;
+    kitePlane.landVx = 0;
+    if(siteKitePlaneEl) siteKitePlaneEl.style.opacity = '1';
+    if(siteKitePlaneTrail){
+      siteKitePlaneTrail.setAttribute('points', '');
+      siteKitePlaneTrail.style.opacity = '1';
+    }
   }
   const isTouchOnly = window.matchMedia('(hover:none)').matches;
   let isMobilePerf = isTouchOnly || (window.innerWidth <= 760);
@@ -11163,58 +11218,82 @@ if(!window.matchMedia('(hover:none)').matches){
           siteKiteBfly2.setAttribute('transform', `translate(${b2x.toFixed(1)}, ${b2y.toFixed(1)})`);
         }
 
-        // 9b. Aerodynamic Paper Glider with Random Directions & Wind Turbulence
+        // 9b. Aerodynamic Paper Glider: only fades out smoothly upon landing on the meadow floor (y=492)
         if(siteKitePlaneEl){
           const kp = kitePlane;
           kp.t += stepDt;
-          kp.gustTimer -= stepDt;
-          if(kp.gustTimer <= 0){
-            kp.gustTimer = 0.9 + Math.random() * 1.4;
-            kp.targetTurbVx = (Math.random() - 0.5) * 44;
-            kp.targetTurbVy = (Math.random() - 0.52) * 38;
-            // Occasional smooth playful thermal turn or course shift
-            kp.targetAngBias = (Math.random() - 0.5) * (Math.random() < 0.25 ? 2.4 : 0.95);
-          }
-          kp.turbVx += (kp.targetTurbVx - kp.turbVx) * Math.min(1, stepDt * 2.4);
-          kp.turbVy += (kp.targetTurbVy - kp.turbVy) * Math.min(1, stepDt * 2.4);
-
-          const sinA = Math.sin(kp.angle);
-          const cosA = Math.cos(kp.angle);
-          // Gravity pull accelerates dives, drag stabilizes glide, lift creates natural phugoid swoops
-          kp.speed += (95 * sinA - (kp.speed - 115) * 0.48) * stepDt;
-          kp.speed = Math.max(72, Math.min(185, kp.speed));
-
-          // Aerodynamic pitch recovery + sky ceiling/meadow floor avoidance + wind eddy torque
-          let altitudeSteer = 0;
-          if(kp.y < 52) altitudeSteer = (cosA >= 0 ? 1 : -1) * 1.15;
-          else if(kp.y > 250) altitudeSteer = (cosA >= 0 ? -1 : 1) * 1.35;
-
-          const eddyWave = Math.sin(kp.t * 3.1) * 0.42 + Math.cos(kp.t * 5.3) * 0.26;
-          const desiredAngVel = kp.targetAngBias + eddyWave + altitudeSteer + sinA * (cosA >= 0 ? -0.35 : 0.35);
-          kp.angVel += (desiredAngVel - kp.angVel) * Math.min(1, stepDt * 3.2);
-          kp.angle += kp.angVel * stepDt;
-
-          // Move with thrust vector + continuous wind turbulence + subtle pointer breeze wake
-          const vx = Math.cos(kp.angle) * kp.speed + kp.turbVx + dx * 22;
-          const vy = Math.sin(kp.angle) * kp.speed + kp.turbVy + Math.sin(kp.t * 2.6) * 9 + dy * 12;
-          kp.x += vx * stepDt;
-          kp.y += vy * stepDt;
-
-          if(kp.x < cr.kiteMin - 90 || kp.x > cr.kiteMax + 90 || kp.y < -40 || kp.y > 320){
-            spawnKitePlane(cr);
-          } else {
+          if(kp.landed){
+            kp.landVx *= Math.exp(-4.8 * stepDt);
+            kp.x += kp.landVx * stepDt;
+            kp.y = 492;
+            const flatAngle = Math.cos(kp.angle) < 0 ? Math.PI : 0;
+            const diff = Math.atan2(Math.sin(flatAngle - kp.angle), Math.cos(flatAngle - kp.angle));
+            kp.angle += diff * Math.min(1, stepDt * 7);
+            kp.landFade = Math.max(0, kp.landFade - stepDt * 1.15);
+            siteKitePlaneEl.style.opacity = kp.landFade.toFixed(2);
+            if(siteKitePlaneTrail) siteKitePlaneTrail.style.opacity = (kp.landFade * 0.65).toFixed(2);
             const deg = (kp.angle * 180) / Math.PI;
             const flipY = Math.cos(kp.angle) < 0 ? -1 : 1;
-            const bank = Math.max(0.58, 1 - Math.min(0.4, Math.abs(kp.angVel) * 0.26)) * flipY;
-            siteKitePlaneEl.setAttribute('transform', `translate(${kp.x.toFixed(1)}, ${kp.y.toFixed(1)}) rotate(${deg.toFixed(1)}) scale(1, ${bank.toFixed(2)})`);
+            siteKitePlaneEl.setAttribute('transform', `translate(${kp.x.toFixed(1)}, ${kp.y.toFixed(1)}) rotate(${deg.toFixed(1)}) scale(1, ${flipY})`);
+            if(kp.landFade <= 0.01){
+              spawnKitePlane(cr);
+            }
+          } else {
+            kp.gustTimer -= stepDt;
+            if(kp.gustTimer <= 0){
+              kp.gustTimer = 0.9 + Math.random() * 1.4;
+              kp.targetTurbVx = (Math.random() - 0.5) * 42;
+              kp.targetTurbVy = (Math.random() - 0.44) * 36;
+              kp.targetAngBias = (Math.random() - 0.5) * (Math.random() < 0.25 ? 2.1 : 0.9);
+            }
+            kp.turbVx += (kp.targetTurbVx - kp.turbVx) * Math.min(1, stepDt * 2.4);
+            kp.turbVy += (kp.targetTurbVy - kp.turbVy) * Math.min(1, stepDt * 2.4);
 
-            if(siteKitePlaneTrail){
-              kp.trailTimer += stepDt;
-              if(kp.trailTimer >= 0.045){
-                kp.trailTimer = 0;
-                kp.trail.push(`${kp.x.toFixed(1)},${kp.y.toFixed(1)}`);
-                if(kp.trail.length > 20) kp.trail.shift();
-                siteKitePlaneTrail.setAttribute('points', kp.trail.join(' '));
+            const sinA = Math.sin(kp.angle);
+            const cosA = Math.cos(kp.angle);
+            kp.speed += (95 * sinA - (kp.speed - 115) * 0.48) * stepDt;
+            kp.speed = Math.max(72, Math.min(185, kp.speed));
+
+            // Keep inside visible sky without abrupt mid-air disappearances; allow gentle glides to floor (492)
+            let altitudeSteer = 0;
+            if(kp.y < 54) altitudeSteer = (cosA >= 0 ? 1 : -1) * 1.35;
+            if(kp.x < cr.kiteMin + 95 && cosA < 0) altitudeSteer += (sinA >= 0 ? -1 : 1) * 1.55;
+            else if(kp.x > cr.kiteMax - 95 && cosA > 0) altitudeSteer += (sinA >= 0 ? 1 : -1) * 1.55;
+
+            const eddyWave = Math.sin(kp.t * 3.1) * 0.42 + Math.cos(kp.t * 5.3) * 0.26;
+            const desiredAngVel = kp.targetAngBias + eddyWave + altitudeSteer + sinA * (cosA >= 0 ? -0.3 : 0.3);
+            kp.angVel += (desiredAngVel - kp.angVel) * Math.min(1, stepDt * 3.2);
+            kp.angle += kp.angVel * stepDt;
+
+            const vx = Math.cos(kp.angle) * kp.speed + kp.turbVx + dx * 22;
+            const vy = Math.sin(kp.angle) * kp.speed + kp.turbVy + Math.sin(kp.t * 2.6) * 9 + dy * 12;
+            kp.x += vx * stepDt;
+            kp.y += vy * stepDt;
+            if(kp.y < 28) kp.y = 28;
+
+            if(kp.y >= 492){
+              kp.y = 492;
+              kp.landed = true;
+              kp.landFade = 1;
+              kp.landVx = vx * 0.45;
+            } else if(kp.x < cr.kiteMin - 240 || kp.x > cr.kiteMax + 240){
+              spawnKitePlane(cr);
+            }
+
+            if(!kp.landed){
+              const deg = (kp.angle * 180) / Math.PI;
+              const flipY = Math.cos(kp.angle) < 0 ? -1 : 1;
+              const bank = Math.max(0.58, 1 - Math.min(0.4, Math.abs(kp.angVel) * 0.26)) * flipY;
+              siteKitePlaneEl.setAttribute('transform', `translate(${kp.x.toFixed(1)}, ${kp.y.toFixed(1)}) rotate(${deg.toFixed(1)}) scale(1, ${bank.toFixed(2)})`);
+
+              if(siteKitePlaneTrail){
+                kp.trailTimer += stepDt;
+                if(kp.trailTimer >= 0.045){
+                  kp.trailTimer = 0;
+                  kp.trail.push(`${kp.x.toFixed(1)},${kp.y.toFixed(1)}`);
+                  if(kp.trail.length > 20) kp.trail.shift();
+                  siteKitePlaneTrail.setAttribute('points', kp.trail.join(' '));
+                }
               }
             }
           }
