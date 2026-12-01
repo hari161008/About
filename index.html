@@ -248,12 +248,22 @@
       <polyline points="2 12 12 17 22 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
       <polyline points="2 17 12 22 22 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
-    <!-- Scene Theme Switcher (3-way Landscape & Swatch Icon) -->
+    <!-- Scene Theme Switcher (4-way Landscape & Swatch Icon) -->
     <symbol id="ico-theme-switch" viewBox="0 0 24 24">
       <rect x="3" y="4" width="14" height="14" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.9"/>
       <path d="M3.5 14.5l4-4 3 2.8 2.5-2.3 3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
       <circle cx="8" cy="8.5" r="1.2" fill="currentColor"/>
       <path d="M17 8h1.5A2.5 2.5 0 0 1 21 10.5v7A2.5 2.5 0 0 1 18.5 20h-7A2.5 2.5 0 0 1 9 17.5V18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+    </symbol>
+    <!-- Eye / Eye-Off (Show/Hide UI Toggle) -->
+    <symbol id="ico-eye" viewBox="0 0 24 24">
+      <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.9"/>
+    </symbol>
+    <symbol id="ico-eye-off" viewBox="0 0 24 24">
+      <path d="M9.9 5.2A10.6 10.6 0 0 1 12 5c6.2 0 10 7 10 7a16.8 16.8 0 0 1-3.3 4.3M6.6 6.8C4 8.5 2 12 2 12s3.8 6.5 10 6.5c1.5 0 2.9-.3 4.2-.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M14.1 14.1a3 3 0 0 1-4.2-4.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      <line x1="3" y1="3" x2="21" y2="21" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
     </symbol>
   </defs>
 </svg>
@@ -352,10 +362,38 @@
   --kite-hill-2:#174b5e;
   --kite-tree:#103833;
   --kite-tree-hi:#1c564b;
+  --kite-maple-trunk:#29333c;
+  --kite-maple-trunk-hi:#3c4a57;
+  --kite-maple-1:#0f3a35;
+  --kite-maple-2:#175148;
+  --kite-maple-hi:#216c5e;
+  --kite-maple-glow:#2f8775;
   --kite-meadow-1:#234937;
   --kite-meadow-2:#2d5c43;
   --kite-meadow-blade:#447a58;
   --kite-star-op:1;
+  --kite-autumn-op:0;
+  --river-sky-1:#0e171e;
+  --river-sky-2:#1b2b34;
+  --river-sky-3:#2c444d;
+  --river-scrim:linear-gradient(180deg,rgba(12,22,27,.74) 0%,rgba(18,32,39,.44) 56%,rgba(18,32,39,0) 100%);
+  --river-left-bg:rgba(16,28,34,.78);
+  --river-mtn-far:#233840;
+  --river-mtn-mid:#1c2e36;
+  --river-pine-far:#1b423c;
+  --river-pine-near:#0b1a17;
+  --river-meadow-1:#2b4433;
+  --river-meadow-2:#1e3326;
+  --river-water-1:#1e4959;
+  --river-water-2:#4f818f;
+  --river-hay:#4e452d;
+  --river-hay-hi:#695d3e;
+  --river-bench:#261811;
+  --river-bench-hi:#3d271c;
+  --river-celestial:#e4f2f1;
+  --river-mist-op:.42;
+  --river-star-op:.95;
+  --river-firefly-op:1;
 
   --r-card:28px;
   --r-pill:999px;
@@ -445,23 +483,51 @@
     --drm-foliage-1:#ef8d1e;
     --drm-foliage-2:#f7a42e;
     --drm-star:rgba(255,255,255,.45);
-    --kite-sky-1:#2b9ad6;
-    --kite-sky-2:#5cc3f0;
-    --kite-sky-3:#a8e6f8;
-    --kite-scrim:linear-gradient(180deg,rgba(241,250,255,.82) 0%,rgba(241,250,255,.46) 56%,rgba(241,250,255,0) 100%);
-    --kite-left-bg:rgba(227,244,252,.82);
-    --kite-sun:#ffd83b;
-    --kite-sun-halo:rgba(255,216,59,.35);
-    --kite-cloud:rgba(255,255,255,.88);
-    --kite-cloud-hi:rgba(255,255,255,.98);
-    --kite-hill-1:#2ca9cc;
-    --kite-hill-2:#1d8aad;
-    --kite-tree:#165e49;
-    --kite-tree-hi:#237c5e;
-    --kite-meadow-1:#e6ea7c;
-    --kite-meadow-2:#d6db60;
-    --kite-meadow-blade:#9cb848;
+    --kite-sky-1:#ff9e58;
+    --kite-sky-2:#ffc578;
+    --kite-sky-3:#ffebb3;
+    --kite-scrim:linear-gradient(180deg,rgba(255,248,236,.84) 0%,rgba(255,248,236,.46) 56%,rgba(255,248,236,0) 100%);
+    --kite-left-bg:rgba(255,245,230,.84);
+    --kite-sun:#ffe45e;
+    --kite-sun-halo:rgba(255,154,60,.48);
+    --kite-cloud:rgba(255,244,224,.88);
+    --kite-cloud-hi:rgba(255,250,236,.96);
+    --kite-hill-1:#e08e45;
+    --kite-hill-2:#c26a2d;
+    --kite-tree:#d95826;
+    --kite-tree-hi:#f49e2c;
+    --kite-maple-trunk:#6d442b;
+    --kite-maple-trunk-hi:#945d3d;
+    --kite-maple-1:#d84315;
+    --kite-maple-2:#ef6c00;
+    --kite-maple-hi:#ffa726;
+    --kite-maple-glow:#ffd54f;
+    --kite-meadow-1:#ecc44d;
+    --kite-meadow-2:#d9a432;
+    --kite-meadow-blade:#a87620;
     --kite-star-op:0;
+    --kite-autumn-op:1;
+    --river-sky-1:#7b797b;
+    --river-sky-2:#9c9591;
+    --river-sky-3:#cbc0a8;
+    --river-scrim:linear-gradient(180deg,rgba(244,243,239,.84) 0%,rgba(244,243,239,.46) 56%,rgba(244,243,239,0) 100%);
+    --river-left-bg:rgba(240,238,232,.84);
+    --river-mtn-far:#97a29f;
+    --river-mtn-mid:#85928f;
+    --river-pine-far:#4a7a60;
+    --river-pine-near:#132420;
+    --river-meadow-1:#a4a24d;
+    --river-meadow-2:#6b7938;
+    --river-water-1:#a4c1c7;
+    --river-water-2:#dbe4de;
+    --river-hay:#826a3c;
+    --river-hay-hi:#9c814b;
+    --river-bench:#3d281c;
+    --river-bench-hi:#5a3d2c;
+    --river-celestial:#fff9e6;
+    --river-mist-op:.76;
+    --river-star-op:0;
+    --river-firefly-op:0;
 
   }
 }
@@ -545,23 +611,51 @@
   --drm-foliage-1:#ef8d1e;
   --drm-foliage-2:#f7a42e;
   --drm-star:rgba(255,255,255,.45);
-  --kite-sky-1:#2b9ad6;
-  --kite-sky-2:#5cc3f0;
-  --kite-sky-3:#a8e6f8;
-  --kite-scrim:linear-gradient(180deg,rgba(241,250,255,.82) 0%,rgba(241,250,255,.46) 56%,rgba(241,250,255,0) 100%);
-  --kite-left-bg:rgba(227,244,252,.82);
-  --kite-sun:#ffd83b;
-  --kite-sun-halo:rgba(255,216,59,.35);
-  --kite-cloud:rgba(255,255,255,.88);
-  --kite-cloud-hi:rgba(255,255,255,.98);
-  --kite-hill-1:#2ca9cc;
-  --kite-hill-2:#1d8aad;
-  --kite-tree:#165e49;
-  --kite-tree-hi:#237c5e;
-  --kite-meadow-1:#e6ea7c;
-  --kite-meadow-2:#d6db60;
-  --kite-meadow-blade:#9cb848;
+  --kite-sky-1:#ff9e58;
+  --kite-sky-2:#ffc578;
+  --kite-sky-3:#ffebb3;
+  --kite-scrim:linear-gradient(180deg,rgba(255,248,236,.84) 0%,rgba(255,248,236,.46) 56%,rgba(255,248,236,0) 100%);
+  --kite-left-bg:rgba(255,245,230,.84);
+  --kite-sun:#ffe45e;
+  --kite-sun-halo:rgba(255,154,60,.48);
+  --kite-cloud:rgba(255,244,224,.88);
+  --kite-cloud-hi:rgba(255,250,236,.96);
+  --kite-hill-1:#e08e45;
+  --kite-hill-2:#c26a2d;
+  --kite-tree:#d95826;
+  --kite-tree-hi:#f49e2c;
+  --kite-maple-trunk:#6d442b;
+  --kite-maple-trunk-hi:#945d3d;
+  --kite-maple-1:#d84315;
+  --kite-maple-2:#ef6c00;
+  --kite-maple-hi:#ffa726;
+  --kite-maple-glow:#ffd54f;
+  --kite-meadow-1:#ecc44d;
+  --kite-meadow-2:#d9a432;
+  --kite-meadow-blade:#a87620;
   --kite-star-op:0;
+  --kite-autumn-op:1;
+  --river-sky-1:#7b797b;
+  --river-sky-2:#9c9591;
+  --river-sky-3:#cbc0a8;
+  --river-scrim:linear-gradient(180deg,rgba(244,243,239,.84) 0%,rgba(244,243,239,.46) 56%,rgba(244,243,239,0) 100%);
+  --river-left-bg:rgba(240,238,232,.84);
+  --river-mtn-far:#97a29f;
+  --river-mtn-mid:#85928f;
+  --river-pine-far:#4a7a60;
+  --river-pine-near:#132420;
+  --river-meadow-1:#a4a24d;
+  --river-meadow-2:#6b7938;
+  --river-water-1:#a4c1c7;
+  --river-water-2:#dbe4de;
+  --river-hay:#826a3c;
+  --river-hay-hi:#9c814b;
+  --river-bench:#3d281c;
+  --river-bench-hi:#5a3d2c;
+  --river-celestial:#fff9e6;
+  --river-mist-op:.76;
+  --river-star-op:0;
+  --river-firefly-op:0;
 }
 :root,body{transition:background-color .35s var(--ease),color .35s var(--ease)}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -705,7 +799,98 @@ body::after{
   #scene-toggle{width:38px;height:38px;top:max(14px,env(safe-area-inset-top,14px));right:max(60px,calc(env(safe-area-inset-right,14px) + 46px))}
   #scene-toggle svg.icon{width:17px;height:17px}
 }
+/* ── SHOW / HIDE UI BUTTON & SMOOTH VIEWPORT WALLPAPER MODE ── */
+#ui-hide-toggle{
+  position:absolute;
+  top:max(18px,env(safe-area-inset-top,18px));
+  right:max(122px,calc(env(safe-area-inset-right,18px) + 104px));
+  z-index:300;
+  width:42px;height:42px;
+  border-radius:50%;
+  background:var(--nav-bg);
+  border:none;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+  color:var(--text2);
+  transition:background .3s var(--ease),transform .25s var(--spring),color .3s var(--ease),box-shadow .3s var(--ease),opacity .3s var(--ease);
+  -webkit-tap-highlight-color:transparent;
+  box-shadow:0 8px 24px var(--sh-6);
+}
+#ui-hide-toggle svg.icon{width:19px;height:19px}
+#ui-hide-toggle:hover{transform:scale(1.1);color:var(--gold);box-shadow:0 0 16px rgba(204,180,59,.22)}
+#ui-hide-toggle:active{transform:scale(.92)}
+#ui-hide-toggle.is-hidden-ui{color:var(--gold)}
+@media(max-width:760px){
+  #ui-hide-toggle{
+    width:38px;height:38px;
+    top:max(14px,env(safe-area-inset-top,14px));
+    right:max(106px,calc(env(safe-area-inset-right,14px) + 92px));
+  }
+  #ui-hide-toggle svg.icon{width:17px;height:17px}
+}
+#hero,.showcase-section,.section,.m3-footer,#nav-shell,#scroll-progress,#bmc-wbtn{
+  transition:opacity .45s var(--ease),transform .45s var(--ease);
+}
+:root[data-ui-hidden="true"] #hero,
+:root[data-ui-hidden="true"] .showcase-section,
+:root[data-ui-hidden="true"] .section,
+:root[data-ui-hidden="true"] .m3-footer{
+  opacity:0!important;
+  transform:translateY(14px) scale(.985)!important;
+  pointer-events:none!important;
+}
+:root[data-ui-hidden="true"] #bmc-wbtn,
+:root[data-ui-hidden="true"] #bmc-wbtn + div{
+  opacity:0!important;
+  pointer-events:none!important;
+}
+:root[data-ui-hidden="true"] #nav-shell{
+  opacity:0!important;
+  transform:translateY(28px)!important;
+  pointer-events:none!important;
+}
+:root[data-ui-hidden="true"] #scroll-progress{
+  opacity:0!important;
+}
+:root[data-ui-hidden="true"] #ui-hide-toggle,
+:root[data-ui-hidden="true"] #scene-toggle,
+:root[data-ui-hidden="true"] #theme-toggle{
+  position:fixed;
+  opacity:.78;
+}
+:root[data-ui-hidden="true"] #ui-hide-toggle:hover,
+:root[data-ui-hidden="true"] #scene-toggle:hover,
+:root[data-ui-hidden="true"] #theme-toggle:hover{
+  opacity:1;
+}
 
+:root[data-scene-prewarm="village"] .site-village-backdrop,
+:root[data-scene-prewarm="village"] .about-village-bg,
+:root[data-scene-prewarm="kite"] .site-kite-backdrop,
+:root[data-scene-prewarm="kite"] .about-kite-bg,
+:root[data-scene-prewarm="river"] .site-river-backdrop,
+:root[data-scene-prewarm="river"] .about-river-bg{
+  visibility:visible;
+  opacity:.001;
+  pointer-events:none;
+}
+:root[data-scene-outgoing="village"] .site-village-backdrop,
+:root[data-scene-outgoing="village"] .about-village-bg,
+:root[data-scene-outgoing="kite"] .site-kite-backdrop,
+:root[data-scene-outgoing="kite"] .about-kite-bg,
+:root[data-scene-outgoing="river"] .site-river-backdrop,
+:root[data-scene-outgoing="river"] .about-river-bg{
+  visibility:visible;
+}
+:root[data-scene-morph="true"] .site-village-backdrop,
+:root[data-scene-morph="true"] .site-kite-backdrop,
+:root[data-scene-morph="true"] .site-river-backdrop,
+:root[data-scene-morph="true"] .about-village-bg,
+:root[data-scene-morph="true"] .about-kite-bg,
+:root[data-scene-morph="true"] .about-river-bg{
+  will-change:opacity;
+  transition:opacity 1.15s cubic-bezier(.22,.61,.36,1)!important;
+}
 .site-village-backdrop{
   position:fixed;
   inset:0;
@@ -725,7 +910,11 @@ body::after{
   display:block;
   pointer-events:none;
 }
-#vil-layer-sky,#vil-layer-clouds,#vil-layer-far,#vil-layer-mid,#vil-layer-fore{
+:root[data-bg-scene="village"] #vil-layer-sky,
+:root[data-bg-scene="village"] #vil-layer-clouds,
+:root[data-bg-scene="village"] #vil-layer-far,
+:root[data-bg-scene="village"] #vil-layer-mid,
+:root[data-bg-scene="village"] #vil-layer-fore{
   will-change:transform;
 }
 .site-village-rain-canvas{
@@ -821,9 +1010,7 @@ body::after{
 :root[data-bg-scene="village"] .proj,
 :root[data-bg-scene="village"] .contact-card,
 :root[data-bg-scene="village"] .donate-card{
-  background:rgba(25,19,41,.84);
-  backdrop-filter:blur(8px);
-  -webkit-backdrop-filter:blur(8px);
+  background:rgba(25,19,41,.92);
 }
 :root[data-bg-scene="village"] .skill-card{
   background:rgba(25,19,41,.9);
@@ -963,8 +1150,8 @@ body::after{
 /* ── KITE MEADOW THEME (3rd Scene Theme) ── */
 #scene-toggle.is-kite{color:#5ce1e6}
 #scene-toggle.is-kite svg.icon{filter:drop-shadow(0 0 7px rgba(92,225,230,.82)) drop-shadow(0 0 2px rgba(255,216,59,.55))}
-:root[data-theme="light"] #scene-toggle.is-kite{color:#0277bd}
-:root[data-theme="light"] #scene-toggle.is-kite svg.icon{filter:drop-shadow(0 0 6px rgba(2,119,189,.4))}
+:root[data-theme="light"] #scene-toggle.is-kite{color:#d96200}
+:root[data-theme="light"] #scene-toggle.is-kite svg.icon{filter:drop-shadow(0 0 6px rgba(255,140,0,.48))}
 
 .site-kite-backdrop{
   position:fixed;
@@ -985,7 +1172,11 @@ body::after{
   display:block;
   pointer-events:none;
 }
-#kite-layer-sky,#kite-layer-clouds,#kite-layer-far,#kite-layer-mid,#kite-layer-fore{
+:root[data-bg-scene="kite"] #kite-layer-sky,
+:root[data-bg-scene="kite"] #kite-layer-clouds,
+:root[data-bg-scene="kite"] #kite-layer-far,
+:root[data-bg-scene="kite"] #kite-layer-mid,
+:root[data-bg-scene="kite"] #kite-layer-fore{
   will-change:transform;
 }
 :root[data-bg-scene="kite"] .site-kite-backdrop{
@@ -1060,9 +1251,7 @@ body::after{
 :root[data-bg-scene="kite"] .proj,
 :root[data-bg-scene="kite"] .contact-card,
 :root[data-bg-scene="kite"] .donate-card{
-  background:rgba(17,36,52,.82);
-  backdrop-filter:blur(8px);
-  -webkit-backdrop-filter:blur(8px);
+  background:rgba(17,36,52,.91);
 }
 :root[data-bg-scene="kite"] .skill-card{background:rgba(17,36,52,.9)}
 @media(max-width:760px){
@@ -1076,34 +1265,35 @@ body::after{
   }
 }
 
+/* Light Mode + Kite Mode (Golden Morning Glow & Autumn Leaves) */
 :root[data-theme="light"][data-bg-scene="kite"]{
-  --gold:#0277bd;
-  --gold-dark:#01579b;
-  --gold-dim:rgba(2,119,189,.12);
-  --gold-mid:rgba(2,119,189,.19);
-  --gold-glow:rgba(2,119,189,.32);
-  --bg:#f1faff;
+  --gold:#b85300;
+  --gold-dark:#8c3d00;
+  --gold-dim:rgba(217,98,0,.13);
+  --gold-mid:rgba(217,98,0,.2);
+  --gold-glow:rgba(230,109,0,.34);
+  --bg:#fff8ed;
   --s1:#ffffff;
-  --s2:#e3f4fc;
-  --s3:#d2ecf9;
-  --s4:#bce1f4;
-  --text:#102432;
-  --text2:rgba(16,36,50,.72);
-  --text3:rgba(16,36,50,.46);
-  --nav-bg:rgba(255,255,255,.9);
+  --s2:#ffefd6;
+  --s3:#ffe3ba;
+  --s4:#ffd49c;
+  --text:#2a1808;
+  --text2:rgba(42,24,8,.74);
+  --text3:rgba(42,24,8,.48);
+  --nav-bg:rgba(255,251,244,.9);
 }
-:root[data-theme="light"][data-bg-scene="kite"] nav a{color:#0b4b75}
+:root[data-theme="light"][data-bg-scene="kite"] nav a{color:#7a3700}
 :root[data-theme="light"][data-bg-scene="kite"] nav a:hover,
-:root[data-theme="light"][data-bg-scene="kite"] nav a.active{background:#d4effd;color:#01385c}
+:root[data-theme="light"][data-bg-scene="kite"] nav a.active{background:#ffdfba;color:#4a1f00}
 :root[data-theme="light"][data-bg-scene="kite"] .btn-gold{
-  background:#0288d1;
+  background:#e66d00;
   color:#ffffff;
-  box-shadow:0 8px 24px rgba(2,136,209,.32);
+  box-shadow:0 8px 24px rgba(230,109,0,.32);
 }
 :root[data-theme="light"][data-bg-scene="kite"] .btn-gold:hover{
-  background:#0277bd;
+  background:#cc5c00;
   color:#ffffff;
-  box-shadow:0 14px 36px rgba(2,119,189,.44);
+  box-shadow:0 14px 36px rgba(204,92,0,.44);
 }
 :root[data-theme="light"][data-bg-scene="kite"] .btn-ghost:hover,
 :root[data-theme="light"][data-bg-scene="kite"] .sk-filter-btn:hover,
@@ -1114,48 +1304,48 @@ body::after{
 :root[data-theme="light"][data-bg-scene="kite"] .app-showcase-card:hover .app-sc-cta-btn,
 :root[data-theme="light"][data-bg-scene="kite"] .app-sc-cta-btn:hover,
 :root[data-theme="light"][data-bg-scene="kite"] .copy-upi-btn:hover{
-  background:#d4effd;
-  color:#01385c;
+  background:#ffdfba;
+  color:#4a1f00;
 }
-:root[data-theme="light"][data-bg-scene="kite"] .sk-filter-btn.active{box-shadow:0 4px 16px rgba(2,119,189,.24)}
-:root[data-theme="light"][data-bg-scene="kite"] .sk-filter-btn.active .sk-count{color:#01385c}
+:root[data-theme="light"][data-bg-scene="kite"] .sk-filter-btn.active{box-shadow:0 4px 16px rgba(217,98,0,.24)}
+:root[data-theme="light"][data-bg-scene="kite"] .sk-filter-btn.active .sk-count{color:#4a1f00}
 :root[data-theme="light"][data-bg-scene="kite"] .app-showcase-card,
 :root[data-theme="light"][data-bg-scene="kite"] .proj,
 :root[data-theme="light"][data-bg-scene="kite"] .contact-card,
 :root[data-theme="light"][data-bg-scene="kite"] .donate-card{
-  background:rgba(255,255,255,.84);
+  background:rgba(255,252,247,.86);
 }
-:root[data-theme="light"][data-bg-scene="kite"] .skill-card{background:rgba(255,255,255,.92)}
+:root[data-theme="light"][data-bg-scene="kite"] .skill-card{background:rgba(255,252,247,.93)}
 @media(max-width:760px){
   :root[data-theme="light"][data-bg-scene="kite"] .app-showcase-card,
   :root[data-theme="light"][data-bg-scene="kite"] .proj,
   :root[data-theme="light"][data-bg-scene="kite"] .contact-card,
   :root[data-theme="light"][data-bg-scene="kite"] .donate-card{
-    background:rgba(255,255,255,.92);
+    background:rgba(255,252,247,.93);
   }
 }
 @media(prefers-color-scheme:light){
   :root:not([data-theme="dark"])[data-bg-scene="kite"]{
-    --gold:#0277bd;
-    --gold-dark:#01579b;
-    --gold-dim:rgba(2,119,189,.12);
-    --gold-mid:rgba(2,119,189,.19);
-    --gold-glow:rgba(2,119,189,.32);
-    --bg:#f1faff;
+    --gold:#b85300;
+    --gold-dark:#8c3d00;
+    --gold-dim:rgba(217,98,0,.13);
+    --gold-mid:rgba(217,98,0,.2);
+    --gold-glow:rgba(230,109,0,.34);
+    --bg:#fff8ed;
     --s1:#ffffff;
-    --s2:#e3f4fc;
-    --s3:#d2ecf9;
-    --s4:#bce1f4;
-    --text:#102432;
-    --text2:rgba(16,36,50,.72);
-    --text3:rgba(16,36,50,.46);
-    --nav-bg:rgba(255,255,255,.9);
+    --s2:#ffefd6;
+    --s3:#ffe3ba;
+    --s4:#ffd49c;
+    --text:#2a1808;
+    --text2:rgba(42,24,8,.74);
+    --text3:rgba(42,24,8,.48);
+    --nav-bg:rgba(255,251,244,.9);
   }
-  :root:not([data-theme="dark"])[data-bg-scene="kite"] nav a{color:#0b4b75}
+  :root:not([data-theme="dark"])[data-bg-scene="kite"] nav a{color:#7a3700}
   :root:not([data-theme="dark"])[data-bg-scene="kite"] nav a:hover,
-  :root:not([data-theme="dark"])[data-bg-scene="kite"] nav a.active{background:#d4effd;color:#01385c}
-  :root:not([data-theme="dark"])[data-bg-scene="kite"] .btn-gold{background:#0288d1;color:#ffffff;box-shadow:0 8px 24px rgba(2,136,209,.32)}
-  :root:not([data-theme="dark"])[data-bg-scene="kite"] .btn-gold:hover{background:#0277bd;color:#ffffff}
+  :root:not([data-theme="dark"])[data-bg-scene="kite"] nav a.active{background:#ffdfba;color:#4a1f00}
+  :root:not([data-theme="dark"])[data-bg-scene="kite"] .btn-gold{background:#e66d00;color:#ffffff;box-shadow:0 8px 24px rgba(230,109,0,.32)}
+  :root:not([data-theme="dark"])[data-bg-scene="kite"] .btn-gold:hover{background:#cc5c00;color:#ffffff}
   :root:not([data-theme="dark"])[data-bg-scene="kite"] .btn-ghost:hover,
   :root:not([data-theme="dark"])[data-bg-scene="kite"] .sk-filter-btn:hover,
   :root:not([data-theme="dark"])[data-bg-scene="kite"] .sk-filter-btn.active,
@@ -1165,17 +1355,240 @@ body::after{
   :root:not([data-theme="dark"])[data-bg-scene="kite"] .app-showcase-card:hover .app-sc-cta-btn,
   :root:not([data-theme="dark"])[data-bg-scene="kite"] .app-sc-cta-btn:hover,
   :root:not([data-theme="dark"])[data-bg-scene="kite"] .copy-upi-btn:hover{
-    background:#d4effd;color:#01385c;
+    background:#ffdfba;color:#4a1f00;
   }
   :root:not([data-theme="dark"])[data-bg-scene="kite"] .app-showcase-card,
   :root:not([data-theme="dark"])[data-bg-scene="kite"] .proj,
   :root:not([data-theme="dark"])[data-bg-scene="kite"] .contact-card,
   :root:not([data-theme="dark"])[data-bg-scene="kite"] .donate-card{
-    background:rgba(255,255,255,.84);
+    background:rgba(255,252,247,.86);
   }
-  :root:not([data-theme="dark"])[data-bg-scene="kite"] .skill-card{background:rgba(255,255,255,.92)}
-  :root:not([data-theme="dark"]) #scene-toggle.is-kite{color:#0277bd}
-  :root:not([data-theme="dark"]) #scene-toggle.is-kite svg.icon{filter:drop-shadow(0 0 6px rgba(2,119,189,.4))}
+  :root:not([data-theme="dark"])[data-bg-scene="kite"] .skill-card{background:rgba(255,252,247,.93)}
+  :root:not([data-theme="dark"]) #scene-toggle.is-kite{color:#d96200}
+  :root:not([data-theme="dark"]) #scene-toggle.is-kite svg.icon{filter:drop-shadow(0 0 6px rgba(255,140,0,.48))}
+}
+
+/* ── MISTY RIVER THEME (4th Scene Theme) ── */
+#scene-toggle.is-river{color:#7fdbda}
+#scene-toggle.is-river svg.icon{filter:drop-shadow(0 0 7px rgba(127,219,218,.82)) drop-shadow(0 0 2px rgba(255,255,255,.45))}
+:root[data-theme="light"] #scene-toggle.is-river{color:#2f6b62}
+:root[data-theme="light"] #scene-toggle.is-river svg.icon{filter:drop-shadow(0 0 6px rgba(47,107,98,.42))}
+
+.site-river-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  overflow:hidden;
+  background:linear-gradient(180deg,var(--river-sky-1) 0%,var(--river-sky-2) 56%,var(--river-sky-3) 100%);
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .55s var(--ease),visibility .55s var(--ease),background .35s var(--ease);
+}
+.site-river-svg{
+  position:absolute;
+  inset:-36px;
+  width:calc(100% + 72px);
+  height:calc(100% + 72px);
+  display:block;
+  pointer-events:none;
+}
+:root[data-bg-scene="river"] #river-layer-sky,
+:root[data-bg-scene="river"] #river-layer-mist,
+:root[data-bg-scene="river"] #river-layer-far,
+:root[data-bg-scene="river"] #river-layer-mid,
+:root[data-bg-scene="river"] #river-layer-fore{
+  will-change:transform;
+}
+:root[data-bg-scene="river"] .site-river-backdrop{
+  opacity:1;
+  visibility:visible;
+}
+:root[data-bg-scene="river"] .m3-mountain-backdrop,
+:root[data-bg-scene="river"] .m3-bg-floaters,
+:root[data-bg-scene="river"] .amb,
+:root[data-bg-scene="river"] #cg{
+  opacity:0!important;
+  visibility:hidden;
+}
+:root[data-bg-scene="river"] body::after{opacity:0}
+:root[data-bg-scene="river"]{
+  --gold:#7fdbda;
+  --gold-dark:#45a29e;
+  --gold-dim:rgba(127,219,218,.15);
+  --gold-mid:rgba(127,219,218,.24);
+  --gold-glow:rgba(127,219,218,.38);
+  --bg:#0c161b;
+  --s1:#132128;
+  --s2:#1b2d36;
+  --s3:#233a45;
+  --s4:#2d4855;
+  --text:#ebf5f4;
+  --text2:rgba(235,245,244,.72);
+  --text3:rgba(235,245,244,.45);
+  --nav-bg:rgba(19,33,40,.88);
+}
+:root[data-bg-scene="river"] #scroll-progress{
+  background:linear-gradient(90deg,#45a29e,#b2dfdb,#7fdbda);
+  box-shadow:0 0 12px rgba(127,219,218,.75);
+}
+:root[data-bg-scene="river"] ::-webkit-scrollbar-thumb{background:rgba(127,219,218,.35)}
+:root[data-bg-scene="river"] .nav-sep{background:rgba(127,219,218,.25)}
+:root[data-bg-scene="river"] .btn-gold{
+  background:#7fdbda;
+  color:#082022;
+  box-shadow:0 8px 24px rgba(69,162,158,.38);
+}
+:root[data-bg-scene="river"] .btn-gold:hover{
+  background:#a7ebe9;
+  color:#05181a;
+  box-shadow:0 14px 36px rgba(127,219,218,.52);
+}
+:root[data-bg-scene="river"] .btn-ghost:hover{
+  background:rgba(127,219,218,.2);
+  border-color:rgba(127,219,218,.45);
+}
+:root[data-bg-scene="river"] .hero-pfp-wrap:hover{
+  box-shadow:0 30px 80px var(--sh-8),0 0 36px rgba(127,219,218,.38);
+}
+:root[data-bg-scene="river"] .sk-filter-btn.active{
+  background:#7fdbda;
+  color:#082022;
+  box-shadow:0 4px 18px rgba(69,162,158,.38);
+}
+:root[data-bg-scene="river"] .sk-toggle-btn:hover,
+:root[data-bg-scene="river"] .proj:hover .proj-arr,
+:root[data-bg-scene="river"] .app-showcase-card:hover .app-sc-cta-btn,
+:root[data-bg-scene="river"] .app-sc-cta-btn:hover{
+  background:#7fdbda;
+  color:#082022;
+}
+:root[data-bg-scene="river"] .contact-card::after{
+  background:radial-gradient(520px circle at var(--cmx, 50%) var(--cmy, 50%), rgba(127,219,218,.18) 0%, rgba(127,219,218,.04) 45%, transparent 70%);
+}
+:root[data-bg-scene="river"] .upi-badge-chip,
+:root[data-bg-scene="river"] .copy-upi-btn{
+  border-color:rgba(127,219,218,.32);
+}
+:root[data-bg-scene="river"] .app-showcase-card,
+:root[data-bg-scene="river"] .proj,
+:root[data-bg-scene="river"] .contact-card,
+:root[data-bg-scene="river"] .donate-card{
+  background:rgba(19,33,40,.92);
+}
+:root[data-bg-scene="river"] .skill-card{background:rgba(19,33,40,.9)}
+@media(max-width:760px){
+  :root[data-bg-scene="river"] .app-showcase-card,
+  :root[data-bg-scene="river"] .proj,
+  :root[data-bg-scene="river"] .contact-card,
+  :root[data-bg-scene="river"] .donate-card{
+    background:rgba(19,33,40,.9);
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+  }
+}
+
+/* Light Mode + River Mode (Misty Morning Lakeside & Sage Palette) */
+:root[data-theme="light"][data-bg-scene="river"]{
+  --gold:#2f6b62;
+  --gold-dark:#1f4c45;
+  --gold-dim:rgba(47,107,98,.13);
+  --gold-mid:rgba(47,107,98,.2);
+  --gold-glow:rgba(47,107,98,.34);
+  --bg:#f3f2ed;
+  --s1:#ffffff;
+  --s2:#e8e6de;
+  --s3:#dcd9ce;
+  --s4:#cecabd;
+  --text:#1c2220;
+  --text2:rgba(28,34,32,.74);
+  --text3:rgba(28,34,32,.48);
+  --nav-bg:rgba(250,249,245,.9);
+}
+:root[data-theme="light"][data-bg-scene="river"] nav a{color:#2f5c54}
+:root[data-theme="light"][data-bg-scene="river"] nav a:hover,
+:root[data-theme="light"][data-bg-scene="river"] nav a.active{background:#dce9e5;color:#143630}
+:root[data-theme="light"][data-bg-scene="river"] .btn-gold{
+  background:#2f6b62;
+  color:#ffffff;
+  box-shadow:0 8px 24px rgba(47,107,98,.3);
+}
+:root[data-theme="light"][data-bg-scene="river"] .btn-gold:hover{
+  background:#22524a;
+  color:#ffffff;
+  box-shadow:0 14px 36px rgba(34,82,74,.42);
+}
+:root[data-theme="light"][data-bg-scene="river"] .btn-ghost:hover,
+:root[data-theme="light"][data-bg-scene="river"] .sk-filter-btn:hover,
+:root[data-theme="light"][data-bg-scene="river"] .sk-filter-btn.active,
+:root[data-theme="light"][data-bg-scene="river"] .sk-toggle-btn:hover,
+:root[data-theme="light"][data-bg-scene="river"] .proj:hover .proj-arr,
+:root[data-theme="light"][data-bg-scene="river"] .skill-card:hover .sk-ext-badge,
+:root[data-theme="light"][data-bg-scene="river"] .app-showcase-card:hover .app-sc-cta-btn,
+:root[data-theme="light"][data-bg-scene="river"] .app-sc-cta-btn:hover,
+:root[data-theme="light"][data-bg-scene="river"] .copy-upi-btn:hover{
+  background:#dce9e5;
+  color:#143630;
+}
+:root[data-theme="light"][data-bg-scene="river"] .sk-filter-btn.active{box-shadow:0 4px 16px rgba(47,107,98,.24)}
+:root[data-theme="light"][data-bg-scene="river"] .sk-filter-btn.active .sk-count{color:#143630}
+:root[data-theme="light"][data-bg-scene="river"] .app-showcase-card,
+:root[data-theme="light"][data-bg-scene="river"] .proj,
+:root[data-theme="light"][data-bg-scene="river"] .contact-card,
+:root[data-theme="light"][data-bg-scene="river"] .donate-card{
+  background:rgba(255,255,252,.86);
+}
+:root[data-theme="light"][data-bg-scene="river"] .skill-card{background:rgba(255,255,252,.93)}
+@media(max-width:760px){
+  :root[data-theme="light"][data-bg-scene="river"] .app-showcase-card,
+  :root[data-theme="light"][data-bg-scene="river"] .proj,
+  :root[data-theme="light"][data-bg-scene="river"] .contact-card,
+  :root[data-theme="light"][data-bg-scene="river"] .donate-card{
+    background:rgba(255,255,252,.93);
+  }
+}
+@media(prefers-color-scheme:light){
+  :root:not([data-theme="dark"])[data-bg-scene="river"]{
+    --gold:#2f6b62;
+    --gold-dark:#1f4c45;
+    --gold-dim:rgba(47,107,98,.13);
+    --gold-mid:rgba(47,107,98,.2);
+    --gold-glow:rgba(47,107,98,.34);
+    --bg:#f3f2ed;
+    --s1:#ffffff;
+    --s2:#e8e6de;
+    --s3:#dcd9ce;
+    --s4:#cecabd;
+    --text:#1c2220;
+    --text2:rgba(28,34,32,.74);
+    --text3:rgba(28,34,32,.48);
+    --nav-bg:rgba(250,249,245,.9);
+  }
+  :root:not([data-theme="dark"])[data-bg-scene="river"] nav a{color:#2f5c54}
+  :root:not([data-theme="dark"])[data-bg-scene="river"] nav a:hover,
+  :root:not([data-theme="dark"])[data-bg-scene="river"] nav a.active{background:#dce9e5;color:#143630}
+  :root:not([data-theme="dark"])[data-bg-scene="river"] .btn-gold{background:#2f6b62;color:#ffffff;box-shadow:0 8px 24px rgba(47,107,98,.3)}
+  :root:not([data-theme="dark"])[data-bg-scene="river"] .btn-gold:hover{background:#22524a;color:#ffffff}
+  :root:not([data-theme="dark"])[data-bg-scene="river"] .btn-ghost:hover,
+  :root:not([data-theme="dark"])[data-bg-scene="river"] .sk-filter-btn:hover,
+  :root:not([data-theme="dark"])[data-bg-scene="river"] .sk-filter-btn.active,
+  :root:not([data-theme="dark"])[data-bg-scene="river"] .sk-toggle-btn:hover,
+  :root:not([data-theme="dark"])[data-bg-scene="river"] .proj:hover .proj-arr,
+  :root:not([data-theme="dark"])[data-bg-scene="river"] .skill-card:hover .sk-ext-badge,
+  :root:not([data-theme="dark"])[data-bg-scene="river"] .app-showcase-card:hover .app-sc-cta-btn,
+  :root:not([data-theme="dark"])[data-bg-scene="river"] .app-sc-cta-btn:hover,
+  :root:not([data-theme="dark"])[data-bg-scene="river"] .copy-upi-btn:hover{
+    background:#dce9e5;color:#143630;
+  }
+  :root:not([data-theme="dark"])[data-bg-scene="river"] .app-showcase-card,
+  :root:not([data-theme="dark"])[data-bg-scene="river"] .proj,
+  :root:not([data-theme="dark"])[data-bg-scene="river"] .contact-card,
+  :root:not([data-theme="dark"])[data-bg-scene="river"] .donate-card{
+    background:rgba(255,255,252,.86);
+  }
+  :root:not([data-theme="dark"])[data-bg-scene="river"] .skill-card{background:rgba(255,255,252,.93)}
+  :root:not([data-theme="dark"]) #scene-toggle.is-river{color:#2f6b62}
+  :root:not([data-theme="dark"]) #scene-toggle.is-river svg.icon{filter:drop-shadow(0 0 6px rgba(47,107,98,.42))}
 }
 
 /* ── NAV ── */
@@ -1686,7 +2099,8 @@ nav a:hover,nav a.active{
   transition:opacity .5s var(--ease),visibility .5s var(--ease),background .35s var(--ease);
 }
 :root[data-bg-scene="village"] .about-dream-bg,
-:root[data-bg-scene="kite"] .about-dream-bg{
+:root[data-bg-scene="kite"] .about-dream-bg,
+:root[data-bg-scene="river"] .about-dream-bg{
   opacity:0;visibility:hidden;
 }
 .about-kite-bg{
@@ -1701,6 +2115,122 @@ nav a:hover,nav a.active{
 }
 :root[data-bg-scene="kite"] .about-left{
   background:var(--kite-left-bg);
+}
+.about-river-bg{
+  position:absolute;inset:0;z-index:0;
+  pointer-events:none;overflow:hidden;border-radius:inherit;
+  background:linear-gradient(180deg,var(--river-sky-1) 0%,var(--river-sky-2) 54%,var(--river-sky-3) 100%);
+  opacity:0;visibility:hidden;
+  transition:opacity .5s var(--ease),visibility .5s var(--ease),background .35s var(--ease);
+}
+:root[data-bg-scene="river"] .about-river-bg{
+  opacity:1;visibility:visible;
+}
+:root[data-bg-scene="river"] .about-left{
+  background:var(--river-left-bg);
+}
+.about-river-svg{
+  position:absolute;inset:0;width:100%;height:100%;
+  display:block;pointer-events:none;z-index:0;
+}
+.about-river-scrim{
+  position:absolute;inset:0;z-index:1;
+  background:var(--river-scrim);
+  pointer-events:none;
+}
+.river-star{opacity:var(--river-star-op);transition:opacity .4s var(--ease)}
+.river-firefly{opacity:var(--river-firefly-op)}
+.river-mist-layer{opacity:var(--river-mist-op);transition:opacity .45s var(--ease)}
+.river-fog-card{animation:riverFogCard 24s ease-in-out infinite alternate}
+.river-fog-card-2{animation-duration:30s;animation-delay:-11s}
+.river-shimmer{animation:riverShimmer 6.5s ease-in-out infinite alternate}
+.river-shimmer-2{animation-duration:8.2s;animation-delay:-3s}
+.river-reed-sway{transform-box:fill-box;transform-origin:50% 100%;animation:vilSway 5.5s ease-in-out infinite alternate}
+.river-reed-sway-2{transform-box:fill-box;transform-origin:50% 100%;animation:vilSway 6.6s ease-in-out -2.4s infinite alternate}
+.river-grass-sway{transform-box:fill-box;transform-origin:50% 100%;animation:riverGrassSway 4.8s ease-in-out infinite alternate}
+.river-grass-sway-2{transform-box:fill-box;transform-origin:50% 100%;animation:riverGrassSway 5.6s ease-in-out -1.9s infinite alternate}
+.river-grass-sway-3{transform-box:fill-box;transform-origin:50% 100%;animation:riverGrassSway 4.3s ease-in-out -3.1s infinite alternate}
+.river-bush-rustle{transform-box:fill-box;transform-origin:50% 100%;animation:riverBushRustle 7.2s ease-in-out infinite alternate}
+.river-willow-sway{transform-box:fill-box;transform-origin:50% 0%;animation:riverWillowSway 6.4s ease-in-out infinite alternate}
+.river-lily-bob{transform-box:fill-box;transform-origin:50% 50%;animation:riverLilyBob 5.8s ease-in-out infinite alternate}
+.river-fire-glow{transform-box:fill-box;transform-origin:50% 60%;animation:riverFireGlow 2.4s ease-in-out infinite alternate}
+.river-flame-outer{transform-box:fill-box;transform-origin:50% 100%;animation:riverFlameOuter 1.35s ease-in-out infinite alternate}
+.river-flame-inner{transform-box:fill-box;transform-origin:50% 100%;animation:riverFlameInner 0.95s ease-in-out -0.35s infinite alternate}
+.river-ember{transform-box:fill-box;transform-origin:50% 50%;animation:riverEmberRise 3.1s ease-out infinite}
+.river-ember-2{animation-duration:3.7s;animation-delay:-1.2s}
+.river-ember-3{animation-duration:2.8s;animation-delay:-2.1s}
+.river-smoke-wisp{transform-box:fill-box;transform-origin:50% 50%;animation:riverSmokeWisp 6.4s ease-out infinite}
+.river-smoke-wisp-2{animation-delay:-3.2s}
+.river-dragonfly-hover{transform-box:fill-box;transform-origin:50% 50%;animation:riverDragonflyHover 7.6s ease-in-out infinite alternate}
+.river-dragonfly-wing{transform-box:fill-box;transform-origin:50% 100%;animation:kiteBirdFlap .18s ease-in-out infinite alternate}
+.river-duck-idle{transform-box:fill-box;transform-origin:50% 80%;animation:riverDuckIdle 4.6s ease-in-out infinite alternate}
+.kite-tw-card{animation:kiteTwCard 14s linear infinite}
+@keyframes riverFogCard{
+  0%{transform:translateX(-28px) translateY(0px)}
+  100%{transform:translateX(34px) translateY(4px)}
+}
+@keyframes riverGrassSway{
+  0%{transform:rotate(-3.2deg) skewX(-1.5deg)}
+  100%{transform:rotate(4deg) skewX(2deg)}
+}
+@keyframes riverBushRustle{
+  0%{transform:scaleX(1) scaleY(1) translateX(-1px)}
+  100%{transform:scaleX(1.022) scaleY(0.985) translateX(1.5px)}
+}
+@keyframes riverWillowSway{
+  0%{transform:rotate(-2.4deg)}
+  100%{transform:rotate(3.2deg)}
+}
+@keyframes riverLilyBob{
+  0%{transform:translate(0px,0px) rotate(-1deg)}
+  100%{transform:translate(4px,-1.6px) rotate(1.5deg)}
+}
+@keyframes riverFireGlow{
+  0%{transform:scale(0.95);opacity:.66}
+  50%{transform:scale(1.04);opacity:.86}
+  100%{transform:scale(1);opacity:.74}
+}
+@keyframes riverFlameOuter{
+  0%{transform:scaleX(0.95) scaleY(0.92) skewX(-3deg)}
+  50%{transform:scaleX(1.03) scaleY(1.06) skewX(2.5deg)}
+  100%{transform:scaleX(0.98) scaleY(0.97) skewX(-1.5deg)}
+}
+@keyframes riverFlameInner{
+  0%{transform:scaleX(1.04) scaleY(0.94) skewX(2deg)}
+  100%{transform:scaleX(0.92) scaleY(1.08) skewX(-3deg)}
+}
+@keyframes riverEmberRise{
+  0%{transform:translate(0px,0px) scale(1);opacity:0}
+  15%{opacity:.95}
+  65%{transform:translate(-5px,-18px) scale(0.75);opacity:.72}
+  100%{transform:translate(4px,-32px) scale(0.25);opacity:0}
+}
+@keyframes riverSmokeWisp{
+  0%{transform:translate(0px,0px) scale(0.55);opacity:0}
+  18%{opacity:.34}
+  70%{transform:translate(8px,-26px) scale(1.15);opacity:.18}
+  100%{transform:translate(16px,-46px) scale(1.5);opacity:0}
+}
+@keyframes riverDragonflyHover{
+  0%{transform:translate(0px,0px) rotate(-4deg)}
+  35%{transform:translate(16px,-7px) rotate(3deg)}
+  70%{transform:translate(28px,-2px) rotate(-2deg)}
+  100%{transform:translate(10px,-10px) rotate(5deg)}
+}
+@keyframes riverDuckIdle{
+  0%{transform:translateY(0px) rotate(-1.5deg)}
+  100%{transform:translateY(-1.5px) rotate(2deg)}
+}
+@keyframes riverShimmer{
+  0%{transform:translateX(-14px);opacity:.42}
+  100%{transform:translateX(16px);opacity:.82}
+}
+@keyframes kiteTwCard{
+  0%{transform:translate(270px,376px) rotate(0deg)}
+  25%{transform:translate(450px,373px) rotate(220deg)}
+  50%{transform:translate(630px,377px) rotate(440deg)}
+  75%{transform:translate(790px,374px) rotate(660deg)}
+  100%{transform:translate(940px,378px) rotate(880deg)}
 }
 .about-kite-svg{
   position:absolute;inset:0;width:100%;height:100%;
@@ -1722,13 +2252,64 @@ nav a:hover,nav a.active{
     background:linear-gradient(180deg,rgba(11,26,38,.78) 0%,rgba(15,36,52,.44) 56%,rgba(15,36,52,0) 76%);
   }
   :root[data-theme="light"][data-bg-scene="kite"] .about-kite-scrim{
-    background:linear-gradient(180deg,rgba(241,250,255,.86) 0%,rgba(241,250,255,.5) 56%,rgba(241,250,255,0) 76%);
+    background:linear-gradient(180deg,rgba(255,248,236,.86) 0%,rgba(255,248,236,.48) 56%,rgba(255,248,236,0) 76%);
   }
+  :root[data-bg-scene="river"] .about-river-scrim{
+    background:linear-gradient(180deg,rgba(12,22,27,.78) 0%,rgba(18,32,39,.44) 56%,rgba(18,32,39,0) 76%);
+  }
+  :root[data-theme="light"][data-bg-scene="river"] .about-river-scrim{
+    background:linear-gradient(180deg,rgba(244,243,239,.86) 0%,rgba(244,243,239,.48) 56%,rgba(244,243,239,0) 76%);
+  }
+}
+/* Pause CSS keyframe animations on inactive scenes, hidden blobs, and offscreen About SVGs */
+:root[data-bg-scene="village"] .amb,
+:root[data-bg-scene="kite"] .amb,
+:root[data-bg-scene="river"] .amb{display:none!important}
+:root[data-bg-scene="village"] .m3-mountain-backdrop *,
+:root[data-bg-scene="village"] .m3-bg-floaters *,
+:root[data-bg-scene="village"] .about-dream-bg *,
+:root[data-bg-scene="kite"] .m3-mountain-backdrop *,
+:root[data-bg-scene="kite"] .m3-bg-floaters *,
+:root[data-bg-scene="kite"] .about-dream-bg *,
+:root[data-bg-scene="river"] .m3-mountain-backdrop *,
+:root[data-bg-scene="river"] .m3-bg-floaters *,
+:root[data-bg-scene="river"] .about-dream-bg *,
+:root:not([data-scene-morph="true"]):not([data-bg-scene="village"]) .site-village-backdrop *,
+:root:not([data-scene-morph="true"]):not([data-bg-scene="village"]) .about-village-bg *,
+:root:not([data-scene-morph="true"]):not([data-bg-scene="kite"]) .site-kite-backdrop *,
+:root:not([data-scene-morph="true"]):not([data-bg-scene="kite"]) .about-kite-bg *,
+:root:not([data-scene-morph="true"]):not([data-bg-scene="river"]) .site-river-backdrop *,
+:root:not([data-scene-morph="true"]):not([data-bg-scene="river"]) .about-river-bg *,
+:root[data-about-offscreen="true"] .about-wrap svg,
+:root[data-about-offscreen="true"] .about-wrap svg *{
+  animation-play-state:paused!important;
 }
 .kite-fly{transform-box:fill-box;transform-origin:50% 50%;animation:kiteFly 4.8s ease-in-out infinite alternate}
 .kite-tail-wave{transform-box:fill-box;transform-origin:100% 0%;animation:kiteTailWave 3.2s ease-in-out infinite alternate}
 .kite-spool-sway{transform-box:fill-box;transform-origin:50% 100%;animation:kiteSpoolSway 4s ease-in-out infinite alternate}
+.kite-pinwheel-spin{transform-box:fill-box;transform-origin:50% 50%;animation:sunRaysSpin 4.5s linear infinite}
+.kite-pinwheel-slow{animation-duration:6.8s}
+.kite-butterfly{transform-box:fill-box;transform-origin:50% 50%;animation:kiteButterfly 4.4s ease-in-out infinite alternate}
+.kite-butterfly-2{animation-duration:5.2s;animation-delay:-2.1s}
+.kite-wing-flap{transform-box:fill-box;transform-origin:50% 50%;animation:kiteWingFlap .46s ease-in-out infinite alternate}
+.kite-bird-soar{animation:kiteBirdSoar 28s linear infinite}
+.kite-bird-soar-2{animation:kiteBirdSoar 32s linear -14s infinite}
+.kite-bird-soar-card{animation:kiteBirdSoarCard 18s linear -5s infinite}
+.kite-bird-flap{transform-box:fill-box;transform-origin:50% 100%;animation:kiteBirdFlap .42s ease-in-out infinite alternate}
+.kite-bird-flap-2{animation-duration:.49s;animation-delay:-.21s}
+.kite-breeze-pulse{animation:kiteBreezePulse 5s ease-in-out infinite alternate}
 .kite-star{opacity:var(--kite-star-op);transition:opacity .4s var(--ease)}
+.kite-autumn-layer{opacity:var(--kite-autumn-op);transition:opacity .45s var(--ease)}
+.kite-autumn-leaf{transform-box:fill-box;transform-origin:50% 50%;animation:kiteLeafDrift 8.5s ease-in-out infinite}
+.kite-autumn-leaf-2{animation-duration:10.5s;animation-delay:-3.4s}
+.kite-autumn-leaf-3{animation-duration:9.2s;animation-delay:-6.1s}
+@keyframes kiteLeafDrift{
+  0%{transform:translate(-18px,-24px) rotate(-18deg);opacity:0}
+  18%{opacity:.92}
+  55%{transform:translate(22px,26px) rotate(32deg);opacity:.88}
+  85%{opacity:.78}
+  100%{transform:translate(56px,74px) rotate(78deg);opacity:0}
+}
 @keyframes kiteFly{
   0%{transform:rotate(-3.5deg)}
   50%{transform:rotate(2deg)}
@@ -1742,8 +2323,35 @@ nav a:hover,nav a.active{
   0%{transform:rotate(-1.2deg)}
   100%{transform:rotate(1.2deg)}
 }
+@keyframes kiteButterfly{
+  0%{transform:translate(0,0) rotate(-6deg)}
+  50%{transform:translate(7px,-10px) rotate(4deg)}
+  100%{transform:translate(13px,-4px) rotate(9deg)}
+}
+@keyframes kiteWingFlap{
+  0%{transform:scaleX(1)}
+  100%{transform:scaleX(.42)}
+}
+@keyframes kiteBirdSoar{
+  0%{transform:translateX(-140px) translateY(6px)}
+  50%{transform:translateX(840px) translateY(-10px)}
+  100%{transform:translateX(1760px) translateY(2px)}
+}
+@keyframes kiteBirdSoarCard{
+  0%{transform:translateX(-60px) translateY(4px)}
+  50%{transform:translateX(440px) translateY(-7px)}
+  100%{transform:translateX(950px) translateY(2px)}
+}
+@keyframes kiteBirdFlap{
+  0%{transform:scaleY(1) scaleX(1)}
+  100%{transform:scaleY(-.65) scaleX(.9)}
+}
+@keyframes kiteBreezePulse{
+  0%{opacity:.2;transform:translateX(-6px)}
+  100%{opacity:.62;transform:translateX(8px)}
+}
 @media(prefers-reduced-motion:reduce){
-  .kite-fly,.kite-tail-wave,.kite-spool-sway{animation:none!important}
+  .kite-fly,.kite-tail-wave,.kite-spool-sway,.kite-pinwheel-spin,.kite-butterfly,.kite-wing-flap,.kite-bird-soar,.kite-bird-soar-2,.kite-bird-soar-card,.kite-bird-flap,.kite-breeze-pulse,.kite-autumn-leaf,.river-shimmer,.river-reed-sway,.river-reed-sway-2,.river-fog-card,.river-grass-sway,.river-grass-sway-2,.river-grass-sway-3,.river-bush-rustle,.river-willow-sway,.river-lily-bob,.river-fire-glow,.river-flame-outer,.river-flame-inner,.river-ember,.river-smoke-wisp,.river-dragonfly-hover,.river-dragonfly-wing,.river-duck-idle,.kite-tw-card{animation:none!important}
 }
 .about-dream-svg{
   position:absolute;inset:0;width:100%;height:100%;
@@ -1797,6 +2405,17 @@ nav a:hover,nav a.active{
 .vil-smoke-2{animation-delay:-1.8s}
 .vil-smoke-3{animation-delay:-3.6s}
 .vil-lantern-halo{transform-box:fill-box;transform-origin:50% 50%;animation:vilLantern 3.8s ease-in-out infinite}
+.vil-boat-bob{transform-box:fill-box;transform-origin:50% 70%;animation:vilBoatBob 3.6s ease-in-out infinite alternate}
+.vil-ripple-ring{transform-box:fill-box;transform-origin:50% 50%;animation:vilRippleRing 3.4s ease-out infinite}
+.vil-firefly{transform-box:fill-box;transform-origin:50% 50%;animation:vilFirefly 4.2s ease-in-out infinite alternate}
+.vil-firefly-2{animation-duration:5.1s;animation-delay:-1.7s}
+.vil-firefly-3{animation-duration:4.7s;animation-delay:-3.1s}
+.vil-vane-rock{transform-box:fill-box;transform-origin:50% 80%;animation:vilVaneRock 5.2s ease-in-out infinite alternate}
+.vil-mist-drift{animation:vilMistDrift 11s ease-in-out infinite alternate}
+:root[data-theme="light"] .vil-firefly{opacity:0!important;animation:none!important}
+@media(prefers-color-scheme:light){
+  :root:not([data-theme="dark"]) .vil-firefly{opacity:0!important;animation:none!important}
+}
 @keyframes vilCloudSailA{0%{transform:translateX(-320px)}100%{transform:translateX(980px)}}
 @keyframes vilCloudSailB{0%{transform:translateX(960px)}100%{transform:translateX(-360px)}}
 @keyframes vilCloudSailC{0%{transform:translateX(-280px)}100%{transform:translateX(960px)}}
@@ -1810,8 +2429,29 @@ nav a:hover,nav a.active{
   0%,100%{opacity:.68}
   50%{opacity:1}
 }
+@keyframes vilBoatBob{
+  0%{transform:translateY(0) rotate(-3deg)}
+  100%{transform:translateY(-2.5px) rotate(3deg)}
+}
+@keyframes vilRippleRing{
+  0%{transform:scale(.55);opacity:.65}
+  100%{transform:scale(1.65);opacity:0}
+}
+@keyframes vilFirefly{
+  0%{transform:translate(0,0) scale(.85);opacity:.28}
+  50%{opacity:.95}
+  100%{transform:translate(6px,-9px) scale(1.15);opacity:.42}
+}
+@keyframes vilVaneRock{
+  0%{transform:rotate(-9deg)}
+  100%{transform:rotate(11deg)}
+}
+@keyframes vilMistDrift{
+  0%{transform:translateX(-18px)}
+  100%{transform:translateX(22px)}
+}
 @media(prefers-reduced-motion:reduce){
-  .vil-cloud-sail-a,.vil-cloud-sail-b,.vil-cloud-sail-c,.vil-sway,.vil-sway-2,.vil-smoke,.vil-lantern-halo{animation:none!important}
+  .vil-cloud-sail-a,.vil-cloud-sail-b,.vil-cloud-sail-c,.vil-sway,.vil-sway-2,.vil-smoke,.vil-lantern-halo,.vil-boat-bob,.vil-ripple-ring,.vil-firefly,.vil-vane-rock,.vil-mist-drift{animation:none!important}
 }
 .about-left{
   position:relative;z-index:2;
@@ -5255,9 +5895,39 @@ footer span{color:var(--gold)}
   }
 }
 </style>
+<script>
+(function(){
+  var featured = ['village', 'kite', 'river'];
+  var navEntry = (typeof performance !== 'undefined' && performance.getEntriesByType)
+    ? performance.getEntriesByType('navigation')[0]
+    : null;
+  var isReload = navEntry
+    ? navEntry.type === 'reload'
+    : (typeof performance !== 'undefined' && performance.navigation && performance.navigation.type === 1);
+  var sessPrev = null;
+  var localPrev = null;
+  try { sessPrev = sessionStorage.getItem('svhp-last-featured'); } catch(e) {}
+  try { localPrev = localStorage.getItem('svhp-last-featured'); } catch(e) {}
+  var prev = isReload ? (sessPrev || localPrev) : null;
+  var hasPrev = isReload && prev && featured.indexOf(prev) !== -1;
+  var avoid = hasPrev ? prev : (localPrev && featured.indexOf(localPrev) !== -1 ? localPrev : null);
+  var pool = avoid ? featured.filter(function(s){ return s !== avoid; }) : featured;
+  var next = pool[Math.floor(Math.random() * pool.length)];
+  window.__prevBgScene = hasPrev ? prev : null;
+  window.__initialBgScene = next;
+  try {
+    sessionStorage.setItem('svhp-last-featured', next);
+    localStorage.setItem('svhp-last-featured', next);
+  } catch(e) {}
+  document.documentElement.setAttribute('data-bg-scene', hasPrev ? prev : next);
+})();
+</script>
 </head>
 <body>
 <div id="scroll-progress"></div>
+<button id="ui-hide-toggle" type="button" aria-label="Hide website UI to view background theme" title="Hide UI (View Background)" aria-pressed="false">
+  <svg class="icon"><use href="#ico-eye"/></svg>
+</button>
 <button id="scene-toggle" type="button" aria-label="Switch scene theme" title="Theme: Mountainscape (Click to switch)" aria-pressed="false">
   <svg class="icon"><use href="#ico-theme-switch"/></svg>
 </button>
@@ -5779,6 +6449,11 @@ footer span{color:var(--gold)}
         <stop offset="0%" stop-color="#ffffff" stop-opacity="0.05"/>
         <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
       </linearGradient>
+      <linearGradient id="site-vil-mist-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#e6dcff" stop-opacity="0"/>
+        <stop offset="55%" stop-color="#e6dcff" stop-opacity="0.1"/>
+        <stop offset="100%" stop-color="#e6dcff" stop-opacity="0.2"/>
+      </linearGradient>
     </defs>
 
     <!-- Diagonal paper-cut sky light shafts -->
@@ -5814,9 +6489,12 @@ footer span{color:var(--gold)}
     </g>
     </g>
 
-    <!-- Rolling layered storybook hills (far & mid) -->
+    <!-- Rolling layered storybook hills & foreground village lifted clear above bottom pill nav bar -->
+    <g id="site-vil-world-lift">
     <g id="vil-layer-far">
-      <path d="M-220,455 Q190,372 410,432 T860,408 T1290,425 T1820,410 L1820,660 L-220,660 Z" fill="var(--vil-hill-1)"/>
+      <path d="M-220,455 Q190,372 410,432 T860,408 T1290,425 T1820,410 L1820,920 L-220,920 Z" fill="var(--vil-hill-1)"/>
+      <!-- Soft continuous feathered evening valley mist behind midground hills (no floating oval shapes) -->
+      <rect class="vil-mist-drift" x="-260" y="418" width="2120" height="58" fill="url(#site-vil-mist-grad)"/>
       <!-- Distant miniature cottages nestled on the hills -->
       <g opacity="0.72">
         <rect x="275" y="428" width="42" height="36" rx="2" fill="var(--vil-cottage-side)"/>
@@ -5830,12 +6508,12 @@ footer span{color:var(--gold)}
     </g>
 
     <g id="vil-layer-mid">
-      <path d="M-220,478 Q240,422 500,468 T1020,442 T1820,462 L1820,660 L-220,660 Z" fill="var(--vil-hill-2)"/>
+      <path d="M-220,478 Q240,422 500,468 T1020,442 T1820,462 L1820,920 L-220,920 Z" fill="var(--vil-hill-2)"/>
     </g>
 
     <!-- Foreground ground horizon, village lane, cottages, bridge & trees -->
     <g id="vil-layer-fore">
-      <rect x="-220" y="502" width="2040" height="180" fill="var(--vil-ground)"/>
+      <rect x="-220" y="502" width="2040" height="420" fill="var(--vil-ground)"/>
       <rect x="-220" y="502" width="2040" height="6" fill="var(--vil-ground-line)"/>
 
     <!-- Crisp flat diagonal ground cast shadows -->
@@ -5875,12 +6553,15 @@ footer span{color:var(--gold)}
       <rect x="165" y="462" width="11" height="16" rx="2.5" fill="var(--vil-win-glow)" opacity="0.88"/>
     </g>
 
-    <!-- Left Storybook Berry Tree & Street Lantern -->
+    <!-- Left Storybook Berry Tree (seamless overlapping crown + V-branches) -->
     <g class="vil-sway">
-      <polygon points="366,502 377,424 388,424 380,502" fill="var(--vil-tree)"/>
-      <polygon points="377,424 388,424 380,502 375,502" fill="var(--vil-tree-hi)" opacity="0.55"/>
-      <circle cx="354" cy="406" r="24" fill="var(--vil-tree)"/>
-      <circle cx="402" cy="408" r="22" fill="var(--vil-tree)"/>
+      <polygon points="366,502 376,396 387,396 380,502" fill="var(--vil-tree)"/>
+      <polygon points="376,396 387,396 380,502 375,502" fill="var(--vil-tree-hi)" opacity="0.55"/>
+      <line x1="378" y1="422" x2="356" y2="404" stroke="var(--vil-tree)" stroke-width="5.5" stroke-linecap="round"/>
+      <line x1="382" y1="418" x2="402" y2="404" stroke="var(--vil-tree)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="355" cy="404" r="24" fill="var(--vil-tree)"/>
+      <circle cx="401" cy="405" r="23" fill="var(--vil-tree)"/>
+      <circle cx="378" cy="402" r="23" fill="var(--vil-tree)"/>
       <circle cx="378" cy="378" r="32" fill="var(--vil-tree)"/>
       <circle cx="385" cy="382" r="24" fill="var(--vil-tree-hi)" opacity="0.38"/>
       <circle cx="364" cy="374" r="3.6" fill="var(--vil-berry)"/>
@@ -5950,13 +6631,25 @@ footer span{color:var(--gold)}
       <rect x="958" y="454" width="13" height="17" rx="3" fill="var(--vil-win-glow)" opacity="0.9"/>
       <path d="M977,502 L977,470 C977,465 980,462 984,462 C988,462 991,465 991,470 L991,502 Z" fill="var(--vil-door)"/>
       <rect x="1010" y="428" width="11" height="16" rx="2.5" fill="var(--vil-win-glow)" opacity="0.82"/>
+      <!-- Weathervane atop Bell Townhouse roof -->
+      <line x1="974" y1="354" x2="974" y2="338" stroke="var(--vil-tree)" stroke-width="1.8" stroke-linecap="round"/>
+      <g transform="translate(974, 340)">
+        <g class="vil-vane-rock">
+          <line x1="-8" y1="0" x2="9" y2="0" stroke="#ffd54f" stroke-width="1.6" stroke-linecap="round"/>
+          <polygon points="9,0 5,-2.5 5,2.5" fill="#ffd54f"/>
+          <polygon points="-8,0 -11,-3 -11,3" fill="#ec407a"/>
+        </g>
+      </g>
     </g>
 
-    <!-- RIGHT VILLAGE: Swaying Berry Tree + Cozy Workshop Cottage + Lollipop Tree -->
+    <!-- RIGHT VILLAGE: Swaying Berry Tree (seamless overlapping crown) + Workshop Cottage + Lollipop Tree -->
     <g class="vil-sway-2">
-      <polygon points="1136,502 1146,432 1156,432 1149,502" fill="var(--vil-tree)"/>
-      <circle cx="1126" cy="414" r="20" fill="var(--vil-tree)"/>
-      <circle cx="1166" cy="416" r="19" fill="var(--vil-tree)"/>
+      <polygon points="1136,502 1145,404 1155,404 1149,502" fill="var(--vil-tree)"/>
+      <line x1="1147" y1="428" x2="1128" y2="412" stroke="var(--vil-tree)" stroke-width="5" stroke-linecap="round"/>
+      <line x1="1150" y1="424" x2="1166" y2="412" stroke="var(--vil-tree)" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="1127" cy="412" r="21" fill="var(--vil-tree)"/>
+      <circle cx="1165" cy="413" r="20" fill="var(--vil-tree)"/>
+      <circle cx="1146" cy="411" r="20" fill="var(--vil-tree)"/>
       <circle cx="1146" cy="390" r="27" fill="var(--vil-tree)"/>
       <circle cx="1152" cy="394" r="20" fill="var(--vil-tree-hi)" opacity="0.38"/>
       <circle cx="1136" cy="386" r="3.2" fill="var(--vil-berry)"/>
@@ -5999,6 +6692,23 @@ footer span{color:var(--gold)}
       <line x1="1192" y1="502" x2="1189" y2="494"/>
       <line x1="1386" y1="502" x2="1383" y2="495"/>
     </g>
+
+    <!-- Live Storybook Water Ripple Ring + Bobbing Paper Boat on Puddle -->
+    <g id="site-vil-boat-wrap" transform="translate(590, 526)">
+      <ellipse class="vil-ripple-ring" cx="0" cy="1" rx="18" ry="4" fill="none" stroke="rgba(225,212,255,0.62)" stroke-width="1.2"/>
+      <g class="vil-boat-bob">
+        <polygon points="-13,-2 13,-2 8,5 -8,5" fill="#fff3e0"/>
+        <polygon points="-8,5 8,5 4,2 -4,2" fill="#d8cef0"/>
+        <polygon points="-2,-2 0,-12 7,-2" fill="#f3e5f5"/>
+      </g>
+    </g>
+
+    <!-- Twilight Glow Fireflies (hidden automatically in Light Mode) -->
+    <g transform="translate(656, 486)"><circle class="vil-firefly" cx="0" cy="0" r="2.8" fill="#ffe680"/></g>
+    <g transform="translate(724, 462)"><circle class="vil-firefly vil-firefly-2" cx="0" cy="0" r="2.4" fill="#ffe680"/></g>
+    <g transform="translate(918, 454)"><circle class="vil-firefly vil-firefly-3" cx="0" cy="0" r="2.6" fill="#ffdf70"/></g>
+    <g transform="translate(334, 474)"><circle class="vil-firefly vil-firefly-2" cx="0" cy="0" r="2.2" fill="#ffe680"/></g>
+    </g>
     </g>
   </svg>
   <canvas class="site-village-rain-canvas" id="site-village-rain-canvas"></canvas>
@@ -6009,12 +6719,13 @@ footer span{color:var(--gold)}
   <svg class="site-kite-svg" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMax slice">
     <defs>
       <radialGradient id="site-kite-sun-halo" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="var(--kite-sun)" stop-opacity="0.52"/>
+        <stop offset="0%" stop-color="var(--kite-sun-halo)" stop-opacity="0.95"/>
+        <stop offset="48%" stop-color="var(--kite-sun)" stop-opacity="0.34"/>
         <stop offset="100%" stop-color="var(--kite-sun)" stop-opacity="0"/>
       </radialGradient>
       <linearGradient id="site-kite-sun-ray" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.09"/>
-        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+        <stop offset="0%" stop-color="#fff4c2" stop-opacity="0.16"/>
+        <stop offset="100%" stop-color="#fff4c2" stop-opacity="0"/>
       </linearGradient>
     </defs>
 
@@ -6034,9 +6745,34 @@ footer span{color:var(--gold)}
         <polygon points="1080,-40 1240,-40 940,510 780,510" fill="url(#site-kite-sun-ray)"/>
         <polygon points="1280,-40 1410,-40 1170,510 1040,510" fill="url(#site-kite-sun-ray)"/>
         <!-- Golden Sun / Moon Orb + Signature Weather Cloud -->
-        <circle cx="1140" cy="112" r="88" fill="url(#site-kite-sun-halo)"/>
+        <circle cx="1140" cy="112" r="118" fill="url(#site-kite-sun-halo)"/>
         <circle cx="1140" cy="112" r="46" fill="var(--kite-sun)"/>
         <path d="M1088,150 C1078,150 1072,143 1073,135 C1074,128 1080,123 1087,123 C1091,112 1102,106 1114,107 C1126,108 1135,116 1137,127 C1144,128 1150,134 1149,141 C1148,147 1142,150 1135,150 Z" fill="var(--kite-cloud-hi)"/>
+      </g>
+      <!-- Distant Sky Swallows (flapping wings) & Storybook Paper Glider -->
+      <g class="kite-bird-soar" opacity="0.82">
+        <g transform="translate(0, 104)">
+          <circle cx="0" cy="0" r="1.4" fill="rgba(255,255,255,0.92)"/>
+          <path class="kite-bird-flap" d="M-13,-1 Q-6,-8 0,0 Q6,-8 13,-1" fill="none" stroke="rgba(255,255,255,0.92)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <g transform="translate(34, 114)">
+          <circle cx="0" cy="0" r="1.1" fill="rgba(255,255,255,0.82)"/>
+          <path class="kite-bird-flap kite-bird-flap-2" d="M-10,-0.8 Q-5,-6 0,0 Q5,-6 10,-0.8" fill="none" stroke="rgba(255,255,255,0.82)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </g>
+      <g class="kite-bird-soar-2" opacity="0.72">
+        <g transform="translate(0, 82)">
+          <circle cx="0" cy="0" r="1.2" fill="rgba(255,255,255,0.88)"/>
+          <path class="kite-bird-flap kite-bird-flap-2" d="M-11,-0.8 Q-5.5,-6.5 0,0 Q5.5,-6.5 11,-0.8" fill="none" stroke="rgba(255,255,255,0.88)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </g>
+      <!-- Physics-driven Paper Glider + Turbulent Wind Contrail -->
+      <polyline id="site-kite-plane-trail" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3.5 5"/>
+      <g id="site-kite-paper-plane" transform="translate(360, 146) rotate(-8)" opacity="0.92">
+        <polygon points="-13,-5 15,0 -9,3" fill="#fff8e1"/>
+        <polygon points="-13,-5 15,0 -6,0" fill="#ffffff" opacity="0.9"/>
+        <polygon points="-9,3 15,0 -3,7" fill="#ffccbc"/>
+        <polygon points="-6,0 -9,3 -4,5" fill="#e69a83"/>
       </g>
     </g>
 
@@ -6057,45 +6793,46 @@ footer span{color:var(--gold)}
     </g>
     </g>
 
+    <!-- Rolling Hills, Treeline & Sunlit Meadow lifted cleanly above bottom pill nav bar -->
+    <g id="site-kite-world-lift">
     <!-- Distant Teal Rolling Hills -->
     <g id="kite-layer-far">
-      <path d="M-220,446 Q180,382 440,432 T920,410 T1380,428 T1820,408 L1820,660 L-220,660 Z" fill="var(--kite-hill-1)"/>
+      <path d="M-220,446 Q180,382 440,432 T920,410 T1380,428 T1820,408 L1820,920 L-220,920 Z" fill="var(--kite-hill-1)"/>
     </g>
 
-    <!-- Midground Teal Hills & Lush Rounded Treeline -->
+    <!-- Midground Hills & Compact Cozy Bushes nestled behind Maple Trees -->
     <g id="kite-layer-mid">
-      <path d="M-220,468 Q260,424 540,462 T1060,436 T1820,456 L1820,660 L-220,660 Z" fill="var(--kite-hill-2)"/>
-      <!-- Rounded Storybook Forest Treeline -->
+      <path d="M-220,468 Q260,424 540,462 T1060,436 T1820,456 L1820,920 L-220,920 Z" fill="var(--kite-hill-2)"/>
+      <!-- Compact, lower hedgerow bushes tucked closer behind the meadow treeline -->
       <g fill="var(--kite-tree)">
-        <circle cx="80" cy="462" r="34"/>
-        <circle cx="132" cy="456" r="40"/>
-        <circle cx="188" cy="465" r="32"/>
-        <circle cx="310" cy="468" r="28"/>
-        <circle cx="354" cy="462" r="36"/>
-        <circle cx="402" cy="470" r="26"/>
-        <circle cx="710" cy="466" r="30"/>
-        <circle cx="760" cy="458" r="38"/>
-        <circle cx="814" cy="468" r="29"/>
-        <circle cx="1090" cy="464" r="32"/>
-        <circle cx="1142" cy="455" r="42"/>
-        <circle cx="1198" cy="466" r="34"/>
-        <circle cx="1380" cy="468" r="30"/>
-        <circle cx="1434" cy="460" r="38"/>
-        <circle cx="1488" cy="468" r="30"/>
+        <circle cx="212" cy="480" r="18"/><circle cx="236" cy="476" r="22"/><circle cx="264" cy="477" r="21"/><circle cx="288" cy="482" r="16"/>
+        <circle cx="534" cy="482" r="17"/><circle cx="556" cy="477" r="21"/><circle cx="586" cy="478" r="20"/><circle cx="612" cy="483" r="16"/>
+        <circle cx="728" cy="481" r="16"/><circle cx="752" cy="477" r="20"/><circle cx="778" cy="480" r="18"/><circle cx="802" cy="483" r="14"/>
+        <circle cx="1018" cy="482" r="16"/><circle cx="1042" cy="477" r="21"/><circle cx="1072" cy="478" r="20"/><circle cx="1096" cy="482" r="16"/>
+        <circle cx="1276" cy="480" r="17"/><circle cx="1302" cy="476" r="22"/><circle cx="1330" cy="477" r="20"/><circle cx="1354" cy="482" r="16"/>
       </g>
-      <g fill="var(--kite-tree-hi)" opacity="0.55">
-        <circle cx="138" cy="452" r="24"/>
-        <circle cx="358" cy="458" r="22"/>
-        <circle cx="764" cy="454" r="24"/>
-        <circle cx="1148" cy="451" r="26"/>
-        <circle cx="1438" cy="456" r="23"/>
+      <g fill="var(--kite-tree-hi)" opacity="0.72">
+        <circle cx="242" cy="474" r="14"/><circle cx="268" cy="476" r="12"/>
+        <circle cx="562" cy="475" r="13"/><circle cx="590" cy="476" r="12"/>
+        <circle cx="756" cy="475" r="13"/>
+        <circle cx="1048" cy="475" r="14"/><circle cx="1076" cy="477" r="11"/>
+        <circle cx="1308" cy="474" r="14"/><circle cx="1334" cy="476" r="12"/>
       </g>
     </g>
 
-    <!-- Foreground Sunlit Meadow, Wooden Kite Reel Stake & Colorful Flying Diamond Kite -->
+    <!-- Foreground Sunlit Meadow, Spinning Pinwheels, Butterflies, Kite Reel Stake & Kite -->
     <g id="kite-layer-fore">
-      <rect x="-220" y="486" width="2040" height="196" fill="var(--kite-meadow-1)"/>
-      <path d="M-220,516 Q240,496 640,514 T1440,504 T1820,518 L1820,680 L-220,680 Z" fill="var(--kite-meadow-2)"/>
+      <rect x="-220" y="486" width="2040" height="440" fill="var(--kite-meadow-1)"/>
+      <path d="M-220,516 Q240,496 640,514 T1440,504 T1820,518 L1820,920 L-220,920 Z" fill="var(--kite-meadow-2)"/>
+
+      <!-- Glowing Drifting Autumn Leaves (active in Morning Sunrise Light Mode) -->
+      <g class="kite-autumn-layer">
+        <g transform="translate(560, 392)"><path class="kite-autumn-leaf" d="M0,-6 Q5,-2 4,5 Q0,3 -4,5 Q-5,-2 0,-6 Z" fill="#ff7043"/></g>
+        <g transform="translate(745, 368)"><path class="kite-autumn-leaf kite-autumn-leaf-2" d="M0,-5 Q4,-1 3.5,4 Q0,2.5 -3.5,4 Q-4,-1 0,-5 Z" fill="#ffb300"/></g>
+        <g transform="translate(865, 384)"><path class="kite-autumn-leaf kite-autumn-leaf-3" d="M0,-6 Q5,-2 4,5 Q0,3 -4,5 Q-5,-2 0,-6 Z" fill="#f4511e"/></g>
+        <g transform="translate(995, 396)"><path class="kite-autumn-leaf kite-autumn-leaf-2" d="M0,-5 Q4,-1 3.5,4 Q0,2.5 -3.5,4 Q-4,-1 0,-5 Z" fill="#ffd54f"/></g>
+        <g transform="translate(420, 398)"><path class="kite-autumn-leaf" d="M0,-5.5 Q4.5,-1.5 3.5,4.5 Q0,2.8 -3.5,4.5 Q-4.5,-1.5 0,-5.5 Z" fill="#ff8a65"/></g>
+      </g>
 
       <!-- Stylized swaying meadow grass tufts & wildflowers -->
       <g stroke="var(--kite-meadow-blade)" stroke-width="2.2" stroke-linecap="round">
@@ -6105,14 +6842,145 @@ footer span{color:var(--gold)}
         <line x1="1060" y1="520" x2="1054" y2="506"/><line x1="1066" y1="520" x2="1069" y2="504"/>
         <line x1="1340" y1="510" x2="1335" y2="496"/><line x1="1346" y1="510" x2="1349" y2="494"/>
       </g>
+
+      <!-- Lush Layered Storybook Maple Trees (Cool Moonlit Emerald at Night / Autumn Gold & Orange in Sunlight) -->
+      <g transform="translate(248, 495) scale(1.38)">
+        <ellipse cx="0" cy="4" rx="28" ry="5" fill="rgba(0,0,0,0.14)"/>
+        <g class="vil-sway">
+          <polygon points="-5,2 -3,-58 4,-58 6,2" fill="var(--kite-maple-trunk)"/>
+          <polygon points="1,2 1.5,-58 4,-58 6,2" fill="var(--kite-maple-trunk-hi)" opacity="0.6"/>
+          <line x1="-1" y1="-34" x2="-15" y2="-50" stroke="var(--kite-maple-trunk)" stroke-width="4" stroke-linecap="round"/>
+          <line x1="2" y1="-38" x2="16" y2="-52" stroke="var(--kite-maple-trunk)" stroke-width="3.8" stroke-linecap="round"/>
+          <!-- Tiered botanical foliage crown -->
+          <circle cx="-18" cy="-54" r="18" fill="var(--kite-maple-1)"/>
+          <circle cx="19" cy="-52" r="17" fill="var(--kite-maple-1)"/>
+          <circle cx="0" cy="-64" r="21" fill="var(--kite-maple-2)"/>
+          <circle cx="-13" cy="-69" r="15" fill="var(--kite-maple-2)"/>
+          <circle cx="14" cy="-68" r="14" fill="var(--kite-maple-hi)"/>
+          <circle cx="0" cy="-84" r="17" fill="var(--kite-maple-hi)"/>
+          <circle cx="-5" cy="-88" r="11" fill="var(--kite-maple-glow)" opacity="0.72"/>
+          <circle cx="13" cy="-65" r="8" fill="var(--kite-maple-glow)" opacity="0.62"/>
+        </g>
+      </g>
+
+      <g transform="translate(572, 496) scale(1.36)">
+        <ellipse cx="0" cy="4" rx="26" ry="4.5" fill="rgba(0,0,0,0.14)"/>
+        <g class="vil-sway-2">
+          <polygon points="-4.5,2 -2.5,-54 3.5,-54 5.5,2" fill="var(--kite-maple-trunk)"/>
+          <polygon points="1,2 1.5,-54 3.5,-54 5.5,2" fill="var(--kite-maple-trunk-hi)" opacity="0.6"/>
+          <line x1="-1" y1="-32" x2="-14" y2="-48" stroke="var(--kite-maple-trunk)" stroke-width="3.8" stroke-linecap="round"/>
+          <line x1="2" y1="-36" x2="15" y2="-49" stroke="var(--kite-maple-trunk)" stroke-width="3.6" stroke-linecap="round"/>
+          <circle cx="-16" cy="-52" r="16" fill="var(--kite-maple-1)"/>
+          <circle cx="17" cy="-50" r="16" fill="var(--kite-maple-1)"/>
+          <circle cx="0" cy="-60" r="19" fill="var(--kite-maple-2)"/>
+          <circle cx="-11" cy="-66" r="14" fill="var(--kite-maple-hi)"/>
+          <circle cx="12" cy="-64" r="13" fill="var(--kite-maple-2)"/>
+          <circle cx="0" cy="-78" r="16" fill="var(--kite-maple-hi)"/>
+          <circle cx="-4" cy="-81" r="10" fill="var(--kite-maple-glow)" opacity="0.76"/>
+          <circle cx="-13" cy="-58" r="7.5" fill="var(--kite-maple-glow)" opacity="0.58"/>
+        </g>
+      </g>
+
+      <g transform="translate(1056, 496) scale(1.35)">
+        <ellipse cx="0" cy="4" rx="25" ry="4.5" fill="rgba(0,0,0,0.14)"/>
+        <g class="vil-sway">
+          <polygon points="-4.5,2 -2.5,-52 3.5,-52 5.5,2" fill="var(--kite-maple-trunk)"/>
+          <polygon points="1,2 1.5,-52 3.5,-52 5.5,2" fill="var(--kite-maple-trunk-hi)" opacity="0.6"/>
+          <line x1="-1" y1="-30" x2="-13" y2="-46" stroke="var(--kite-maple-trunk)" stroke-width="3.6" stroke-linecap="round"/>
+          <line x1="2" y1="-34" x2="14" y2="-46" stroke="var(--kite-maple-trunk)" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="-15" cy="-49" r="15" fill="var(--kite-maple-1)"/>
+          <circle cx="15" cy="-48" r="15" fill="var(--kite-maple-2)"/>
+          <circle cx="0" cy="-58" r="18" fill="var(--kite-maple-2)"/>
+          <circle cx="-10" cy="-63" r="13" fill="var(--kite-maple-hi)"/>
+          <circle cx="11" cy="-61" r="13" fill="var(--kite-maple-hi)"/>
+          <circle cx="0" cy="-75" r="15" fill="var(--kite-maple-hi)"/>
+          <circle cx="3" cy="-77" r="9.5" fill="var(--kite-maple-glow)" opacity="0.78"/>
+          <circle cx="-9" cy="-56" r="7" fill="var(--kite-maple-glow)" opacity="0.6"/>
+        </g>
+      </g>
+
+      <g transform="translate(1316, 495) scale(1.36)">
+        <ellipse cx="0" cy="4" rx="27" ry="5" fill="rgba(0,0,0,0.14)"/>
+        <g class="vil-sway-2">
+          <polygon points="-5,2 -3,-56 4,-56 6,2" fill="var(--kite-maple-trunk)"/>
+          <polygon points="1,2 1.5,-56 4,-56 6,2" fill="var(--kite-maple-trunk-hi)" opacity="0.6"/>
+          <line x1="-1" y1="-32" x2="-15" y2="-48" stroke="var(--kite-maple-trunk)" stroke-width="4" stroke-linecap="round"/>
+          <line x1="2" y1="-36" x2="16" y2="-50" stroke="var(--kite-maple-trunk)" stroke-width="3.8" stroke-linecap="round"/>
+          <circle cx="-17" cy="-52" r="17" fill="var(--kite-maple-1)"/>
+          <circle cx="18" cy="-51" r="16" fill="var(--kite-maple-1)"/>
+          <circle cx="0" cy="-62" r="20" fill="var(--kite-maple-2)"/>
+          <circle cx="-12" cy="-67" r="14" fill="var(--kite-maple-hi)"/>
+          <circle cx="13" cy="-66" r="14" fill="var(--kite-maple-2)"/>
+          <circle cx="0" cy="-80" r="16" fill="var(--kite-maple-hi)"/>
+          <circle cx="-3" cy="-83" r="10.5" fill="var(--kite-maple-glow)" opacity="0.72"/>
+        </g>
+      </g>
       <circle cx="265" cy="512" r="3" fill="#ff7043"/>
       <circle cx="495" cy="508" r="2.8" fill="#ffffff"/>
       <circle cx="890" cy="516" r="3" fill="#ffd54f"/>
       <circle cx="1220" cy="508" r="2.8" fill="#ff7043"/>
 
+      <!-- Soft sky wind breeze swirls near the soaring kite -->
+      <g class="kite-breeze-pulse" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.6" stroke-linecap="round">
+        <path d="M778,244 C798,238 814,244 824,238 C832,233 828,225 820,227"/>
+        <path d="M962,258 C980,253 996,258 1004,252"/>
+      </g>
+
+      <!-- Live Meadow Pinwheel #1 (left of reel) -->
+      <g>
+        <line x1="636" y1="504" x2="636" y2="466" stroke="#6d442b" stroke-width="2.4" stroke-linecap="round"/>
+        <g transform="translate(636, 466)">
+          <g class="kite-pinwheel-spin">
+            <path d="M0,0 L-11,-3 C-10,-12 -2,-13 0,-4 Z" fill="#ff7043"/>
+            <path d="M0,0 L3,-11 C12,-10 13,-2 4,0 Z" fill="#ffd54f"/>
+            <path d="M0,0 L11,3 C10,12 2,13 0,4 Z" fill="#26c6da"/>
+            <path d="M0,0 L-3,11 C-12,10 -13,2 -4,0 Z" fill="#ec407a"/>
+          </g>
+          <circle cx="0" cy="0" r="2.4" fill="#fff8e1" stroke="#6d442b" stroke-width="0.9"/>
+        </g>
+      </g>
+
+      <!-- Live Meadow Pinwheel #2 (right meadow) -->
+      <g>
+        <line x1="1014" y1="506" x2="1014" y2="474" stroke="#6d442b" stroke-width="2.2" stroke-linecap="round"/>
+        <g transform="translate(1014, 474)">
+          <g class="kite-pinwheel-spin kite-pinwheel-slow">
+            <path d="M0,0 L-9,-2.5 C-8,-10 -1.5,-11 0,-3.5 Z" fill="#7e57c2"/>
+            <path d="M0,0 L2.5,-9 C10,-8 11,-1.5 3.5,0 Z" fill="#ffd54f"/>
+            <path d="M0,0 L9,2.5 C8,10 1.5,11 0,3.5 Z" fill="#ec407a"/>
+            <path d="M0,0 L-2.5,9 C-10,8 -11,1.5 -3.5,0 Z" fill="#4dd0e1"/>
+          </g>
+          <circle cx="0" cy="0" r="2" fill="#fff8e1" stroke="#6d442b" stroke-width="0.8"/>
+        </g>
+      </g>
+
+      <!-- Fluttering Meadow Butterflies -->
+      <g id="site-kite-bfly-1" transform="translate(768, 480)">
+        <g class="kite-butterfly">
+          <g class="kite-wing-flap">
+            <ellipse cx="-3.5" cy="-1.5" rx="4" ry="3" fill="#ff7043"/>
+            <ellipse cx="3.5" cy="-1.5" rx="4" ry="3" fill="#ff7043"/>
+            <ellipse cx="-2.5" cy="2" rx="2.8" ry="2" fill="#ffd54f"/>
+            <ellipse cx="2.5" cy="2" rx="2.8" ry="2" fill="#ffd54f"/>
+          </g>
+          <line x1="0" y1="-3" x2="0" y2="4" stroke="#4e342e" stroke-width="1.2" stroke-linecap="round"/>
+        </g>
+      </g>
+      <g id="site-kite-bfly-2" transform="translate(952, 478)">
+        <g class="kite-butterfly kite-butterfly-2">
+          <g class="kite-wing-flap">
+            <ellipse cx="-3.5" cy="-1.5" rx="3.8" ry="2.8" fill="#26c6da"/>
+            <ellipse cx="3.5" cy="-1.5" rx="3.8" ry="2.8" fill="#26c6da"/>
+            <ellipse cx="-2.5" cy="2" rx="2.5" ry="1.8" fill="#ec407a"/>
+            <ellipse cx="2.5" cy="2" rx="2.5" ry="1.8" fill="#ec407a"/>
+          </g>
+          <line x1="0" y1="-3" x2="0" y2="4" stroke="#4e342e" stroke-width="1.2" stroke-linecap="round"/>
+        </g>
+      </g>
+
       <!-- Graceful curved kite string from the Wooden Kite Spool up to the Kite center bridle -->
-      <path d="M722,469 Q838,342 900,165" fill="none" stroke="rgba(12,48,68,0.22)" stroke-width="2.8" stroke-linecap="round"/>
-      <path d="M722,469 Q838,342 900,165" fill="none" stroke="rgba(255,248,230,0.9)" stroke-width="1.5" stroke-linecap="round"/>
+      <path id="site-kite-string-bg" d="M722,469 Q838,362 900,218" fill="none" stroke="rgba(12,48,68,0.22)" stroke-width="2.8" stroke-linecap="round"/>
+      <path id="site-kite-string-fg" d="M722,469 Q838,362 900,218" fill="none" stroke="rgba(255,248,230,0.9)" stroke-width="1.5" stroke-linecap="round"/>
 
       <!-- Whimsical 2D Storybook Wooden Kite Reel Stake & Meadow Tuft -->
       <g transform="translate(690, 456)">
@@ -6139,7 +7007,7 @@ footer span{color:var(--gold)}
       </g>
 
       <!-- Whimsical Colorful 4-Panel Diamond Kite (Coral, Amber, Rose, Violet) + Flowing Ribbon Tails -->
-      <g transform="translate(900, 165) scale(1.18) rotate(24)">
+      <g id="site-kite-rig" transform="translate(900, 218) scale(1.18) rotate(24)">
         <!-- Flowing tail ribbons & colorful bow ties anchored cleanly to (0,0) of tail space -->
         <g transform="translate(0, 31)">
           <g class="kite-tail-wave">
@@ -6164,6 +7032,412 @@ footer span{color:var(--gold)}
           <line x1="0" y1="-34" x2="0" y2="34" stroke="#6d442b" stroke-width="1.5"/>
           <line x1="-24" y1="-6" x2="24" y2="-6" stroke="#6d442b" stroke-width="1.5"/>
           <circle cx="0" cy="0" r="2.2" fill="#fff8e1" stroke="#6d442b" stroke-width="0.9"/>
+        </g>
+      </g>
+
+      <!-- Rolling Storybook Tumbleweeds Crossing the Golden Meadow -->
+      <g id="site-kite-tw-1" transform="translate(460, 502)" opacity="0.88">
+        <circle cx="0" cy="0" r="11" fill="none" stroke="#8d5b3c" stroke-width="1.5" stroke-dasharray="10 4 6 3"/>
+        <circle cx="-1" cy="1" r="8.5" fill="none" stroke="#a8744c" stroke-width="1.3" stroke-dasharray="8 3"/>
+        <path d="M-9,-4 Q2,2 10,-2 M-7,6 Q0,-4 8,5 M-3,-10 Q3,0 -2,10 M-10,1 Q0,5 7,-6" fill="none" stroke="#6d442b" stroke-width="1.2" stroke-linecap="round"/>
+      </g>
+      <g id="site-kite-tw-2" transform="translate(880, 508)" opacity="0.82">
+        <circle cx="0" cy="0" r="8.5" fill="none" stroke="#9c6841" stroke-width="1.35" stroke-dasharray="7 3"/>
+        <circle cx="0.5" cy="-0.5" r="6" fill="none" stroke="#b88356" stroke-width="1.15" stroke-dasharray="6 3"/>
+        <path d="M-7,-3 Q2,1 8,-2 M-5,5 Q0,-3 6,4 M-2,-8 Q2,0 -1,8" fill="none" stroke="#6d442b" stroke-width="1.05" stroke-linecap="round"/>
+      </g>
+    </g>
+    </g>
+  </svg>
+</div>
+
+<!-- FULL-SITE MISTY 2D STORYBOOK RIVER THEME (4TH SCENE THEME) -->
+<div class="site-river-backdrop" id="site-river-backdrop" aria-hidden="true">
+  <svg class="site-river-svg" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <radialGradient id="site-river-orb-halo" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="var(--river-celestial)" stop-opacity="0.46"/>
+        <stop offset="100%" stop-color="var(--river-celestial)" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="site-river-mist-rad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#eaf1ee" stop-opacity="0.34"/>
+        <stop offset="42%" stop-color="#eaf1ee" stop-opacity="0.21"/>
+        <stop offset="74%" stop-color="#eaf1ee" stop-opacity="0.07"/>
+        <stop offset="100%" stop-color="#eaf1ee" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="site-river-valley-fog-rad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#dfebe7" stop-opacity="0.38"/>
+        <stop offset="48%" stop-color="#dfebe7" stop-opacity="0.22"/>
+        <stop offset="78%" stop-color="#dfebe7" stop-opacity="0.06"/>
+        <stop offset="100%" stop-color="#dfebe7" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="site-river-fire-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ff9e40" stop-opacity="0.58"/>
+        <stop offset="45%" stop-color="#ff6d00" stop-opacity="0.24"/>
+        <stop offset="100%" stop-color="#ff6d00" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="site-river-smoke-rad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#d8e3e1" stop-opacity="0.34"/>
+        <stop offset="60%" stop-color="#d8e3e1" stop-opacity="0.14"/>
+        <stop offset="100%" stop-color="#d8e3e1" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="site-river-water-grad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="var(--river-water-1)"/>
+        <stop offset="48%" stop-color="var(--river-water-2)"/>
+        <stop offset="100%" stop-color="var(--river-water-1)"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Sky Stars, Moon/Sun Halo Mist, Distant Birds & Feathered Rolling Fog Plumes -->
+    <g id="site-river-sky-anchor">
+      <g id="river-layer-sky">
+        <g class="river-star" fill="#d9f2ef">
+          <circle class="drm-twinkle" cx="210" cy="64" r="1.6"/>
+          <circle class="drm-twinkle drm-twinkle-2" cx="440" cy="48" r="1.4"/>
+          <circle class="drm-twinkle drm-twinkle-3" cx="690" cy="76" r="1.8"/>
+          <circle class="drm-twinkle" cx="920" cy="44" r="1.5"/>
+          <circle class="drm-twinkle drm-twinkle-2" cx="1140" cy="68" r="1.7"/>
+          <circle class="drm-twinkle drm-twinkle-3" cx="1390" cy="54" r="1.5"/>
+        </g>
+        <g id="site-river-orb-group">
+          <circle cx="1150" cy="116" r="98" fill="url(#site-river-orb-halo)"/>
+          <circle cx="1150" cy="116" r="32" fill="var(--river-celestial)" opacity="0.65"/>
+        </g>
+        <!-- Misty Distant Flapping River Birds -->
+        <g id="site-river-birds" opacity="0.62">
+          <g transform="translate(0, 128)">
+            <path class="kite-bird-flap" d="M-11,-0.8 Q-5.5,-6.5 0,0 Q5.5,-6.5 11,-0.8" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.6" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(36, 138)">
+            <path class="kite-bird-flap kite-bird-flap-2" d="M-8.5,-0.6 Q-4.2,-5 0,0 Q4.2,-5 8.5,-0.6" fill="none" stroke="rgba(255,255,255,0.68)" stroke-width="1.35" stroke-linecap="round"/>
+          </g>
+        </g>
+      </g>
+      <!-- Feathered 2D Radial Fog Plumes (zero rectangular box cutoffs) -->
+      <g id="river-layer-mist" class="river-mist-layer">
+        <g class="site-river-fog" data-x="280" data-y="204" data-speed="9.5">
+          <ellipse cx="0" cy="0" rx="290" ry="34" fill="url(#site-river-mist-rad)"/>
+          <ellipse cx="-140" cy="10" rx="210" ry="26" fill="url(#site-river-mist-rad)" opacity="0.82"/>
+          <ellipse cx="155" cy="-8" rx="220" ry="28" fill="url(#site-river-mist-rad)" opacity="0.76"/>
+        </g>
+        <g class="site-river-fog" data-x="960" data-y="252" data-speed="-7.2">
+          <ellipse cx="0" cy="0" rx="330" ry="38" fill="url(#site-river-mist-rad)"/>
+          <ellipse cx="-165" cy="-9" rx="220" ry="26" fill="url(#site-river-mist-rad)" opacity="0.85"/>
+          <ellipse cx="170" cy="8" rx="235" ry="29" fill="url(#site-river-mist-rad)" opacity="0.78"/>
+        </g>
+        <g class="site-river-fog" data-x="1460" data-y="188" data-speed="6.4">
+          <ellipse cx="0" cy="0" rx="260" ry="30" fill="url(#site-river-mist-rad)" opacity="0.85"/>
+          <ellipse cx="120" cy="10" rx="185" ry="24" fill="url(#site-river-mist-rad)" opacity="0.7"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- Valley Landscape Lifted Above Bottom Pill Nav Bar -->
+    <g id="site-river-world-lift">
+      <!-- Distant Hazy Valley Mountain Ridges -->
+      <g id="river-layer-far">
+        <path d="M-220,442 L110,334 L430,404 L740,322 L1030,392 L1340,318 L1820,418 L1820,920 L-220,920 Z" fill="var(--river-mtn-far)"/>
+      </g>
+
+      <!-- Midground Misty Ridges, Feathered Valley Fog Pillows, Layered Sage Pine Forest & Far Bushes -->
+      <g id="river-layer-mid">
+        <path d="M-220,456 L240,382 L560,428 L890,368 L1240,422 L1820,378 L1820,920 L-220,920 Z" fill="var(--river-mtn-mid)"/>
+        <!-- Soft Multi-Lobe Feathered Valley Mist Nestling Behind Pines -->
+        <g class="river-mist-layer">
+          <ellipse cx="120" cy="414" rx="340" ry="34" fill="url(#site-river-valley-fog-rad)"/>
+          <ellipse cx="520" cy="418" rx="380" ry="36" fill="url(#site-river-valley-fog-rad)"/>
+          <ellipse cx="940" cy="412" rx="410" ry="38" fill="url(#site-river-valley-fog-rad)"/>
+          <ellipse cx="1380" cy="416" rx="360" ry="35" fill="url(#site-river-valley-fog-rad)"/>
+        </g>
+
+        <!-- Layered Misty Sage Pines & 2-Tier Spruce Row Spanning Left, Center & Right Ridges -->
+        <g fill="var(--river-pine-far)">
+          <polygon points="30,464 52,404 74,464"/><polygon points="62,464 86,396 110,464"/><polygon points="98,464 120,408 142,464"/>
+          <polygon points="180,464 198,412 216,464"/><polygon points="210,464 230,400 250,464"/><polygon points="244,464 262,414 280,464"/>
+          <polygon points="318,462 338,402 358,462"/><polygon points="350,462 370,410 390,462"/>
+          <polygon points="480,460 498,408 516,460"/><polygon points="512,460 532,396 552,460"/><polygon points="546,460 564,412 582,460"/>
+          <polygon points="642,458 662,400 682,458"/><polygon points="674,458 694,408 714,458"/>
+          <polygon points="736,456 754,404 772,456"/><polygon points="768,456 788,392 808,456"/><polygon points="802,456 820,406 838,456"/>
+          <polygon points="834,456 854,394 874,456"/><polygon points="868,456 886,408 904,456"/><polygon points="900,456 920,394 940,456"/>
+          <polygon points="934,456 954,404 974,456"/><polygon points="968,456 988,396 1008,456"/><polygon points="1002,456 1020,410 1038,456"/>
+          <polygon points="1180,460 1200,398 1220,460"/><polygon points="1216,460 1236,392 1256,460"/><polygon points="1250,460 1268,410 1286,460"/>
+          <polygon points="1340,462 1362,398 1384,462"/><polygon points="1376,462 1398,406 1420,462"/>
+          <polygon points="1450,464 1474,400 1498,464"/>
+        </g>
+      </g>
+
+      <!-- Foreground Riverbank Meadow, Calm Winding Mirror River, Water Mist, Campfire, Log Bench, Willow, Bushes, Grass & Ground Life -->
+      <g id="river-layer-fore">
+        <!-- Far bank meadow strip -->
+        <rect x="-220" y="438" width="2040" height="484" fill="var(--river-meadow-1)"/>
+
+        <!-- Soft Far-Bank Shoreline Bushes Rooted Directly on Far Meadow (locked to same layer) -->
+        <g transform="translate(616, 444)">
+          <ellipse cx="0" cy="3" rx="26" ry="3.2" fill="rgba(0,0,0,0.12)"/>
+          <g class="river-bush-rustle" fill="var(--river-pine-far)" opacity="0.9">
+            <path d="M-26,3 Q-22,-11 -10,-8 Q0,-17 12,-9 Q24,-11 26,3 Z"/>
+            <path d="M-12,2 Q-6,-7 3,-5 Q12,-8 18,2 Z" fill="var(--river-meadow-1)" opacity="0.55"/>
+          </g>
+        </g>
+        <g transform="translate(1118, 445)">
+          <ellipse cx="0" cy="3" rx="28" ry="3.2" fill="rgba(0,0,0,0.12)"/>
+          <g class="river-bush-rustle" fill="var(--river-pine-far)" opacity="0.9">
+            <path d="M-28,3 Q-22,-10 -10,-7 Q2,-16 14,-8 Q26,-10 28,3 Z"/>
+            <path d="M-14,2 Q-5,-6 5,-5 Q14,-8 20,2 Z" fill="var(--river-meadow-1)" opacity="0.55"/>
+          </g>
+        </g>
+
+        <!-- Glassy Calm Winding River + Morning Fog Reflection -->
+        <path d="M440,470 Q720,442 980,452 T1820,448 L1820,518 Q1240,512 890,512 T440,486 Z" fill="url(#site-river-water-grad)"/>
+        <!-- Soft Water Shimmer Streaks & Expanding Ripples -->
+        <g fill="rgba(255,255,255,0.28)">
+          <rect class="river-shimmer" x="760" y="466" width="130" height="2.4" rx="1.2"/>
+          <rect class="river-shimmer river-shimmer-2" x="920" y="480" width="165" height="2.6" rx="1.3"/>
+          <rect class="river-shimmer" x="640" y="480" width="90" height="2" rx="1"/>
+          <rect class="river-shimmer river-shimmer-2" x="1140" y="468" width="120" height="2.2" rx="1.1"/>
+        </g>
+        <!-- Floating Lily Pad Cluster & Lotus Blossom on Calm Lake -->
+        <g transform="translate(772, 480)">
+          <ellipse class="vil-ripple-ring" cx="0" cy="2" rx="15" ry="3.2" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="0.9"/>
+          <g class="river-lily-bob">
+            <path d="M-9,0 A9,3.4 0 1,1 7,-1.2 L0,0 Z" fill="#4f7c46"/>
+            <path d="M6,2.2 A6,2.2 0 1,1 16,1.4 L11,2 Z" fill="#5e8c52"/>
+            <path d="M-2,-0.5 L0,-4.5 L2,-0.5 M-4,-0.2 L-1,-3.5 L0.5,-0.2" fill="#f8bbd0" opacity="0.92"/>
+          </g>
+        </g>
+        <!-- Slow Surface Lake Fog Wisps (Feathered Radial Gradients) -->
+        <g class="river-mist-layer">
+          <g class="site-river-fog" data-x="780" data-y="458" data-speed="5.2">
+            <ellipse cx="0" cy="0" rx="220" ry="18" fill="url(#site-river-mist-rad)" opacity="0.72"/>
+            <ellipse cx="140" cy="5" rx="170" ry="14" fill="url(#site-river-mist-rad)" opacity="0.6"/>
+          </g>
+        </g>
+
+        <!-- Rounded Golden-Olive Hay Bales on Farther Meadow Bank -->
+        <g transform="translate(765, 441)">
+          <ellipse cx="0" cy="9" rx="19" ry="4" fill="rgba(0,0,0,0.14)"/>
+          <rect x="-17" y="-11" width="34" height="20" rx="9" fill="var(--river-hay)"/>
+          <ellipse cx="-8" cy="-1" rx="7" ry="9.5" fill="var(--river-hay-hi)"/>
+          <line x1="-2" y1="-7" x2="10" y2="-7" stroke="rgba(255,244,210,0.25)" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="0" y1="1" x2="12" y2="1" stroke="rgba(255,244,210,0.2)" stroke-width="1.2" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(1040, 440)">
+          <ellipse cx="0" cy="8" rx="16" ry="3.5" fill="rgba(0,0,0,0.14)"/>
+          <rect x="-15" y="-10" width="30" height="18" rx="8" fill="var(--river-hay)"/>
+          <ellipse cx="-7" cy="-1" rx="6" ry="8.5" fill="var(--river-hay-hi)"/>
+        </g>
+
+        <!-- Quiet Floating Wooden Paper Boat drifting slowly along the River Current -->
+        <g id="site-river-boat" transform="translate(880, 474)">
+          <ellipse class="vil-ripple-ring" cx="0" cy="3" rx="16" ry="3.5" fill="none" stroke="rgba(255,255,255,0.52)" stroke-width="1.1"/>
+          <g class="vil-boat-bob">
+            <polygon points="-14,-2 14,-2 9,5 -9,5" fill="#fff8e7"/>
+            <polygon points="-9,5 9,5 4.5,2 -4.5,2" fill="#cfd8dc"/>
+            <polygon points="-1.5,-2 0.5,-13 8,-2" fill="#f5efe0"/>
+          </g>
+        </g>
+
+        <!-- Foreground Left & Lower Riverbank Slope (Higher, Solid Ground Margin Below Lake) -->
+        <path d="M-220,450 Q240,456 540,488 Q790,508 1120,498 T1820,492 L1820,920 L-220,920 Z" fill="var(--river-meadow-2)"/>
+
+        <!-- Left-Bank Pine Silhouettes Rooted Inside Green Bank -->
+        <g fill="var(--river-pine-near)">
+          <polygon points="240,496 262,442 284,496"/>
+          <polygon points="274,498 298,434 322,498"/>
+          <polygon points="408,502 426,456 444,502"/>
+          <polygon points="438,502 456,454 474,502"/>
+        </g>
+
+        <!-- Whispering Left-Shore Weeping Willow Tree Rooted Solidly on Land -->
+        <g transform="translate(488, 496)">
+          <ellipse cx="2" cy="4" rx="22" ry="4.5" fill="rgba(0,0,0,0.2)"/>
+          <path d="M-5,4 Q-2,-24 4,-48 L10,-47 Q3,-24 3,4 Z" fill="var(--river-bench)"/>
+          <path d="M4,-36 Q-14,-48 -24,-40 M6,-44 Q22,-54 32,-42" fill="none" stroke="var(--river-bench)" stroke-width="2.4" stroke-linecap="round"/>
+          <ellipse cx="4" cy="-50" rx="28" ry="15" fill="var(--river-pine-far)"/>
+          <ellipse cx="8" cy="-54" rx="20" ry="11" fill="var(--river-meadow-1)" opacity="0.88"/>
+          <g class="river-willow-sway">
+            <path d="M-20,-42 Q-24,-22 -21,-6 M-12,-42 Q-15,-18 -13,-2 M-2,-40 Q-4,-15 -2,0 M10,-40 Q12,-18 10,-3 M21,-40 Q25,-20 22,-7" fill="none" stroke="var(--river-pine-far)" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M-16,-40 Q-18,-22 -16,-8 M4,-40 Q6,-18 4,-4 M16,-40 Q18,-20 17,-8" fill="none" stroke="var(--river-meadow-1)" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+          </g>
+        </g>
+
+        <!-- Lush Layered Lakeside Bushes Grounded Inside Green Meadow (Zero Air Float) -->
+        <g transform="translate(442, 498)">
+          <ellipse cx="0" cy="4" rx="25" ry="4.5" fill="rgba(0,0,0,0.18)"/>
+          <g class="river-bush-rustle">
+            <path d="M-24,4 Q-22,-12 -10,-9 Q-2,-18 10,-10 Q22,-13 24,4 Z" fill="var(--river-pine-far)"/>
+            <path d="M-14,3 Q-10,-8 0,-6 Q9,-11 16,3 Z" fill="var(--river-meadow-1)" opacity="0.72"/>
+          </g>
+        </g>
+        <g transform="translate(526, 504)">
+          <ellipse cx="0" cy="4" rx="22" ry="4" fill="rgba(0,0,0,0.18)"/>
+          <g class="river-bush-rustle">
+            <path d="M-20,4 Q-17,-9 -7,-7 Q2,-14 11,-7 Q19,-10 21,4 Z" fill="var(--river-pine-far)"/>
+            <path d="M-10,3 Q-5,-6 4,-5 Q11,-8 15,3 Z" fill="var(--river-meadow-1)" opacity="0.68"/>
+          </g>
+        </g>
+        <g transform="translate(658, 514)">
+          <ellipse cx="2" cy="3" rx="21" ry="4" fill="rgba(0,0,0,0.18)"/>
+          <g class="river-bush-rustle">
+            <path d="M-18,3 Q-15,-8 -5,-6 Q4,-13 13,-6 Q20,-8 22,3 Z" fill="var(--river-pine-far)"/>
+            <path d="M-8,2 Q-3,-6 5,-4 Q12,-6 16,2 Z" fill="var(--river-meadow-1)" opacity="0.65"/>
+          </g>
+        </g>
+        <g transform="translate(1066, 518)">
+          <ellipse cx="0" cy="4" rx="26" ry="4.5" fill="rgba(0,0,0,0.18)"/>
+          <g class="river-bush-rustle">
+            <path d="M-24,4 Q-20,-10 -8,-8 Q4,-16 14,-8 Q24,-10 26,4 Z" fill="var(--river-pine-far)"/>
+            <path d="M-12,3 Q-5,-6 4,-5 Q12,-8 18,3 Z" fill="var(--river-meadow-1)" opacity="0.68"/>
+          </g>
+        </g>
+        <g transform="translate(1312, 510)">
+          <ellipse cx="0" cy="4" rx="24" ry="4" fill="rgba(0,0,0,0.18)"/>
+          <g class="river-bush-rustle">
+            <path d="M-22,4 Q-18,-9 -7,-7 Q3,-14 13,-7 Q22,-9 24,4 Z" fill="var(--river-pine-far)"/>
+            <path d="M-11,3 Q-4,-6 4,-5 Q11,-7 16,3 Z" fill="var(--river-meadow-1)" opacity="0.68"/>
+          </g>
+        </g>
+
+        <!-- Cozy Lakeside Wooden Mooring Post with Coiled Rope at Shoreline -->
+        <g transform="translate(682, 504)">
+          <ellipse cx="0" cy="8" rx="7" ry="2.2" fill="rgba(0,0,0,0.22)"/>
+          <rect x="-2.5" y="-10" width="5" height="18" rx="1.6" fill="var(--river-bench)"/>
+          <rect x="-3" y="-11" width="6" height="3" rx="1" fill="var(--river-bench-hi)"/>
+          <path d="M-3.2,-2 Q0,0 3.2,-2 M-3.2,1 Q0,3 3.2,1" fill="none" stroke="#d7ccc8" stroke-width="1.3" stroke-linecap="round"/>
+        </g>
+
+        <!-- Rustic Carved Half-Split Timber Log Bench with Warm Lantern & Ceramic Mug -->
+        <g transform="translate(552, 470)">
+          <ellipse cx="52" cy="36" rx="58" ry="6.5" fill="rgba(0,0,0,0.25)"/>
+          <path d="M13,20 Q18,19 23,20 L25,35 Q18,37 12,34 Z" fill="var(--river-bench)"/>
+          <path d="M14,21 L22,22" stroke="var(--river-bench-hi)" stroke-width="1.3" opacity="0.55"/>
+          <path d="M77,25 Q82,24 87,25 L88,38 Q82,40 75,37 Z" fill="var(--river-bench)"/>
+          <path d="M78,26 L86,27" stroke="var(--river-bench-hi)" stroke-width="1.3" opacity="0.55"/>
+          <path d="M0,10 C32,12 72,17 104,22 C108,24 107,32 102,33 C68,29 28,24 -2,19 C-6,17 -5,11 0,10 Z" fill="var(--river-bench)"/>
+          <path d="M-2,10 C30,11 72,16 104,21 C106,22 105,25 101,24 C69,19 29,15 -1,13 Z" fill="var(--river-bench-hi)"/>
+          <path d="M10,16 Q42,19 72,24" fill="none" stroke="var(--river-bench-hi)" stroke-width="1.2" stroke-linecap="round" opacity="0.52"/>
+          <path d="M22,20 Q56,24 88,28" fill="none" stroke="#140c08" stroke-width="1.1" stroke-linecap="round" opacity="0.45"/>
+          <ellipse cx="103" cy="27.5" rx="4.4" ry="5.6" transform="rotate(-10 103 27.5)" fill="#8c6345"/>
+          <ellipse cx="103.2" cy="27.5" rx="2.6" ry="3.4" transform="rotate(-10 103.2 27.5)" fill="none" stroke="#5c3d28" stroke-width="0.9"/>
+          <ellipse cx="-1.5" cy="14.5" rx="3.2" ry="4.4" transform="rotate(-8 -1.5 14.5)" fill="#785339" opacity="0.85"/>
+          <path d="M46,6 C46,2.5 52,2.5 52,6" fill="none" stroke="var(--river-bench-hi)" stroke-width="1.2"/>
+          <rect x="44" y="6" width="10" height="10.5" rx="2" fill="var(--river-bench)"/>
+          <rect x="46" y="8" width="6" height="6.5" rx="1" fill="#ffe082" opacity="0.9"/>
+          <path d="M64,12.5 L71,13.3 L70.5,19.5 Q67.5,20.5 64,19.5 Z" fill="#eceff1"/>
+          <path d="M71,14.5 C73.5,14.7 73.5,18.2 70.7,18.2" fill="none" stroke="#cfd8dc" stroke-width="1.2"/>
+        </g>
+
+        <!-- Mossy River Stones & Calm Resting Lakeside Duck on Solid Meadow Ground -->
+        <g transform="translate(632, 520)">
+          <ellipse cx="0" cy="3" rx="8" ry="3.4" fill="#455a64"/>
+          <ellipse cx="-9" cy="4.5" rx="5.5" ry="2.5" fill="#546e7a"/>
+          <ellipse cx="8" cy="4" rx="4.8" ry="2.2" fill="#37474f"/>
+        </g>
+        <g transform="translate(610, 522)">
+          <ellipse cx="0" cy="4" rx="8.5" ry="2.4" fill="rgba(0,0,0,0.18)"/>
+          <g class="river-duck-idle">
+            <ellipse cx="0" cy="0" rx="6.5" ry="3.8" fill="#5d4037"/>
+            <path d="M3.5,-1 Q6,-5.5 7,-7.5 A2.5,2.5 0 1,1 9,-4.5 Q8,-1.5 5.5,1 Z" fill="#2e5942"/>
+            <polygon points="9.2,-6.5 13,-5.8 9.2,-4.6" fill="#ffb300"/>
+          </g>
+        </g>
+
+        <!-- Cozy Lakeside Stone-Ring Campfire Seated Deep on Grassy Meadow Land (Zero Water Overlap) -->
+        <g id="site-river-campfire" transform="translate(744, 524)">
+          <ellipse class="river-fire-glow" cx="0" cy="-4" rx="42" ry="18" fill="url(#site-river-fire-glow)"/>
+          <ellipse cx="0" cy="3" rx="22" ry="6" fill="rgba(16,10,6,0.42)"/>
+          <polygon points="-13,3 11,-3 12,1 -12,7" fill="#3e2723"/>
+          <polygon points="-11,-3 13,3 12,7 -12,1" fill="#4e342e"/>
+          <ellipse cx="0" cy="1" rx="6.5" ry="2.6" fill="#ff7043" opacity="0.82"/>
+          <ellipse cx="-14" cy="3.5" rx="4.2" ry="2.6" fill="#455a64"/>
+          <ellipse cx="-8" cy="5.8" rx="4.5" ry="2.7" fill="#546e7a"/>
+          <ellipse cx="0" cy="6.6" rx="4.6" ry="2.6" fill="#37474f"/>
+          <ellipse cx="8.5" cy="5.8" rx="4.4" ry="2.6" fill="#546e7a"/>
+          <ellipse cx="14.5" cy="3.2" rx="4" ry="2.5" fill="#455a64"/>
+          <path class="river-flame-outer" d="M-9,1 C-11,-7 -5,-14 -2,-20 C1,-13 4,-16 7,-19 C11,-11 10,-4 8,1 Z" fill="#ff7043"/>
+          <path class="river-flame-inner" d="M-5,1 C-6,-5 -2,-11 0,-15 C3,-10 5,-6 4,1 Z" fill="#ffd54f"/>
+          <path class="river-flame-inner" d="M-2.2,1 C-2.5,-3 -0.5,-7 0.4,-9.5 C2,-6 2.5,-2 2,1 Z" fill="#fff8e1"/>
+          <circle class="river-ember" cx="-3" cy="-16" r="1.4" fill="#ffcc80"/>
+          <circle class="river-ember river-ember-2" cx="4" cy="-14" r="1.2" fill="#ffab40"/>
+          <circle class="river-ember river-ember-3" cx="0" cy="-18" r="1.1" fill="#ffe082"/>
+          <ellipse class="river-smoke-wisp" cx="2" cy="-28" rx="8.5" ry="5" fill="url(#site-river-smoke-rad)"/>
+          <ellipse class="river-smoke-wisp river-smoke-wisp-2" cx="-3" cy="-32" rx="10" ry="5.5" fill="url(#site-river-smoke-rad)"/>
+        </g>
+
+        <!-- Foreground Signature Crisp Dark Pine Silhouettes (Right & Far Right Bank Rooted Deep in Land) -->
+        <g fill="var(--river-pine-near)">
+          <polygon points="810,520 832,462 854,520"/>
+          <polygon points="846,520 870,450 894,520"/>
+          <polygon points="884,520 906,466 928,520"/>
+          <polygon points="920,520 944,446 968,520"/>
+          <polygon points="960,520 984,458 1008,520"/>
+          <polygon points="1000,520 1022,470 1044,520"/>
+          <polygon points="1160,518 1184,458 1208,518"/>
+          <polygon points="1200,518 1226,448 1252,518"/>
+          <polygon points="1244,518 1266,466 1288,518"/>
+        </g>
+
+        <!-- Rich Live Ground Foliage: Swaying Ferns, Tall Grass Clusters, Wildflowers, Boulders & Reeds -->
+        <g class="river-grass-sway" fill="none" stroke="var(--river-meadow-1)" stroke-width="1.9" stroke-linecap="round">
+          <path d="M542,512 Q538,498 535,491 M546,513 Q547,497 549,488 M551,514 Q555,500 559,494"/>
+        </g>
+        <g class="river-grass-sway-2" fill="none" stroke="var(--river-pine-far)" stroke-width="1.9" stroke-linecap="round">
+          <path d="M584,526 Q577,515 572,509 M588,526 Q587,512 589,505 M592,526 Q597,515 602,510"/>
+          <circle cx="572" cy="509" r="1.6" fill="#fff3b0" stroke="none"/>
+          <circle cx="602" cy="510" r="1.5" fill="#ffffff" stroke="none" opacity="0.85"/>
+        </g>
+        <g class="river-grass-sway-3" fill="none" stroke="var(--river-meadow-1)" stroke-width="1.9" stroke-linecap="round">
+          <path d="M698,530 Q693,518 690,511 M703,530 Q704,515 706,508 M708,530 Q714,519 718,514"/>
+          <circle cx="706" cy="508" r="1.6" fill="#ffecb3" stroke="none"/>
+        </g>
+        <g class="river-grass-sway-2" fill="none" stroke="var(--river-pine-far)" stroke-width="1.9" stroke-linecap="round">
+          <path d="M786,528 Q782,515 778,507 M791,529 Q793,513 796,505 M796,530 Q802,516 806,510"/>
+          <circle cx="778" cy="507" r="1.8" fill="#fff3b0" stroke="none"/>
+          <circle cx="796" cy="505" r="1.6" fill="#ffffff" stroke="none" opacity="0.85"/>
+        </g>
+        <!-- Swaying Riverside Fern Cluster & Mossy Pebble -->
+        <g transform="translate(866, 528)">
+          <ellipse cx="-6" cy="3" rx="6" ry="2.2" fill="#455a64"/>
+          <g class="river-grass-sway" fill="none" stroke="var(--river-meadow-1)" stroke-width="1.7" stroke-linecap="round">
+            <path d="M0,2 Q-8,-8 -14,-10 M0,2 Q-2,-11 1,-15 M0,2 Q8,-7 14,-8"/>
+          </g>
+        </g>
+        <g class="river-grass-sway" fill="none" stroke="var(--river-pine-far)" stroke-width="1.8" stroke-linecap="round">
+          <path d="M1094,522 Q1090,508 1087,499 M1099,522 Q1101,506 1104,497 M1104,522 Q1109,509 1113,502"/>
+          <circle cx="1104" cy="497" r="1.7" fill="#fff3b0" stroke="none"/>
+        </g>
+        <g class="river-reed-sway">
+          <line x1="668" y1="514" x2="664" y2="484" stroke="#4f6d3a" stroke-width="2" stroke-linecap="round"/>
+          <rect x="661.5" y="480" width="4.5" height="10" rx="2.2" fill="#6d4c41"/>
+          <line x1="692" y1="512" x2="696" y2="484" stroke="#4f6d3a" stroke-width="1.8" stroke-linecap="round"/>
+          <rect x="694" y="480" width="4" height="9" rx="2" fill="#6d4c41"/>
+        </g>
+        <g class="river-reed-sway-2">
+          <line x1="1034" y1="518" x2="1030" y2="488" stroke="#4f6d3a" stroke-width="2" stroke-linecap="round"/>
+          <rect x="1027.5" y="484" width="4.5" height="9.5" rx="2.2" fill="#6d4c41"/>
+        </g>
+
+        <!-- Hovering Lakeside Dragonflies Skimming Over Grass & Wildflowers -->
+        <g transform="translate(574, 496)">
+          <g class="river-dragonfly-hover">
+            <line x1="-4" y1="0" x2="4" y2="0" stroke="#4db6ac" stroke-width="1.5" stroke-linecap="round"/>
+            <ellipse class="river-dragonfly-wing" cx="-1" cy="-2.5" rx="3.4" ry="1.4" fill="rgba(224,247,250,0.78)"/>
+            <ellipse class="river-dragonfly-wing" cx="2" cy="-2.2" rx="2.6" ry="1.2" fill="rgba(224,247,250,0.68)"/>
+          </g>
+        </g>
+        <g transform="translate(790, 498)">
+          <g class="river-dragonfly-hover" style="animation-delay:-3.4s">
+            <line x1="-3.5" y1="0" x2="3.5" y2="0" stroke="#ffd54f" stroke-width="1.4" stroke-linecap="round"/>
+            <ellipse class="river-dragonfly-wing" cx="-0.5" cy="-2.2" rx="3" ry="1.3" fill="rgba(255,248,225,0.75)"/>
+          </g>
+        </g>
+
+        <!-- Night-mode Misty Fireflies over Reeds, Willow & Campfire -->
+        <g class="river-firefly">
+          <g transform="translate(514, 464)"><circle class="vil-firefly vil-firefly-2" cx="0" cy="0" r="2.2" fill="#ffe680"/></g>
+          <g transform="translate(684, 480)"><circle class="vil-firefly" cx="0" cy="0" r="2.4" fill="#a7ffeb"/></g>
+          <g transform="translate(910, 474)"><circle class="vil-firefly vil-firefly-2" cx="0" cy="0" r="2.2" fill="#ffe680"/></g>
+          <g transform="translate(1042, 482)"><circle class="vil-firefly vil-firefly-3" cx="0" cy="0" r="2.4" fill="#a7ffeb"/></g>
         </g>
       </g>
     </g>
@@ -6262,11 +7536,11 @@ footer span{color:var(--gold)}
         </div>
       </div>
       <div class="ss-scroll-strip" title="Drag or scroll to view screenshots">
-        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Screenshots/1.png" alt="Ever Dialer SMS Screenshot 1" loading="lazy"/>
-        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Screenshots/2.png" alt="Ever Dialer SMS Screenshot 2" loading="lazy"/>
-        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Screenshots/3.png" alt="Ever Dialer SMS Screenshot 3" loading="lazy"/>
-        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Screenshots/4.png" alt="Ever Dialer SMS Screenshot 4" loading="lazy"/>
-        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Screenshots/5.png" alt="Ever Dialer SMS Screenshot 5" loading="lazy"/>
+        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Screenshots/1.png" alt="Ever Dialer SMS Screenshot 1" loading="lazy" decoding="async"/>
+        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Screenshots/2.png" alt="Ever Dialer SMS Screenshot 2" loading="lazy" decoding="async"/>
+        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Screenshots/3.png" alt="Ever Dialer SMS Screenshot 3" loading="lazy" decoding="async"/>
+        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Screenshots/4.png" alt="Ever Dialer SMS Screenshot 4" loading="lazy" decoding="async"/>
+        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Screenshots/5.png" alt="Ever Dialer SMS Screenshot 5" loading="lazy" decoding="async"/>
       </div>
       <div class="app-sc-footer">
         <span class="app-sc-desc">Fluid Material You dialer and SMS client with in-call popup notes and adaptive Android theming.</span>
@@ -6289,13 +7563,13 @@ footer span{color:var(--gold)}
         </div>
       </div>
       <div class="ss-scroll-strip" title="Drag or scroll to view screenshots">
-        <img class="app-ss-img landscape" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer%20PC/Screenshots/1.jpg" alt="Ever Dialer PC Screenshot 1" loading="lazy"/>
-        <img class="app-ss-img landscape" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer%20PC/Screenshots/2.jpg" alt="Ever Dialer PC Screenshot 2" loading="lazy"/>
-        <img class="app-ss-img landscape" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer%20PC/Screenshots/3.jpg" alt="Ever Dialer PC Screenshot 3" loading="lazy"/>
-        <img class="app-ss-img landscape" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer%20PC/Screenshots/4.jpg" alt="Ever Dialer PC Screenshot 4" loading="lazy"/>
-        <img class="app-ss-img landscape" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer%20PC/Screenshots/5.png" alt="Ever Dialer PC Screenshot 5" loading="lazy"/>
-        <img class="app-ss-img landscape" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer%20PC/Screenshots/6.png" alt="Ever Dialer PC Screenshot 6" loading="lazy"/>
-        <img class="app-ss-img landscape" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer%20PC/Screenshots/7.png" alt="Ever Dialer PC Screenshot 7" loading="lazy"/>
+        <img class="app-ss-img landscape" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer%20PC/Screenshots/1.jpg" alt="Ever Dialer PC Screenshot 1" loading="lazy" decoding="async"/>
+        <img class="app-ss-img landscape" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer%20PC/Screenshots/2.jpg" alt="Ever Dialer PC Screenshot 2" loading="lazy" decoding="async"/>
+        <img class="app-ss-img landscape" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer%20PC/Screenshots/3.jpg" alt="Ever Dialer PC Screenshot 3" loading="lazy" decoding="async"/>
+        <img class="app-ss-img landscape" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer%20PC/Screenshots/4.jpg" alt="Ever Dialer PC Screenshot 4" loading="lazy" decoding="async"/>
+        <img class="app-ss-img landscape" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer%20PC/Screenshots/5.png" alt="Ever Dialer PC Screenshot 5" loading="lazy" decoding="async"/>
+        <img class="app-ss-img landscape" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer%20PC/Screenshots/6.png" alt="Ever Dialer PC Screenshot 6" loading="lazy" decoding="async"/>
+        <img class="app-ss-img landscape" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer%20PC/Screenshots/7.png" alt="Ever Dialer PC Screenshot 7" loading="lazy" decoding="async"/>
       </div>
       <div class="app-sc-footer">
         <span class="app-sc-desc">Desktop companion syncing contacts, SMS, call logs, live telemetry, and wireless A2DP audio speaker.</span>
@@ -6318,11 +7592,11 @@ footer span{color:var(--gold)}
         </div>
       </div>
       <div class="ss-scroll-strip" title="Drag or scroll to view screenshots">
-        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Haptics/Screenshots/1.png" alt="Ever Haptics Screenshot 1" loading="lazy"/>
-        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Haptics/Screenshots/2.png" alt="Ever Haptics Screenshot 2" loading="lazy"/>
-        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Haptics/Screenshots/3.png" alt="Ever Haptics Screenshot 3" loading="lazy"/>
-        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Haptics/Screenshots/4.png" alt="Ever Haptics Screenshot 4" loading="lazy"/>
-        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Haptics/Screenshots/5.png" alt="Ever Haptics Screenshot 5" loading="lazy"/>
+        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Haptics/Screenshots/1.png" alt="Ever Haptics Screenshot 1" loading="lazy" decoding="async"/>
+        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Haptics/Screenshots/2.png" alt="Ever Haptics Screenshot 2" loading="lazy" decoding="async"/>
+        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Haptics/Screenshots/3.png" alt="Ever Haptics Screenshot 3" loading="lazy" decoding="async"/>
+        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Haptics/Screenshots/4.png" alt="Ever Haptics Screenshot 4" loading="lazy" decoding="async"/>
+        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Haptics/Screenshots/5.png" alt="Ever Haptics Screenshot 5" loading="lazy" decoding="async"/>
       </div>
       <div class="app-sc-footer">
         <span class="app-sc-desc">Brings premium rich tactile vibrations to scrolling, charger plug-in, audio, and UI taps.</span>
@@ -6345,11 +7619,11 @@ footer span{color:var(--gold)}
         </div>
       </div>
       <div class="ss-scroll-strip" title="Drag or scroll to view screenshots">
-        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Call%20Recorder/Screenshots/1.png" alt="Ever Call Recorder Screenshot 1" loading="lazy"/>
-        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Call%20Recorder/Screenshots/2.png" alt="Ever Call Recorder Screenshot 2" loading="lazy"/>
-        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Call%20Recorder/Screenshots/3.png" alt="Ever Call Recorder Screenshot 3" loading="lazy"/>
-        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Call%20Recorder/Screenshots/4.png" alt="Ever Call Recorder Screenshot 4" loading="lazy"/>
-        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Call%20Recorder/Screenshots/5.png" alt="Ever Call Recorder Screenshot 5" loading="lazy"/>
+        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Call%20Recorder/Screenshots/1.png" alt="Ever Call Recorder Screenshot 1" loading="lazy" decoding="async"/>
+        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Call%20Recorder/Screenshots/2.png" alt="Ever Call Recorder Screenshot 2" loading="lazy" decoding="async"/>
+        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Call%20Recorder/Screenshots/3.png" alt="Ever Call Recorder Screenshot 3" loading="lazy" decoding="async"/>
+        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Call%20Recorder/Screenshots/4.png" alt="Ever Call Recorder Screenshot 4" loading="lazy" decoding="async"/>
+        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Call%20Recorder/Screenshots/5.png" alt="Ever Call Recorder Screenshot 5" loading="lazy" decoding="async"/>
       </div>
       <div class="app-sc-footer">
         <span class="app-sc-desc">Crystal clear two-way audio recording without root via elevated ADB / Shizuku system APIs.</span>
@@ -6669,16 +7943,17 @@ footer span{color:var(--gold)}
             <rect x="522" y="336" width="10" height="14" rx="2.5" fill="var(--vil-win-glow)" opacity="0.88"/>
           </g>
 
-          <!-- 4. Storybook Rounded Berry Tree (swaying gently in the rain) -->
+          <!-- 4. Storybook Rounded Berry Tree (seamless overlapping crown swaying gently in rain) -->
           <g class="vil-sway">
-            <!-- Slightly tilted trunk with flat geometric highlight -->
-            <polygon points="586,372 597,300 608,300 600,372" fill="var(--vil-tree)"/>
-            <polygon points="597,300 608,300 600,372 595,372" fill="var(--vil-tree-hi)" opacity="0.55"/>
-            <line x1="598" y1="316" x2="579" y2="298" stroke="var(--vil-tree)" stroke-width="5" stroke-linecap="round"/>
-            <line x1="603" y1="312" x2="619" y2="295" stroke="var(--vil-tree)" stroke-width="4.5" stroke-linecap="round"/>
-            <!-- Multi-lobed rounded canopy -->
-            <circle cx="574" cy="282" r="22" fill="var(--vil-tree)"/>
-            <circle cx="620" cy="284" r="21" fill="var(--vil-tree)"/>
+            <!-- Slightly tilted trunk extending cleanly into canopy core -->
+            <polygon points="586,372 596,274 607,274 600,372" fill="var(--vil-tree)"/>
+            <polygon points="596,274 607,274 600,372 595,372" fill="var(--vil-tree-hi)" opacity="0.55"/>
+            <line x1="598" y1="304" x2="576" y2="282" stroke="var(--vil-tree)" stroke-width="5.2" stroke-linecap="round"/>
+            <line x1="603" y1="300" x2="620" y2="282" stroke="var(--vil-tree)" stroke-width="4.8" stroke-linecap="round"/>
+            <!-- Multi-lobed rounded canopy with center fill lobe -->
+            <circle cx="575" cy="280" r="23" fill="var(--vil-tree)"/>
+            <circle cx="619" cy="282" r="22" fill="var(--vil-tree)"/>
+            <circle cx="597" cy="278" r="22" fill="var(--vil-tree)"/>
             <circle cx="597" cy="256" r="30" fill="var(--vil-tree)"/>
             <circle cx="603" cy="260" r="24" fill="var(--vil-tree-hi)" opacity="0.4"/>
             <!-- Decorative berries -->
@@ -6732,6 +8007,20 @@ footer span{color:var(--gold)}
             <line x1="648" y1="372" x2="645" y2="365"/>
             <line x1="762" y1="372" x2="760" y2="365"/>
           </g>
+
+          <!-- Live Storybook Paper Boat & Water Ripple Ring in Lane Puddle -->
+          <g transform="translate(566, 396)">
+            <ellipse class="vil-ripple-ring" cx="0" cy="1" rx="14" ry="3.2" fill="none" stroke="rgba(225,212,255,0.62)" stroke-width="1"/>
+            <g class="vil-boat-bob">
+              <polygon points="-10,-1.5 10,-1.5 6,4 -6,4" fill="#fff3e0"/>
+              <polygon points="-6,4 6,4 3,1.5 -3,1.5" fill="#d8cef0"/>
+              <polygon points="-1.5,-1.5 0,-9 5.5,-1.5" fill="#f3e5f5"/>
+            </g>
+          </g>
+
+          <!-- Twilight Garden Fireflies (Dark Mode only) -->
+          <g transform="translate(414, 342)"><circle class="vil-firefly" cx="0" cy="0" r="2.2" fill="#ffe680"/></g>
+          <g transform="translate(636, 332)"><circle class="vil-firefly vil-firefly-2" cx="0" cy="0" r="2" fill="#ffdf70"/></g>
         </svg>
         <canvas class="about-rain-canvas" id="about-rain-canvas"></canvas>
         <div class="about-village-scrim"></div>
@@ -6740,7 +8029,8 @@ footer span{color:var(--gold)}
         <svg class="about-kite-svg" viewBox="0 0 900 420" preserveAspectRatio="xMidYMax slice">
           <defs>
             <radialGradient id="about-kite-sun-halo" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="var(--kite-sun)" stop-opacity="0.5"/>
+              <stop offset="0%" stop-color="var(--kite-sun-halo)" stop-opacity="0.95"/>
+              <stop offset="48%" stop-color="var(--kite-sun)" stop-opacity="0.34"/>
               <stop offset="100%" stop-color="var(--kite-sun)" stop-opacity="0"/>
             </radialGradient>
           </defs>
@@ -6753,7 +8043,7 @@ footer span{color:var(--gold)}
               <circle class="drm-twinkle" cx="810" cy="64" r="1.6"/>
             </g>
             <!-- Sun / Moon + Overlapping Cloud -->
-            <circle cx="752" cy="86" r="56" fill="url(#about-kite-sun-halo)"/>
+            <circle cx="752" cy="86" r="76" fill="url(#about-kite-sun-halo)"/>
             <circle cx="752" cy="86" r="28" fill="var(--kite-sun)"/>
             <path d="M718,110 C710,110 706,105 707,99 C708,94 712,90 718,90 C721,82 729,77 738,78 C746,79 753,85 754,93 C760,94 764,98 763,104 C762,108 758,110 753,110 Z" fill="var(--kite-cloud-hi)"/>
             <!-- Fluffy Drifting Clouds -->
@@ -6763,25 +8053,73 @@ footer span{color:var(--gold)}
             <g class="vil-cloud-sail-b" opacity="0.78">
               <path d="M16,60 C6,60 0,52 1,42 C2,33 10,26 20,25 C25,11 40,2 58,2 C74,2 88,11 94,25 C101,19 111,17 120,20 C133,23 142,35 140,48 C147,50 153,55 153,62 C153,69 147,74 138,74 L20,74 C10,74 8,66 16,60 Z" fill="var(--kite-cloud-hi)" transform="translate(0,56) scale(0.85)"/>
             </g>
+            <!-- Distant Flapping & Gliding Birds inside Card Sky -->
+            <g class="kite-bird-soar-card" opacity="0.8">
+              <g transform="translate(0, 74)">
+                <circle cx="0" cy="0" r="1.2" fill="rgba(255,255,255,0.9)"/>
+                <path class="kite-bird-flap" d="M-10,-0.8 Q-5,-6 0,0 Q5,-6 10,-0.8" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <g transform="translate(26, 82)">
+                <circle cx="0" cy="0" r="1" fill="rgba(255,255,255,0.8)"/>
+                <path class="kite-bird-flap kite-bird-flap-2" d="M-8,-0.6 Q-4,-4.8 0,0 Q4,-4.8 8,-0.6" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </g>
           </g>
-          <!-- Rolling Teal Hills & Rounded Forest Treeline -->
+          <!-- Rolling Hills & Compact Cozy Bushes nestled closer behind Maple Trees -->
           <path d="M0,334 Q150,290 320,326 T640,308 T900,324 L900,375 L0,375 Z" fill="var(--kite-hill-1)"/>
           <path d="M0,348 Q200,320 400,346 T740,328 T900,342 L900,375 L0,375 Z" fill="var(--kite-hill-2)"/>
           <g fill="var(--kite-tree)">
-            <circle cx="290" cy="346" r="22"/><circle cx="326" cy="340" r="26"/><circle cx="362" cy="348" r="20"/>
-            <circle cx="520" cy="346" r="24"/><circle cx="556" cy="338" r="28"/><circle cx="592" cy="346" r="21"/>
-            <circle cx="770" cy="346" r="23"/><circle cx="808" cy="340" r="26"/><circle cx="844" cy="348" r="20"/>
+            <circle cx="366" cy="358" r="12"/><circle cx="384" cy="355" r="15"/><circle cx="404" cy="356" r="14"/><circle cx="420" cy="359" r="11"/>
+            <circle cx="542" cy="358" r="12"/><circle cx="560" cy="355" r="15"/><circle cx="578" cy="357" r="13"/>
+            <circle cx="776" cy="358" r="12"/><circle cx="796" cy="355" r="15"/><circle cx="816" cy="356" r="14"/><circle cx="834" cy="359" r="11"/>
           </g>
-          <g fill="var(--kite-tree-hi)" opacity="0.55">
-            <circle cx="329" cy="337" r="16"/><circle cx="559" cy="335" r="18"/><circle cx="811" cy="337" r="16"/>
+          <g fill="var(--kite-tree-hi)" opacity="0.72">
+            <circle cx="388" cy="354" r="9.5"/><circle cx="562" cy="354" r="9.5"/><circle cx="800" cy="354" r="9.5"/>
           </g>
           <!-- Sunlit Golden-Green Meadow -->
           <rect x="0" y="362" width="900" height="58" fill="var(--kite-meadow-1)"/>
           <path d="M0,382 Q240,368 480,382 T900,376 L900,420 L0,420 Z" fill="var(--kite-meadow-2)"/>
+          <!-- Glowing Drifting Autumn Leaves (Light Mode) -->
+          <g class="kite-autumn-layer">
+            <g transform="translate(490, 292)"><path class="kite-autumn-leaf" d="M0,-4.5 Q3.8,-1.5 3,4 Q0,2.4 -3,4 Q-3.8,-1.5 0,-4.5 Z" fill="#ff7043"/></g>
+            <g transform="translate(612, 276)"><path class="kite-autumn-leaf kite-autumn-leaf-2" d="M0,-4 Q3.5,-1 2.8,3.5 Q0,2 -2.8,3.5 Q-3.5,-1 0,-4 Z" fill="#ffb300"/></g>
+            <g transform="translate(715, 298)"><path class="kite-autumn-leaf kite-autumn-leaf-3" d="M0,-4.5 Q3.8,-1.5 3,4 Q0,2.4 -3,4 Q-3.8,-1.5 0,-4.5 Z" fill="#f4511e"/></g>
+          </g>
           <g stroke="var(--kite-meadow-blade)" stroke-width="1.8" stroke-linecap="round">
             <line x1="305" y1="382" x2="300" y2="372"/><line x1="310" y1="382" x2="312" y2="370"/>
             <line x1="470" y1="388" x2="466" y2="378"/><line x1="475" y1="388" x2="478" y2="376"/>
             <line x1="720" y1="380" x2="716" y2="370"/><line x1="725" y1="380" x2="728" y2="368"/>
+          </g>
+          <!-- Lush Layered Storybook Maple Trees in Card Showcase (theme-aware night/day foliage) -->
+          <g transform="translate(396, 368) scale(1.36)">
+            <ellipse cx="0" cy="3" rx="16" ry="3.2" fill="rgba(0,0,0,0.14)"/>
+            <g class="vil-sway">
+              <polygon points="-3,2 -1.8,-36 2.2,-36 3.5,2" fill="var(--kite-maple-trunk)"/>
+              <line x1="-0.5" y1="-22" x2="-9" y2="-32" stroke="var(--kite-maple-trunk)" stroke-width="2.6" stroke-linecap="round"/>
+              <line x1="1.2" y1="-25" x2="10" y2="-33" stroke="var(--kite-maple-trunk)" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="-10" cy="-34" r="10.5" fill="var(--kite-maple-1)"/>
+              <circle cx="10.5" cy="-33" r="10" fill="var(--kite-maple-1)"/>
+              <circle cx="0" cy="-39" r="12" fill="var(--kite-maple-2)"/>
+              <circle cx="-7" cy="-42" r="9" fill="var(--kite-maple-hi)"/>
+              <circle cx="7.5" cy="-41" r="8.5" fill="var(--kite-maple-2)"/>
+              <circle cx="0" cy="-50" r="10" fill="var(--kite-maple-hi)"/>
+              <circle cx="-2.5" cy="-52" r="6" fill="var(--kite-maple-glow)" opacity="0.74"/>
+            </g>
+          </g>
+          <g transform="translate(808, 368) scale(1.34)">
+            <ellipse cx="0" cy="3" rx="16" ry="3.2" fill="rgba(0,0,0,0.14)"/>
+            <g class="vil-sway-2">
+              <polygon points="-3,2 -1.8,-35 2.2,-35 3.5,2" fill="var(--kite-maple-trunk)"/>
+              <line x1="-0.5" y1="-21" x2="-9" y2="-31" stroke="var(--kite-maple-trunk)" stroke-width="2.6" stroke-linecap="round"/>
+              <line x1="1.2" y1="-24" x2="10" y2="-32" stroke="var(--kite-maple-trunk)" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="-10" cy="-33" r="10" fill="var(--kite-maple-1)"/>
+              <circle cx="10" cy="-32" r="10" fill="var(--kite-maple-2)"/>
+              <circle cx="0" cy="-38" r="11.5" fill="var(--kite-maple-2)"/>
+              <circle cx="-6.5" cy="-41" r="8.5" fill="var(--kite-maple-hi)"/>
+              <circle cx="7" cy="-40" r="8.5" fill="var(--kite-maple-hi)"/>
+              <circle cx="0" cy="-49" r="9.5" fill="var(--kite-maple-hi)"/>
+              <circle cx="2" cy="-50" r="6" fill="var(--kite-maple-glow)" opacity="0.76"/>
+            </g>
           </g>
           <!-- String, Wooden Kite Reel Stake & Soaring 4-Panel Diamond Kite in Open Showcase Band -->
           <path d="M456,352 Q625,320 762,250" fill="none" stroke="rgba(12,48,68,0.22)" stroke-width="2.6" stroke-linecap="round"/>
@@ -6803,6 +8141,30 @@ footer span{color:var(--gold)}
             <circle cx="7" cy="33" r="2.3" fill="#ffd54f"/>
             <circle cx="27" cy="34" r="2" fill="#ff7043"/>
           </g>
+          <!-- Live Meadow Pinwheel & Fluttering Butterfly -->
+          <g>
+            <line x1="528" y1="380" x2="528" y2="352" stroke="#6d442b" stroke-width="1.8" stroke-linecap="round"/>
+            <g transform="translate(528, 352)">
+              <g class="kite-pinwheel-spin">
+                <path d="M0,0 L-8,-2 C-7,-9 -1.5,-10 0,-3 Z" fill="#ff7043"/>
+                <path d="M0,0 L2,-8 C9,-7 10,-1.5 3,0 Z" fill="#ffd54f"/>
+                <path d="M0,0 L8,2 C7,9 1.5,10 0,3 Z" fill="#26c6da"/>
+                <path d="M0,0 L-2,8 C-9,7 -10,1.5 -3,0 Z" fill="#ec407a"/>
+              </g>
+              <circle cx="0" cy="0" r="1.8" fill="#fff8e1" stroke="#6d442b" stroke-width="0.7"/>
+            </g>
+          </g>
+          <g transform="translate(632, 356)">
+            <g class="kite-butterfly">
+              <g class="kite-wing-flap">
+                <ellipse cx="-3" cy="-1" rx="3.4" ry="2.4" fill="#ff7043"/>
+                <ellipse cx="3" cy="-1" rx="3.4" ry="2.4" fill="#ff7043"/>
+                <ellipse cx="-2" cy="1.8" rx="2.2" ry="1.6" fill="#ffd54f"/>
+                <ellipse cx="2" cy="1.8" rx="2.2" ry="1.6" fill="#ffd54f"/>
+              </g>
+              <line x1="0" y1="-2.5" x2="0" y2="3.2" stroke="#4e342e" stroke-width="1" stroke-linecap="round"/>
+            </g>
+          </g>
           <g transform="translate(762, 250) scale(0.95) rotate(24)">
             <g transform="translate(0, 29)">
               <g class="kite-tail-wave">
@@ -6823,8 +8185,190 @@ footer span{color:var(--gold)}
               <circle cx="0" cy="0" r="2" fill="#fff8e1" stroke="#6d442b" stroke-width="0.8"/>
             </g>
           </g>
+          <!-- Crossing Tumbleweed in Card Meadow -->
+          <g class="kite-tw-card" opacity="0.82">
+            <circle cx="0" cy="0" r="7" fill="none" stroke="#8d5b3c" stroke-width="1.2" stroke-dasharray="6 2.5"/>
+            <circle cx="0" cy="0" r="4.8" fill="none" stroke="#b88356" stroke-width="1" stroke-dasharray="5 2"/>
+            <path d="M-5.5,-2 Q1.5,1 6,-1.5 M-4,4 Q0,-2 5,3" fill="none" stroke="#6d442b" stroke-width="0.9" stroke-linecap="round"/>
+          </g>
         </svg>
         <div class="about-kite-scrim"></div>
+      </div>
+      <div class="about-river-bg" aria-hidden="true">
+        <svg class="about-river-svg" viewBox="0 0 900 420" preserveAspectRatio="xMidYMax slice">
+          <defs>
+            <radialGradient id="about-river-orb-halo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="var(--river-celestial)" stop-opacity="0.46"/>
+              <stop offset="100%" stop-color="var(--river-celestial)" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="about-river-mist-rad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#eaf1ee" stop-opacity="0.34"/>
+              <stop offset="46%" stop-color="#eaf1ee" stop-opacity="0.20"/>
+              <stop offset="78%" stop-color="#eaf1ee" stop-opacity="0.06"/>
+              <stop offset="100%" stop-color="#eaf1ee" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="about-river-fire-glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ff9e40" stop-opacity="0.54"/>
+              <stop offset="50%" stop-color="#ff6d00" stop-opacity="0.20"/>
+              <stop offset="100%" stop-color="#ff6d00" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="about-river-water" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="var(--river-water-1)"/>
+              <stop offset="50%" stop-color="var(--river-water-2)"/>
+              <stop offset="100%" stop-color="var(--river-water-1)"/>
+            </linearGradient>
+          </defs>
+          <g id="about-river-sky-anchor">
+            <g class="river-star" fill="#d9f2ef">
+              <circle class="drm-twinkle" cx="350" cy="46" r="1.4"/>
+              <circle class="drm-twinkle drm-twinkle-2" cx="520" cy="64" r="1.6"/>
+              <circle class="drm-twinkle drm-twinkle-3" cx="680" cy="42" r="1.3"/>
+            </g>
+            <circle cx="762" cy="84" r="64" fill="url(#about-river-orb-halo)"/>
+            <circle cx="762" cy="84" r="22" fill="var(--river-celestial)" opacity="0.62"/>
+            <g class="kite-bird-soar-card" opacity="0.62">
+              <g transform="translate(0, 78)"><path class="kite-bird-flap" d="M-8,-0.6 Q-4,-4.5 0,0 Q4,-4.5 8,-0.6" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.3" stroke-linecap="round"/></g>
+            </g>
+            <!-- Soft Feathered Radial Mist Plumes (zero rectangular edge cutoffs) -->
+            <g class="river-mist-layer">
+              <g class="river-fog-card">
+                <ellipse cx="420" cy="148" rx="210" ry="26" fill="url(#about-river-mist-rad)"/>
+                <ellipse cx="560" cy="156" rx="165" ry="21" fill="url(#about-river-mist-rad)" opacity="0.8"/>
+              </g>
+              <g class="river-fog-card river-fog-card-2">
+                <ellipse cx="700" cy="178" rx="190" ry="24" fill="url(#about-river-mist-rad)" opacity="0.85"/>
+              </g>
+            </g>
+          </g>
+          <!-- Hazy Valley Peaks, Valley Mist Pillows & Sage Pine Treeline -->
+          <path d="M0,336 L190,264 L410,318 L630,256 L900,322 L900,375 L0,375 Z" fill="var(--river-mtn-far)"/>
+          <path d="M0,348 L280,298 L540,334 L760,290 L900,330 L900,375 L0,375 Z" fill="var(--river-mtn-mid)"/>
+          <g class="river-mist-layer">
+            <ellipse cx="380" cy="322" rx="220" ry="22" fill="url(#about-river-mist-rad)" opacity="0.72"/>
+            <ellipse cx="670" cy="318" rx="240" ry="24" fill="url(#about-river-mist-rad)" opacity="0.75"/>
+          </g>
+          <g fill="var(--river-pine-far)">
+            <polygon points="310,348 326,314 342,348"/>
+            <polygon points="360,348 374,316 388,348"/><polygon points="384,348 400,310 416,348"/>
+            <polygon points="472,344 486,312 500,344"/>
+            <polygon points="550,342 564,310 578,342"/><polygon points="574,342 590,304 606,342"/><polygon points="600,342 614,312 628,342"/>
+            <polygon points="730,344 745,310 760,344"/><polygon points="756,344 772,306 788,344"/>
+          </g>
+          <!-- Far Bank, Reflective River, Lily Pad & Hay Bale -->
+          <rect x="0" y="340" width="900" height="80" fill="var(--river-meadow-1)"/>
+          <path d="M350,368 Q560,346 740,354 L900,350 L900,396 Q680,392 490,394 T350,378 Z" fill="url(#about-river-water)"/>
+          <rect class="river-shimmer" x="590" y="366" width="95" height="2" rx="1" fill="rgba(255,255,255,0.32)"/>
+          <rect class="river-shimmer river-shimmer-2" x="705" y="376" width="110" height="2" rx="1" fill="rgba(255,255,255,0.24)"/>
+          <g transform="translate(554, 376)">
+            <ellipse class="vil-ripple-ring" cx="0" cy="1.5" rx="11" ry="2.4" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="0.75"/>
+            <g class="river-lily-bob">
+              <path d="M-7,0 A7,2.6 0 1,1 5,-0.9 L0,0 Z" fill="#4f7c46"/>
+              <path d="M-1.5,-0.3 L0,-3.5 L1.5,-0.3" fill="#f8bbd0" opacity="0.9"/>
+            </g>
+          </g>
+          <g transform="translate(650, 344)">
+            <rect x="-12" y="-8" width="24" height="14" rx="6" fill="var(--river-hay)"/>
+            <ellipse cx="-5" cy="-1" rx="5" ry="6.5" fill="var(--river-hay-hi)"/>
+          </g>
+          <g transform="translate(620, 368)">
+            <ellipse class="vil-ripple-ring" cx="0" cy="2" rx="12" ry="2.6" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="0.9"/>
+            <g class="vil-boat-bob">
+              <polygon points="-10,-1.5 10,-1.5 6.5,3.5 -6.5,3.5" fill="#fff8e7"/>
+              <polygon points="-1,-1.5 0.5,-9 5.5,-1.5" fill="#f5efe0"/>
+            </g>
+          </g>
+          <!-- Near Bank, Willow Tree, Grounded Bushes, Log Bench, Cozy Campfire, Pines, Grass & Ground Life -->
+          <path d="M0,356 Q260,360 470,378 Q680,392 900,382 L900,420 L0,420 Z" fill="var(--river-meadow-2)"/>
+          <!-- Whispering Weeping Willow Grounded on Left Bank -->
+          <g transform="translate(342, 376)">
+            <ellipse cx="2" cy="3" rx="16" ry="3.2" fill="rgba(0,0,0,0.18)"/>
+            <path d="M-3,3 Q-1,-18 3,-35 L7,-34 Q2,-18 2,3 Z" fill="var(--river-bench)"/>
+            <ellipse cx="3" cy="-36" rx="20" ry="11" fill="var(--river-pine-far)"/>
+            <ellipse cx="6" cy="-39" rx="14" ry="8" fill="var(--river-meadow-1)" opacity="0.86"/>
+            <g class="river-willow-sway">
+              <path d="M-13,-30 Q-16,-16 -14,-4 M-4,-29 Q-6,-13 -4,-1 M6,-29 Q8,-14 6,-2 M15,-30 Q18,-15 16,-5" fill="none" stroke="var(--river-pine-far)" stroke-width="1.8" stroke-linecap="round"/>
+            </g>
+          </g>
+          <g transform="translate(374, 386)">
+            <ellipse cx="0" cy="3" rx="15" ry="2.8" fill="rgba(0,0,0,0.16)"/>
+            <g class="river-bush-rustle">
+              <path d="M-14,3 Q-12,-7 -4,-5 Q3,-10 10,-5 Q15,-7 16,3 Z" fill="var(--river-pine-far)"/>
+              <path d="M-7,2 Q-3,-5 3,-3.5 Q8,-5 11,2 Z" fill="var(--river-meadow-1)" opacity="0.68"/>
+            </g>
+          </g>
+          <g transform="translate(464, 392)">
+            <ellipse cx="0" cy="3" rx="14" ry="2.6" fill="rgba(0,0,0,0.16)"/>
+            <g class="river-bush-rustle">
+              <path d="M-13,3 Q-10,-6 -3,-4 Q4,-9 10,-4 Q14,-6 15,3 Z" fill="var(--river-pine-far)"/>
+              <path d="M-6,2 Q-2,-4 4,-3 Q8,-5 11,2 Z" fill="var(--river-meadow-1)" opacity="0.65"/>
+            </g>
+          </g>
+          <g transform="translate(394, 358)">
+            <ellipse cx="37" cy="26" rx="40" ry="4.5" fill="rgba(0,0,0,0.22)"/>
+            <path d="M9,14 L17,14.5 L18,25 Q13,26.5 9,24.5 Z" fill="var(--river-bench)"/>
+            <path d="M54,18 L62,18.5 L63,27 Q58,28.5 54,26.5 Z" fill="var(--river-bench)"/>
+            <path d="M0,7 C24,9 51,12 74,16 C77,17.5 76,23 72,24 C49,21 21,17 -1,14 C-4,12.5 -3,8 0,7 Z" fill="var(--river-bench)"/>
+            <path d="M-1,7 C23,8.5 51,11.5 74,15.5 C75,16.5 74,18.5 71,18 C48,14 21,11 -1,9.5 Z" fill="var(--river-bench-hi)"/>
+            <path d="M10,12 Q34,15 56,18.5" fill="none" stroke="var(--river-bench-hi)" stroke-width="1" opacity="0.5"/>
+            <ellipse cx="73.5" cy="19.8" rx="3.2" ry="4.1" transform="rotate(-10 73.5 19.8)" fill="#8c6345"/>
+            <ellipse cx="73.6" cy="19.8" rx="1.8" ry="2.4" transform="rotate(-10 73.6 19.8)" fill="none" stroke="#5c3d28" stroke-width="0.75"/>
+            <rect x="31" y="3.5" width="7" height="7.5" rx="1.5" fill="var(--river-bench)"/>
+            <rect x="32.5" y="5" width="4" height="4.5" rx="0.8" fill="#ffe082" opacity="0.9"/>
+          </g>
+          <!-- River Stones & Resting Duck on Meadow -->
+          <g transform="translate(432, 398)">
+            <ellipse cx="0" cy="2" rx="5.5" ry="2.2" fill="#455a64"/>
+            <ellipse cx="-6.5" cy="3" rx="3.6" ry="1.6" fill="#546e7a"/>
+          </g>
+          <g transform="translate(446, 399)">
+            <g class="river-duck-idle">
+              <ellipse cx="0" cy="0" rx="4.8" ry="2.8" fill="#5d4037"/>
+              <path d="M2.5,-0.8 Q4.5,-4 5.2,-5.5 A1.8,1.8 0 1,1 6.8,-3.3 Q6,-1 4,0.8 Z" fill="#2e5942"/>
+              <polygon points="7,-4.8 9.8,-4.2 7,-3.4" fill="#ffb300"/>
+            </g>
+          </g>
+          <!-- Mini Cozy Campfire Solidly Inside Meadow Land Below Shoreline -->
+          <g transform="translate(506, 401)">
+            <ellipse class="river-fire-glow" cx="0" cy="-3" rx="28" ry="12" fill="url(#about-river-fire-glow)"/>
+            <ellipse cx="0" cy="2.5" rx="15" ry="4" fill="rgba(16,10,6,0.38)"/>
+            <polygon points="-9,2 8,-2 9,1 -8,5" fill="#3e2723"/>
+            <polygon points="-8,-2 9,2 8,5 -9,1" fill="#4e342e"/>
+            <ellipse cx="-8" cy="3" rx="3" ry="1.8" fill="#455a64"/>
+            <ellipse cx="0" cy="4.2" rx="3.2" ry="1.8" fill="#37474f"/>
+            <ellipse cx="8" cy="3" rx="3" ry="1.8" fill="#546e7a"/>
+            <path class="river-flame-outer" d="M-6,1 C-7,-5 -3,-10 -1,-14 C1,-9 3,-11 5,-13 C7,-7 6,-2 5,1 Z" fill="#ff7043"/>
+            <path class="river-flame-inner" d="M-3,1 C-4,-3 -1,-8 0,-10.5 C2,-7 3,-4 2.5,1 Z" fill="#ffd54f"/>
+            <circle class="river-ember" cx="-2" cy="-12" r="1" fill="#ffcc80"/>
+            <circle class="river-ember river-ember-2" cx="3" cy="-11" r="0.9" fill="#ffab40"/>
+          </g>
+          <g fill="var(--river-pine-near)">
+            <polygon points="680,398 696,356 712,398"/><polygon points="706,398 724,348 742,398"/>
+            <polygon points="736,398 754,358 772,398"/><polygon points="766,398 784,352 802,398"/>
+          </g>
+          <g class="river-grass-sway" fill="none" stroke="var(--river-meadow-1)" stroke-width="1.5" stroke-linecap="round">
+            <path d="M532,404 Q529,394 527,388 M536,404 Q537,393 539,386 M540,404 Q544,394 547,389"/>
+            <circle cx="539" cy="386" r="1.3" fill="#fff3b0" stroke="none"/>
+          </g>
+          <g class="river-grass-sway-2" fill="none" stroke="var(--river-pine-far)" stroke-width="1.5" stroke-linecap="round">
+            <path d="M406,402 Q402,392 399,386 M410,402 Q411,391 413,384"/>
+            <circle cx="413" cy="384" r="1.2" fill="#ffffff" stroke="none" opacity="0.85"/>
+          </g>
+          <g transform="translate(566, 388)">
+            <g class="river-dragonfly-hover">
+              <line x1="-3" y1="0" x2="3" y2="0" stroke="#4db6ac" stroke-width="1.2" stroke-linecap="round"/>
+              <ellipse class="river-dragonfly-wing" cx="-0.5" cy="-1.8" rx="2.5" ry="1" fill="rgba(224,247,250,0.75)"/>
+            </g>
+          </g>
+          <g class="river-reed-sway">
+            <line x1="554" y1="396" x2="551" y2="376" stroke="#4f6d3a" stroke-width="1.6" stroke-linecap="round"/>
+            <rect x="549" y="372" width="3.8" height="8" rx="1.8" fill="#6d4c41"/>
+          </g>
+          <g class="river-firefly">
+            <g transform="translate(362, 344)"><circle class="vil-firefly vil-firefly-2" cx="0" cy="0" r="1.8" fill="#ffe680"/></g>
+            <g transform="translate(556, 368)"><circle class="vil-firefly" cx="0" cy="0" r="2" fill="#a7ffeb"/></g>
+          </g>
+        </svg>
+        <div class="about-river-scrim"></div>
       </div>
       <div class="about-left">
         <img class="about-avatar" src="Assets/Profile%20Picture%201.jpg" alt="Hari Prabhu" onerror="if(this.src.indexOf('raw.githubusercontent.com')===-1)this.src='https://raw.githubusercontent.com/hari161008/About/main/Assets/Profile%20Picture%201.jpg'"/>
@@ -7516,7 +9060,7 @@ footer span{color:var(--gold)}
 
   function isCustomScene(){
     const s = document.documentElement.getAttribute('data-bg-scene');
-    return s === 'village' || s === 'kite';
+    return s === 'village' || s === 'kite' || s === 'river';
   }
 
   function renderCursor(){
@@ -7756,9 +9300,33 @@ document.querySelectorAll('nav a[href^="#"], .footer-links a[href^="#"], a.btn[h
   });
 });
 
-window.addEventListener('scroll', updateActive, { passive: true });
-window.addEventListener('resize', updateActive, { passive: true });
+let activeScrollTick = false;
+function scheduleUpdateActive(){
+  if(activeScrollTick) return;
+  activeScrollTick = true;
+  requestAnimationFrame(() => {
+    activeScrollTick = false;
+    updateActive();
+  });
+}
+window.addEventListener('scroll', scheduleUpdateActive, { passive: true });
+window.addEventListener('resize', scheduleUpdateActive, { passive: true });
 updateActive();
+
+// Pause offscreen About SVG CSS animations when About section leaves viewport
+const aboutObserveEl = document.querySelector('.about-wrap');
+if(aboutObserveEl && 'IntersectionObserver' in window){
+  const aboutVisIo = new IntersectionObserver((entries) => {
+    const entry = entries[0];
+    if(!entry) return;
+    if(entry.isIntersecting){
+      document.documentElement.removeAttribute('data-about-offscreen');
+    } else {
+      document.documentElement.setAttribute('data-about-offscreen', 'true');
+    }
+  }, { rootMargin: '120px 0px' });
+  aboutVisIo.observe(aboutObserveEl);
+}
 
 // 3D tilt & reactive spotlight on project cards, about section, skill cards, contact card, and donate card (Optimized - Zero Mousemove Reflow)
 document.querySelectorAll('.proj,.about-wrap,.skill-card,.contact-card,.donate-card').forEach(c=>{
@@ -8475,17 +10043,46 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
   paintIcon();
 })();
 
-// Background scene theme toggle: cycles Mountainscape -> Rainy Village -> Kite Meadow
+// UI Visibility Show/Hide Toggle (Smooth Fullscreen Wallpaper Viewing)
+(function(){
+  const root = document.documentElement;
+  const hideBtn = document.getElementById('ui-hide-toggle');
+  if(!hideBtn) return;
+  const iconUse = hideBtn.querySelector('use');
+
+  function setHidden(hidden){
+    if(hidden) root.setAttribute('data-ui-hidden', 'true');
+    else root.removeAttribute('data-ui-hidden');
+    hideBtn.classList.toggle('is-hidden-ui', hidden);
+    hideBtn.setAttribute('aria-pressed', hidden ? 'true' : 'false');
+    hideBtn.setAttribute('aria-label', hidden ? 'Show website UI' : 'Hide website UI to view background theme');
+    hideBtn.setAttribute('title', hidden ? 'Show UI' : 'Hide UI (View Background)');
+    if(iconUse) iconUse.setAttribute('href', hidden ? '#ico-eye-off' : '#ico-eye');
+  }
+
+  hideBtn.addEventListener('click', function(){
+    setHidden(root.getAttribute('data-ui-hidden') !== 'true');
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && root.getAttribute('data-ui-hidden') === 'true'){
+      setHidden(false);
+    }
+  });
+})();
+
+// Background scene theme toggle: cycles Mountainscape -> Rainy Village -> Kite Meadow -> Misty River
 (function(){
   const root = document.documentElement;
   const btn = document.getElementById('scene-toggle');
   if(!btn) return;
   const KEY = 'svhp-bg-scene';
-  const SCENES = ['default', 'village', 'kite'];
+  const FEATURED_SCENES = ['village', 'kite', 'river'];
+  const SCENES = ['village', 'kite', 'river', 'default'];
   const LABELS = {
     default: 'Theme: Mountainscape (Switch to Rainy Village)',
     village: 'Theme: Rainy Village (Switch to Kite Meadow)',
-    kite: 'Theme: Kite Meadow (Switch to Mountainscape)'
+    kite: 'Theme: Kite Meadow (Switch to Misty River)',
+    river: 'Theme: Misty River (Switch to Mountainscape)'
   };
 
   function getSavedScene(){
@@ -8495,19 +10092,28 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
     try { localStorage.setItem(KEY, val); } catch(e) {}
   }
 
-  window.__sceneCloudRange = window.__sceneCloudRange || { vilMin: -380, vilMax: 1760, kiteMin: -360, kiteMax: 1760 };
+  window.__sceneCloudRange = window.__sceneCloudRange || { vilMin: -380, vilMax: 1760, kiteMin: -360, kiteMax: 1760, riverMin: -360, riverMax: 1760 };
   window.__rainGroundBounds = window.__rainGroundBounds || { siteTop: 0.90, siteBottom: 0.975, aboutTop: 0.875, aboutBottom: 0.965 };
 
   const siteVilSvg = document.querySelector('.site-village-svg');
   const siteVilCloudsAnchor = document.getElementById('site-vil-clouds-anchor');
+  const siteVilWorldLift = document.getElementById('site-vil-world-lift');
   const siteKiteSvg = document.querySelector('.site-kite-svg');
   const siteKiteSkyAnchor = document.getElementById('site-kite-sky-anchor');
   const siteKiteSunGroup = document.getElementById('site-kite-sun-group');
+  const siteKiteWorldLift = document.getElementById('site-kite-world-lift');
+  const siteRiverSvg = document.querySelector('.site-river-svg');
+  const siteRiverSkyAnchor = document.getElementById('site-river-sky-anchor');
+  const siteRiverOrbGroup = document.getElementById('site-river-orb-group');
+  const siteRiverWorldLift = document.getElementById('site-river-world-lift');
+  const navBarEl = document.querySelector('#nav-shell nav');
   const aboutWrapEl = document.querySelector('.about-wrap');
   const aboutVilSvg = document.querySelector('.about-village-svg');
   const aboutVilCloudsAnchor = document.getElementById('about-vil-clouds-anchor');
   const aboutKiteSvg = document.querySelector('.about-kite-svg');
   const aboutKiteSkyAnchor = document.getElementById('about-kite-sky-anchor');
+  const aboutRiverSvg = document.querySelector('.about-river-svg');
+  const aboutRiverSkyAnchor = document.getElementById('about-river-sky-anchor');
 
   function syncSceneFraming(){
     const winW = window.innerWidth || 1200;
@@ -8516,14 +10122,20 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
     const cr = window.__sceneCloudRange;
     const rb = window.__rainGroundBounds;
 
+    let curVbY = 0;
+    let curVbH = 560;
+
     if(aspect < 1.12){
       const vbW = Math.round(Math.max(540, Math.min(1120, 540 + (aspect - 0.48) * 760)));
       const vbX = Math.round(800 - vbW / 2);
       const vbH = Math.round(vbW / Math.max(0.32, aspect));
       const vbY = 560 - vbH;
+      curVbY = vbY;
+      curVbH = vbH;
       const siteVb = vbX + ' ' + vbY + ' ' + vbW + ' ' + vbH;
       if(siteVilSvg) siteVilSvg.setAttribute('viewBox', siteVb);
       if(siteKiteSvg) siteKiteSvg.setAttribute('viewBox', siteVb);
+      if(siteRiverSvg) siteRiverSvg.setAttribute('viewBox', siteVb);
 
       const skyShiftY = vbY < -20 ? Math.round(vbY + 26) : 0;
       if(siteVilCloudsAnchor){
@@ -8534,31 +10146,59 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
         if(skyShiftY) siteKiteSkyAnchor.setAttribute('transform', 'translate(0, ' + skyShiftY + ')');
         else siteKiteSkyAnchor.removeAttribute('transform');
       }
+      if(siteRiverSkyAnchor){
+        if(skyShiftY) siteRiverSkyAnchor.setAttribute('transform', 'translate(0, ' + skyShiftY + ')');
+        else siteRiverSkyAnchor.removeAttribute('transform');
+      }
       if(siteKiteSunGroup){
         const sunTargetX = vbX + vbW - Math.min(115, vbW * 0.17);
         const sunDx = Math.min(0, Math.round(sunTargetX - 1140));
         if(sunDx) siteKiteSunGroup.setAttribute('transform', 'translate(' + sunDx + ', 0)');
         else siteKiteSunGroup.removeAttribute('transform');
       }
+      if(siteRiverOrbGroup){
+        const orbTargetX = vbX + vbW - Math.min(115, vbW * 0.17);
+        const orbDx = Math.min(0, Math.round(orbTargetX - 1150));
+        if(orbDx) siteRiverOrbGroup.setAttribute('transform', 'translate(' + orbDx + ', 0)');
+        else siteRiverOrbGroup.removeAttribute('transform');
+      }
       cr.vilMin = vbX - 240;
       cr.vilMax = vbX + vbW + 140;
       cr.kiteMin = vbX - 220;
       cr.kiteMax = vbX + vbW + 140;
-      rb.siteTop = Math.max(0.75, Math.min(0.96, (502 - vbY) / vbH));
-      rb.siteBottom = Math.max(0.84, Math.min(0.992, (550 - vbY) / vbH));
+      cr.riverMin = vbX - 220;
+      cr.riverMax = vbX + vbW + 140;
     } else {
       if(siteVilSvg) siteVilSvg.setAttribute('viewBox', '0 0 1600 560');
       if(siteKiteSvg) siteKiteSvg.setAttribute('viewBox', '0 0 1600 560');
+      if(siteRiverSvg) siteRiverSvg.setAttribute('viewBox', '0 0 1600 560');
       if(siteVilCloudsAnchor) siteVilCloudsAnchor.removeAttribute('transform');
       if(siteKiteSkyAnchor) siteKiteSkyAnchor.removeAttribute('transform');
       if(siteKiteSunGroup) siteKiteSunGroup.removeAttribute('transform');
+      if(siteRiverSkyAnchor) siteRiverSkyAnchor.removeAttribute('transform');
+      if(siteRiverOrbGroup) siteRiverOrbGroup.removeAttribute('transform');
       cr.vilMin = -380;
       cr.vilMax = 1760;
       cr.kiteMin = -360;
       cr.kiteMax = 1760;
-      rb.siteTop = 0.90;
-      rb.siteBottom = 0.975;
+      cr.riverMin = -360;
+      cr.riverMax = 1760;
     }
+
+    // Lift ground lane, meadow, houses, river bank & kite reel clearly above bottom pill #nav-shell
+    const navRect = navBarEl ? navBarEl.getBoundingClientRect() : null;
+    const navHeightFromBottom = navRect && navRect.top > 0 ? Math.max(76, Math.min(130, winH - navRect.top)) : 88;
+    const clearFromSvgBottomPx = navHeightFromBottom + 36 + 16;
+    const scaleY = (winH + 72) / curVbH;
+    const worldLiftY = Math.min(-32, Math.round((560 - 528) - (clearFromSvgBottomPx / Math.max(0.42, scaleY))));
+    if(siteVilWorldLift) siteVilWorldLift.setAttribute('transform', 'translate(0, ' + worldLiftY + ')');
+    if(siteKiteWorldLift) siteKiteWorldLift.setAttribute('transform', 'translate(0, ' + worldLiftY + ')');
+    if(siteRiverWorldLift) siteRiverWorldLift.setAttribute('transform', 'translate(0, ' + worldLiftY + ')');
+    const svgTopFrac = (502 + worldLiftY - curVbY) / curVbH;
+    const svgBotFrac = (552 + worldLiftY - curVbY) / curVbH;
+    const canvasH = Math.max(1, winH + 48);
+    rb.siteTop = Math.max(0.62, Math.min(0.92, (svgTopFrac * (winH + 72) - 12) / canvasH));
+    rb.siteBottom = Math.max(0.70, Math.min(0.96, (svgBotFrac * (winH + 72) - 12) / canvasH));
 
     if(aboutWrapEl && aboutWrapEl.clientWidth > 0 && aboutWrapEl.clientHeight > 0){
       const aAspect = aboutWrapEl.clientWidth / aboutWrapEl.clientHeight;
@@ -8577,16 +10217,23 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
         const aKiteH = Math.round(445 / Math.max(0.35, aAspect));
         const aKiteY = 420 - aKiteH;
         if(aboutKiteSvg) aboutKiteSvg.setAttribute('viewBox', '390 ' + aKiteY + ' 445 ' + aKiteH);
+        if(aboutRiverSvg) aboutRiverSvg.setAttribute('viewBox', '370 ' + aKiteY + ' 460 ' + aKiteH);
         const aKiteSkyY = aKiteY < -30 ? Math.round(aKiteY * 0.54) : 0;
         if(aboutKiteSkyAnchor){
           if(aKiteSkyY) aboutKiteSkyAnchor.setAttribute('transform', 'translate(0, ' + aKiteSkyY + ')');
           else aboutKiteSkyAnchor.removeAttribute('transform');
         }
+        if(aboutRiverSkyAnchor){
+          if(aKiteSkyY) aboutRiverSkyAnchor.setAttribute('transform', 'translate(0, ' + aKiteSkyY + ')');
+          else aboutRiverSkyAnchor.removeAttribute('transform');
+        }
       } else {
         if(aboutVilSvg) aboutVilSvg.setAttribute('viewBox', '0 0 900 420');
         if(aboutKiteSvg) aboutKiteSvg.setAttribute('viewBox', '0 0 900 420');
+        if(aboutRiverSvg) aboutRiverSvg.setAttribute('viewBox', '0 0 900 420');
         if(aboutVilCloudsAnchor) aboutVilCloudsAnchor.removeAttribute('transform');
         if(aboutKiteSkyAnchor) aboutKiteSkyAnchor.removeAttribute('transform');
+        if(aboutRiverSkyAnchor) aboutRiverSkyAnchor.removeAttribute('transform');
         rb.aboutTop = 0.875;
         rb.aboutBottom = 0.965;
       }
@@ -8603,6 +10250,7 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
     }
     btn.classList.toggle('is-village', active === 'village');
     btn.classList.toggle('is-kite', active === 'kite');
+    btn.classList.toggle('is-river', active === 'river');
     btn.setAttribute('aria-pressed', active !== 'default' ? 'true' : 'false');
     btn.setAttribute('aria-label', LABELS[active]);
     btn.setAttribute('title', LABELS[active]);
@@ -8610,10 +10258,26 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
     if(typeof window.__syncSiteRain === 'function') window.__syncSiteRain();
   }
 
+  let autoMorphTimer = null;
+  let prewarmTimer = null;
+  let clearMorphTimer = null;
+
   btn.addEventListener('click', function(){
+    if(prewarmTimer){ clearTimeout(prewarmTimer); prewarmTimer = null; }
+    if(autoMorphTimer){ clearTimeout(autoMorphTimer); autoMorphTimer = null; }
+    if(clearMorphTimer){ clearTimeout(clearMorphTimer); clearMorphTimer = null; }
+    root.removeAttribute('data-scene-prewarm');
+    root.removeAttribute('data-scene-morph');
+    root.removeAttribute('data-scene-outgoing');
     const current = root.getAttribute('data-bg-scene') || 'default';
     const next = SCENES[(SCENES.indexOf(current) + 1) % SCENES.length];
     saveScene(next);
+    if(FEATURED_SCENES.includes(next)){
+      try {
+        sessionStorage.setItem('svhp-last-featured', next);
+        localStorage.setItem('svhp-last-featured', next);
+      } catch(e) {}
+    }
     applyScene(next);
   });
 
@@ -8622,7 +10286,42 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
   if(aboutWrapEl && 'ResizeObserver' in window){
     new ResizeObserver(syncSceneFraming).observe(aboutWrapEl);
   }
-  applyScene(getSavedScene() || 'default');
+  const initialScene = (window.__initialBgScene && FEATURED_SCENES.includes(window.__initialBgScene))
+    ? window.__initialBgScene
+    : FEATURED_SCENES[Math.floor(Math.random() * FEATURED_SCENES.length)];
+  if(window.__prevBgScene && window.__prevBgScene !== initialScene && FEATURED_SCENES.includes(window.__prevBgScene)){
+    applyScene(window.__prevBgScene);
+    const scheduleSmoothMorph = function(){
+      if(prewarmTimer) clearTimeout(prewarmTimer);
+      if(autoMorphTimer) clearTimeout(autoMorphTimer);
+      prewarmTimer = setTimeout(function(){
+        prewarmTimer = null;
+        root.setAttribute('data-scene-prewarm', initialScene);
+      }, 1950);
+      autoMorphTimer = setTimeout(function(){
+        autoMorphTimer = null;
+        root.setAttribute('data-scene-outgoing', window.__prevBgScene);
+        root.setAttribute('data-scene-morph', 'true');
+        root.removeAttribute('data-scene-prewarm');
+        requestAnimationFrame(function(){
+          applyScene(initialScene);
+        });
+        clearMorphTimer = setTimeout(function(){
+          root.removeAttribute('data-scene-morph');
+          root.removeAttribute('data-scene-outgoing');
+          if(typeof window.__syncSiteRain === 'function') window.__syncSiteRain();
+          clearMorphTimer = null;
+        }, 1250);
+      }, 2400);
+    };
+    if(document.readyState === 'complete'){
+      scheduleSmoothMorph();
+    } else {
+      window.addEventListener('load', scheduleSmoothMorph, { once: true });
+    }
+  } else {
+    applyScene(initialScene);
+  }
   if(typeof requestAnimationFrame === 'function') requestAnimationFrame(syncSceneFraming);
 })();
 
@@ -8678,8 +10377,93 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
     y: parseFloat(c.dataset.y) || 50,
     speed: parseFloat(c.dataset.speed) || 10
   }));
+  const siteKitePlaneEl = document.getElementById('site-kite-paper-plane');
+  const siteKitePlaneTrail = document.getElementById('site-kite-plane-trail');
+  const siteKiteRigEl = document.getElementById('site-kite-rig');
+  const siteKiteStrBg = document.getElementById('site-kite-string-bg');
+  const siteKiteStrFg = document.getElementById('site-kite-string-fg');
+  const siteKiteBfly1 = document.getElementById('site-kite-bfly-1');
+  const siteKiteBfly2 = document.getElementById('site-kite-bfly-2');
+  const siteKiteTw1 = document.getElementById('site-kite-tw-1');
+  const siteKiteTw2 = document.getElementById('site-kite-tw-2');
+  const kiteTumbleweeds = [
+    { el: siteKiteTw1, x: 420, baseY: 502, r: 11, speed: 52, rot: 0, phase: 0 },
+    { el: siteKiteTw2, x: 880, baseY: 508, r: 8.5, speed: 66, rot: 40, phase: 2.1 }
+  ];
+  const siteVilBoatWrap = document.getElementById('site-vil-boat-wrap');
+  const riverLayerSky = document.getElementById('river-layer-sky');
+  const riverLayerMist = document.getElementById('river-layer-mist');
+  const riverLayerFar = document.getElementById('river-layer-far');
+  const riverLayerMid = document.getElementById('river-layer-mid');
+  const riverLayerFore = document.getElementById('river-layer-fore');
+  const siteRiverFogData = Array.from(document.querySelectorAll('.site-river-fog')).map(f => ({
+    el: f,
+    x: parseFloat(f.dataset.x) || 0,
+    y: parseFloat(f.dataset.y) || 200,
+    speed: parseFloat(f.dataset.speed) || 8
+  }));
+  const siteRiverBirds = document.getElementById('site-river-birds');
+  const siteRiverBoat = document.getElementById('site-river-boat');
+  let riverBirdX = 480;
+  let sceneTime = 0;
+  const kitePhys = {
+    x: 0,
+    y: 0,
+    vx: 0,
+    vy: 0,
+    gustX: 4,
+    gustY: -3,
+    gustTimer: 1.8
+  };
+  const kitePlane = {
+    x: 420,
+    y: 138,
+    angle: -0.18,
+    angVel: 0,
+    speed: 122,
+    turbVx: 0,
+    turbVy: 0,
+    targetTurbVx: 14,
+    targetTurbVy: -6,
+    targetAngBias: 0,
+    gustTimer: 0.9,
+    t: 0,
+    trail: [],
+    trailTimer: 0
+  };
+  function spawnKitePlane(cr){
+    const minX = (cr && cr.kiteMin !== undefined) ? cr.kiteMin : -360;
+    const maxX = (cr && cr.kiteMax !== undefined) ? cr.kiteMax : 1760;
+    const mode = Math.floor(Math.random() * 4);
+    if(mode === 0){
+      // Enter from left going randomly right/up/down
+      kitePlane.x = minX + 20;
+      kitePlane.y = 75 + Math.random() * 145;
+      kitePlane.angle = (Math.random() - 0.5) * 0.72;
+    } else if(mode === 1){
+      // Enter from right going randomly left/up/down
+      kitePlane.x = maxX - 20;
+      kitePlane.y = 75 + Math.random() * 145;
+      kitePlane.angle = Math.PI + (Math.random() - 0.5) * 0.72;
+    } else if(mode === 2){
+      // Enter high left/center in a sweeping diagonal glide
+      kitePlane.x = minX + (maxX - minX) * (0.15 + Math.random() * 0.35);
+      kitePlane.y = 42;
+      kitePlane.angle = 0.22 + Math.random() * 0.42;
+    } else {
+      // Enter high right gliding diagonally left
+      kitePlane.x = minX + (maxX - minX) * (0.5 + Math.random() * 0.35);
+      kitePlane.y = 42;
+      kitePlane.angle = Math.PI - (0.22 + Math.random() * 0.42);
+    }
+    kitePlane.speed = 98 + Math.random() * 54;
+    kitePlane.angVel = (Math.random() - 0.5) * 0.35;
+    kitePlane.trail.length = 0;
+    kitePlane.trailTimer = 0;
+  }
   const isTouchOnly = window.matchMedia('(hover:none)').matches;
   let lastScrollY = -1;
+  let lastParX = NaN, lastParY = NaN, lastScrollPar = -1, lastParScene = '';
   let masterRafId = null;
   const fujiSmoke = document.getElementById('fuji-volcano-smoke');
   const fujiSmokeRight = document.getElementById('fuji-smoke-right');
@@ -8774,16 +10558,25 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
       progressBar.style.width = ((scrollY / maxScroll) * 100) + '%';
     }
 
-    curMX += (mouseX - curMX) * 0.09;
-    curMY += (mouseY - curMY) * 0.09;
+    if(Math.abs(mouseX - curMX) < 0.0002) curMX = mouseX;
+    else curMX += (mouseX - curMX) * 0.09;
+    if(Math.abs(mouseY - curMY) < 0.0002) curMY = mouseY;
+    else curMY += (mouseY - curMY) * 0.09;
 
     const dx = (curMX - 0.5);
     const dy = (curMY - 0.5);
     const activeScene = document.documentElement.getAttribute('data-bg-scene') || 'default';
+    const parChanged = (dx !== lastParX || dy !== lastParY || scrollY !== lastScrollPar || activeScene !== lastParScene);
+    if(parChanged){
+      lastParX = dx;
+      lastParY = dy;
+      lastScrollPar = scrollY;
+      lastParScene = activeScene;
+    }
 
     if(activeScene === 'default'){
-      // 1. Floating Developer Code Glyphs (High-Response Parallax)
-      if(shapeData.length && !isTouchOnly){
+      // 1. Floating Developer Code Glyphs (High-Response Parallax — only mutate when inputs change)
+      if(parChanged && shapeData.length && !isTouchOnly){
         shapeData.forEach(s => {
           const sx = dx * s.sp * 80;
           const sy = dy * s.sp * 55 - (scrollY * s.sp * 0.12);
@@ -8803,7 +10596,7 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
       });
 
       // 3. Celestial Sun / Moon (Dynamic Reactive Sky Parallax)
-      if(celestial){
+      if(parChanged && celestial){
         const cdx = dx * 52;
         const cdy = dy * 35 - (scrollY * 0.08);
         celestial.style.transform = `translate3d(${cdx}px, ${cdy}px, 0)`;
@@ -8840,23 +10633,28 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
       });
 
       // 7. Mountain Layers & Wind Turbines Parallax (Crisp Synchronized Perspective Depth)
-      const scrollFarY = scrollY * 0.11 + dy * 24;
-      const scrollMidY = scrollY * 0.22 + dy * 48;
-      const scrollForeY = scrollY * 0.33 + dy * 72;
+      if(parChanged){
+        const scrollFarY = scrollY * 0.11 + dy * 24;
+        const scrollMidY = scrollY * 0.22 + dy * 48;
+        const scrollForeY = scrollY * 0.33 + dy * 72;
 
-      if(mtnGroupFar)    mtnGroupFar.style.transform    = `translate3d(${dx * 45}px, ${scrollFarY}px, 0)`;
-      if(fujiSmoke)      fujiSmoke.style.transform      = `translate3d(${dx * 45}px, ${scrollFarY}px, 0)`;
-      if(fujiSmokeRight) fujiSmokeRight.style.transform = `translate3d(${dx * 45}px, ${scrollFarY}px, 0) scale(0.78)`;
-      if(mtnGroupMid)    mtnGroupMid.style.transform    = `translate3d(${dx * 95}px, ${scrollMidY}px, 0)`;
-      if(mtnGroupFore)   mtnGroupFore.style.transform   = `translate3d(${dx * 145}px, ${scrollForeY}px, 0)`;
+        if(mtnGroupFar)    mtnGroupFar.style.transform    = `translate3d(${dx * 45}px, ${scrollFarY}px, 0)`;
+        if(fujiSmoke)      fujiSmoke.style.transform      = `translate3d(${dx * 45}px, ${scrollFarY}px, 0)`;
+        if(fujiSmokeRight) fujiSmokeRight.style.transform = `translate3d(${dx * 45}px, ${scrollFarY}px, 0) scale(0.78)`;
+        if(mtnGroupMid)    mtnGroupMid.style.transform    = `translate3d(${dx * 95}px, ${scrollMidY}px, 0)`;
+        if(mtnGroupFore)   mtnGroupFore.style.transform   = `translate3d(${dx * 145}px, ${scrollForeY}px, 0)`;
+      }
     } else if(activeScene === 'village') {
-      // 8. Rainy Village Layers Parallax & Drifting Clouds (when Rain Mode is active)
-      if(vilLayerSky)    vilLayerSky.style.transform    = `translate3d(${dx * 28}px, ${dy * 16}px, 0)`;
-      if(vilLayerClouds) vilLayerClouds.style.transform = `translate3d(${dx * 58}px, ${dy * 32 - scrollY * 0.04}px, 0)`;
-      if(vilLayerFar)    vilLayerFar.style.transform    = `translate3d(${dx * 45}px, ${dy * 24 + scrollY * 0.05}px, 0)`;
-      if(vilLayerMid)    vilLayerMid.style.transform    = `translate3d(${dx * 88}px, ${dy * 42 + scrollY * 0.09}px, 0)`;
-      if(vilLayerFore)   vilLayerFore.style.transform   = `translate3d(${dx * 138}px, ${dy * 60 + scrollY * 0.13}px, 0)`;
-      if(siteRainCanvas) siteRainCanvas.style.transform = `translate3d(${dx * 36}px, ${dy * 22}px, 0)`;
+      sceneTime += dt;
+      // 8. Rainy Village Layers Parallax & Slow X/Y Atmospheric Motion
+      if(parChanged){
+        if(vilLayerSky)    vilLayerSky.style.transform    = `translate3d(${dx * 28}px, ${dy * 16}px, 0)`;
+        if(vilLayerClouds) vilLayerClouds.style.transform = `translate3d(${dx * 58}px, ${dy * 32 - scrollY * 0.04}px, 0)`;
+        if(vilLayerFar)    vilLayerFar.style.transform    = `translate3d(${dx * 45}px, ${dy * 24 + scrollY * 0.05}px, 0)`;
+        if(vilLayerMid)    vilLayerMid.style.transform    = `translate3d(${dx * 88}px, ${dy * 42 + scrollY * 0.09}px, 0)`;
+        if(vilLayerFore)   vilLayerFore.style.transform   = `translate3d(${dx * 138}px, ${dy * 60 + scrollY * 0.13}px, 0)`;
+        if(siteRainCanvas) siteRainCanvas.style.transform = `translate3d(${dx * 36}px, ${dy * 22}px, 0)`;
+      }
 
       const cr = window.__sceneCloudRange || { vilMin: -380, vilMax: 1760 };
       const vSpan = Math.max(400, cr.vilMax - cr.vilMin);
@@ -8865,15 +10663,25 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
         sc.x += sc.speed * dt;
         if(sc.x > cr.vilMax) sc.x = cr.vilMin + ((sc.x - cr.vilMin) % vSpan);
         else if(sc.x < cr.vilMin) sc.x = cr.vilMin + (((sc.x - cr.vilMin) % vSpan + vSpan) % vSpan);
-        sc.el.setAttribute('transform', `translate(${sc.x.toFixed(1)}, ${sc.y})`);
+        const cy = sc.y + Math.sin(sceneTime * 0.34 + i * 1.9) * 3.2;
+        sc.el.setAttribute('transform', `translate(${sc.x.toFixed(1)}, ${cy.toFixed(1)})`);
+      }
+
+      if(siteVilBoatWrap){
+        const bx = 590 + Math.sin(sceneTime * 0.42) * 8.5 + Math.sin(sceneTime * 0.19) * 4.5;
+        const by = 526 + Math.sin(sceneTime * 1.15) * 1.3;
+        siteVilBoatWrap.setAttribute('transform', `translate(${bx.toFixed(1)}, ${by.toFixed(1)})`);
       }
     } else if(activeScene === 'kite') {
-      // 9. Kite Meadow Layers Parallax & Drifting Clouds (when Kite Mode is active)
-      if(kiteLayerSky)    kiteLayerSky.style.transform    = `translate3d(${dx * 28}px, ${dy * 16}px, 0)`;
-      if(kiteLayerClouds) kiteLayerClouds.style.transform = `translate3d(${dx * 56}px, ${dy * 30 - scrollY * 0.04}px, 0)`;
-      if(kiteLayerFar)    kiteLayerFar.style.transform    = `translate3d(${dx * 45}px, ${dy * 24 + scrollY * 0.05}px, 0)`;
-      if(kiteLayerMid)    kiteLayerMid.style.transform    = `translate3d(${dx * 88}px, ${dy * 42 + scrollY * 0.09}px, 0)`;
-      if(kiteLayerFore)   kiteLayerFore.style.transform   = `translate3d(${dx * 138}px, ${dy * 60 + scrollY * 0.13}px, 0)`;
+      sceneTime += dt;
+      // 9. Kite Meadow Layers Parallax & Slow X/Y Breeze Physics
+      if(parChanged){
+        if(kiteLayerSky)    kiteLayerSky.style.transform    = `translate3d(${dx * 28}px, ${dy * 16}px, 0)`;
+        if(kiteLayerClouds) kiteLayerClouds.style.transform = `translate3d(${dx * 56}px, ${dy * 30 - scrollY * 0.04}px, 0)`;
+        if(kiteLayerFar)    kiteLayerFar.style.transform    = `translate3d(${dx * 45}px, ${dy * 24 + scrollY * 0.05}px, 0)`;
+        if(kiteLayerMid)    kiteLayerMid.style.transform    = `translate3d(${dx * 88}px, ${dy * 42 + scrollY * 0.09}px, 0)`;
+        if(kiteLayerFore)   kiteLayerFore.style.transform   = `translate3d(${dx * 138}px, ${dy * 60 + scrollY * 0.13}px, 0)`;
+      }
 
       const cr = window.__sceneCloudRange || { kiteMin: -360, kiteMax: 1760 };
       const kSpan = Math.max(400, cr.kiteMax - cr.kiteMin);
@@ -8882,7 +10690,154 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
         kc.x += kc.speed * dt;
         if(kc.x > cr.kiteMax) kc.x = cr.kiteMin + ((kc.x - cr.kiteMin) % kSpan);
         else if(kc.x < cr.kiteMin) kc.x = cr.kiteMin + (((kc.x - cr.kiteMin) % kSpan + kSpan) % kSpan);
-        kc.el.setAttribute('transform', `translate(${kc.x.toFixed(1)}, ${kc.y})`);
+        const cy = kc.y + Math.sin(sceneTime * 0.38 + i * 1.7) * 3.6;
+        kc.el.setAttribute('transform', `translate(${kc.x.toFixed(1)}, ${cy.toFixed(1)})`);
+      }
+
+      // 9a. Slow Spring-Damped Kite X/Y Wind Drift & Dynamic Catenary String Tension
+      if(siteKiteRigEl){
+        kitePhys.gustTimer -= dt;
+        if(kitePhys.gustTimer <= 0){
+          kitePhys.gustTimer = 1.8 + Math.random() * 1.6;
+          kitePhys.gustX = (Math.random() - 0.45) * 14;
+          kitePhys.gustY = (Math.random() - 0.55) * 12;
+        }
+        const eqX = kitePhys.gustX + Math.sin(sceneTime * 0.52) * 8 + dx * 10;
+        const eqY = kitePhys.gustY + Math.cos(sceneTime * 0.41) * 7 + Math.sin(sceneTime * 0.85) * 3 + dy * 6;
+        kitePhys.vx += ((eqX - kitePhys.x) * 3.6 - kitePhys.vx * 2.1) * dt;
+        kitePhys.vy += ((eqY - kitePhys.y) * 3.4 - kitePhys.vy * 2.1) * dt;
+        kitePhys.x += kitePhys.vx * dt;
+        kitePhys.y += kitePhys.vy * dt;
+
+        const kx = 900 + kitePhys.x;
+        const ky = 218 + kitePhys.y;
+        const tilt = 24 + kitePhys.vx * 0.25 - kitePhys.vy * 0.32;
+        siteKiteRigEl.setAttribute('transform', `translate(${kx.toFixed(1)}, ${ky.toFixed(1)}) scale(1.18) rotate(${tilt.toFixed(1)})`);
+
+        if(siteKiteStrBg && siteKiteStrFg){
+          const pull = Math.max(0.55, Math.min(1.5, 1 + (kitePhys.x - kitePhys.y) * 0.02));
+          const cx = 722 + (kx - 722) * 0.56 + 13 / pull;
+          const cy = 469 + (ky - 469) * 0.44 + 11 / pull;
+          const sd = `M722,469 Q${cx.toFixed(1)},${cy.toFixed(1)} ${kx.toFixed(1)},${ky.toFixed(1)}`;
+          siteKiteStrBg.setAttribute('d', sd);
+          siteKiteStrFg.setAttribute('d', sd);
+        }
+      }
+
+      // Wandering Slow 2D Butterfly X/Y Flight over Meadow Flowers
+      if(siteKiteBfly1){
+        const b1x = 768 + Math.sin(sceneTime * 0.54) * 19 + Math.cos(sceneTime * 0.26) * 9;
+        const b1y = 480 + Math.sin(sceneTime * 0.92) * 7 + Math.cos(sceneTime * 0.41) * 5;
+        siteKiteBfly1.setAttribute('transform', `translate(${b1x.toFixed(1)}, ${b1y.toFixed(1)})`);
+      }
+      if(siteKiteBfly2){
+        const b2x = 952 + Math.cos(sceneTime * 0.47) * 21 + Math.sin(sceneTime * 0.22) * 8;
+        const b2y = 478 + Math.cos(sceneTime * 0.84) * 6.5 + Math.sin(sceneTime * 0.37) * 5;
+        siteKiteBfly2.setAttribute('transform', `translate(${b2x.toFixed(1)}, ${b2y.toFixed(1)})`);
+      }
+
+      // 9b. Aerodynamic Paper Glider with Random Directions & Wind Turbulence
+      if(siteKitePlaneEl){
+        const kp = kitePlane;
+        kp.t += dt;
+        kp.gustTimer -= dt;
+        if(kp.gustTimer <= 0){
+          kp.gustTimer = 0.9 + Math.random() * 1.4;
+          kp.targetTurbVx = (Math.random() - 0.5) * 44;
+          kp.targetTurbVy = (Math.random() - 0.52) * 38;
+          // Occasional smooth playful thermal turn or course shift
+          kp.targetAngBias = (Math.random() - 0.5) * (Math.random() < 0.25 ? 2.4 : 0.95);
+        }
+        kp.turbVx += (kp.targetTurbVx - kp.turbVx) * Math.min(1, dt * 2.4);
+        kp.turbVy += (kp.targetTurbVy - kp.turbVy) * Math.min(1, dt * 2.4);
+
+        const sinA = Math.sin(kp.angle);
+        const cosA = Math.cos(kp.angle);
+        // Gravity pull accelerates dives, drag stabilizes glide, lift creates natural phugoid swoops
+        kp.speed += (95 * sinA - (kp.speed - 115) * 0.48) * dt;
+        kp.speed = Math.max(72, Math.min(185, kp.speed));
+
+        // Aerodynamic pitch recovery + sky ceiling/meadow floor avoidance + wind eddy torque
+        let altitudeSteer = 0;
+        if(kp.y < 52) altitudeSteer = (cosA >= 0 ? 1 : -1) * 1.15;
+        else if(kp.y > 250) altitudeSteer = (cosA >= 0 ? -1 : 1) * 1.35;
+
+        const eddyWave = Math.sin(kp.t * 3.1) * 0.42 + Math.cos(kp.t * 5.3) * 0.26;
+        const desiredAngVel = kp.targetAngBias + eddyWave + altitudeSteer + sinA * (cosA >= 0 ? -0.35 : 0.35);
+        kp.angVel += (desiredAngVel - kp.angVel) * Math.min(1, dt * 3.2);
+        kp.angle += kp.angVel * dt;
+
+        // Move with thrust vector + continuous wind turbulence + subtle pointer breeze wake
+        const vx = Math.cos(kp.angle) * kp.speed + kp.turbVx + dx * 22;
+        const vy = Math.sin(kp.angle) * kp.speed + kp.turbVy + Math.sin(kp.t * 2.6) * 9 + dy * 12;
+        kp.x += vx * dt;
+        kp.y += vy * dt;
+
+        if(kp.x < cr.kiteMin - 90 || kp.x > cr.kiteMax + 90 || kp.y < -40 || kp.y > 320){
+          spawnKitePlane(cr);
+        } else {
+          const deg = (kp.angle * 180) / Math.PI;
+          const flipY = Math.cos(kp.angle) < 0 ? -1 : 1;
+          const bank = Math.max(0.58, 1 - Math.min(0.4, Math.abs(kp.angVel) * 0.26)) * flipY;
+          siteKitePlaneEl.setAttribute('transform', `translate(${kp.x.toFixed(1)}, ${kp.y.toFixed(1)}) rotate(${deg.toFixed(1)}) scale(1, ${bank.toFixed(2)})`);
+
+          if(siteKitePlaneTrail){
+            kp.trailTimer += dt;
+            if(kp.trailTimer >= 0.045){
+              kp.trailTimer = 0;
+              kp.trail.push(`${kp.x.toFixed(1)},${kp.y.toFixed(1)}`);
+              if(kp.trail.length > 20) kp.trail.shift();
+              siteKitePlaneTrail.setAttribute('points', kp.trail.join(' '));
+            }
+          }
+        }
+      }
+
+      // 9c. Rolling Crossing Meadow Tumbleweeds (Wheel Physics + Ground Bounces)
+      for(let i = 0; i < kiteTumbleweeds.length; i++){
+        const tw = kiteTumbleweeds[i];
+        if(!tw.el) continue;
+        const breezeMult = 1 + Math.max(-0.35, kitePhys.x * 0.025 + dx * 0.35);
+        const stepX = tw.speed * breezeMult * dt;
+        tw.x += stepX;
+        tw.phase += dt * 4.2;
+        if(tw.x > cr.kiteMax + 80) tw.x = cr.kiteMin - 60;
+        else if(tw.x < cr.kiteMin - 80) tw.x = cr.kiteMax + 60;
+        tw.rot += (stepX / tw.r) * (180 / Math.PI);
+        const hopY = tw.baseY - Math.abs(Math.sin(tw.phase)) * (3.5 + (i % 2) * 2.5);
+        tw.el.setAttribute('transform', `translate(${tw.x.toFixed(1)}, ${hopY.toFixed(1)}) rotate(${tw.rot.toFixed(1)})`);
+      }
+    } else if(activeScene === 'river') {
+      sceneTime += dt;
+      // 10. Misty River Valley Layers Parallax & Slow X/Y Atmospheric Motion
+      if(parChanged){
+        if(riverLayerSky)  riverLayerSky.style.transform  = `translate3d(${dx * 24}px, ${dy * 14}px, 0)`;
+        if(riverLayerMist) riverLayerMist.style.transform = `translate3d(${dx * 42}px, ${dy * 22 - scrollY * 0.03}px, 0)`;
+        if(riverLayerFar)  riverLayerFar.style.transform  = `translate3d(${dx * 40}px, ${dy * 20 + scrollY * 0.04}px, 0)`;
+        if(riverLayerMid)  riverLayerMid.style.transform  = `translate3d(${dx * 78}px, ${dy * 38 + scrollY * 0.08}px, 0)`;
+        if(riverLayerFore) riverLayerFore.style.transform = `translate3d(${dx * 126}px, ${dy * 56 + scrollY * 0.12}px, 0)`;
+      }
+
+      const cr = window.__sceneCloudRange || { riverMin: -360, riverMax: 1760 };
+      for(let i = 0; i < siteRiverFogData.length; i++){
+        const rf = siteRiverFogData[i];
+        rf.x += rf.speed * dt;
+        if(rf.x > cr.riverMax + 460) rf.x = cr.riverMin - 460;
+        else if(rf.x < cr.riverMin - 520) rf.x = cr.riverMax + 420;
+        const fy = rf.y + Math.sin(sceneTime * 0.26 + i * 1.9) * 4.2;
+        rf.el.setAttribute('transform', `translate(${rf.x.toFixed(1)}, ${fy.toFixed(1)})`);
+      }
+      if(siteRiverBirds){
+        riverBirdX += 26 * dt;
+        if(riverBirdX > cr.riverMax + 80) riverBirdX = cr.riverMin - 80;
+        const by = Math.sin(sceneTime * 0.45) * 8;
+        siteRiverBirds.setAttribute('transform', `translate(${riverBirdX.toFixed(1)}, ${by.toFixed(1)})`);
+      }
+      if(siteRiverBoat){
+        const rbx = 880 + Math.sin(sceneTime * 0.24) * 38 + Math.sin(sceneTime * 0.11) * 14;
+        const rby = 480 + Math.sin(sceneTime * 0.72) * 1.6 + Math.cos(sceneTime * 0.35) * 1.1;
+        const rbt = Math.cos(sceneTime * 0.72) * 2.2;
+        siteRiverBoat.setAttribute('transform', `translate(${rbx.toFixed(1)}, ${rby.toFixed(1)}) rotate(${rbt.toFixed(2)})`);
       }
     }
 
@@ -8913,7 +10868,7 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
   let lastTime = performance.now();
 
   function resize(){
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     width = window.innerWidth;
     height = window.innerHeight;
     canvas.width = Math.floor(width * dpr);
@@ -8929,7 +10884,7 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
   function isNightMode(){
     const root = document.documentElement;
     const sc = root.getAttribute('data-bg-scene');
-    if(sc === 'village' || sc === 'kite') return false;
+    if(sc === 'village' || sc === 'kite' || sc === 'river') return false;
     const explicit = root.getAttribute('data-theme');
     if(explicit === 'dark') return true;
     if(explicit === 'light') return false;
@@ -9464,20 +11419,28 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
     }
   }
 
-  // Initial discovery
-  discoverPfps();
+  // Defer background PFP probing until after initial page settle & smooth theme transition
+  const schedulePfpDiscovery = () => {
+    if(window.location && window.location.protocol === 'file:') return;
+    if('requestIdleCallback' in window){
+      requestIdleCallback(() => discoverPfps(), { timeout: 5000 });
+    } else {
+      discoverPfps();
+    }
+  };
+  setTimeout(schedulePfpDiscovery, 4200);
 
   // Re-discover when user returns to tab (e.g. after adding a new picture)
   window.addEventListener('focus', () => {
-    discoverPfps();
+    if(window.location && window.location.protocol !== 'file:') discoverPfps();
   });
   document.addEventListener('visibilitychange', () => {
-    if(!document.hidden) discoverPfps();
+    if(!document.hidden && window.location && window.location.protocol !== 'file:') discoverPfps();
   });
 
   // Periodic poll every 30s when tab is visible to pick up hot additions
   setInterval(() => {
-    if(!document.hidden) discoverPfps();
+    if(!document.hidden && window.location && window.location.protocol !== 'file:') discoverPfps();
   }, 30000);
 
   function nextSlide(){
@@ -9589,15 +11552,14 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
     const drops = [];
     const ripples = [];
     const splashes = [];
+    const crowns = [];
     const lightning = { active: false, alpha: 0, timer: 5.0 + Math.random() * 4.0, segments: [] };
 
     function resize(){
-      const rect = opts.isViewport
-        ? { width: window.innerWidth, height: window.innerHeight }
-        : hostEl.getBoundingClientRect();
-      width = Math.max(1, Math.round(rect.width));
-      height = Math.max(1, Math.round(rect.height));
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      width = Math.max(1, Math.round(rect.width || (opts.isViewport ? window.innerWidth + 48 : 300)));
+      height = Math.max(1, Math.round(rect.height || (opts.isViewport ? window.innerHeight + 48 : 200)));
+      dpr = Math.min(window.devicePixelRatio || 1, opts.maxDpr || 1.5);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -9607,16 +11569,17 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
 
     function makeDrop(randomY){
       const depth = Math.random();
-      const speed = (opts.isViewport ? 310 : 260) + depth * 290;
-      const len = (opts.isViewport ? 13 : 11) + depth * 18;
+      const speed = (opts.isViewport ? 320 : 270) + depth * 290;
+      const len = (opts.isViewport ? 14 : 11) + depth * 17;
       return {
         x: Math.random() * (width + 180) - 90,
-        y: randomY ? Math.random() * height : -len - Math.random() * 90,
+        y: randomY ? Math.random() * (height * 0.88) : -len - Math.random() * 90,
         speed,
         len,
         depth,
         alpha: 0.16 + depth * 0.36,
-        width: 0.9 + depth * 0.95
+        width: 0.85 + depth * 0.9,
+        hit: false
       };
     }
 
@@ -9631,15 +11594,31 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
       }
     }
 
-    function spawnRipple(x, y){
-      if(ripples.length > (opts.maxRipples || 26)) return;
-      ripples.push({ x, y, rx: 2, maxRx: 9 + Math.random() * 10, alpha: 0.58 });
-      if(Math.random() < 0.52 && splashes.length < 36){
-        const dir = Math.random() < 0.5 ? -1 : 1;
-        splashes.push(
-          { x, y, vx: -18 - Math.random() * 20, vy: -32 - Math.random() * 26, life: 1 },
-          { x, y, vx: (16 + Math.random() * 22) * dir, vy: -28 - Math.random() * 24, life: 1 }
-        );
+    function spawnRipple(x, y, depth){
+      if(ripples.length > (opts.maxRipples || 28)) return;
+      const scale = 0.72 + depth * 0.65;
+      // Primary crisp puddle wave + delayed concentric inner wave
+      ripples.push({ x, y, rx: 1.6 * scale, maxRx: (10 + Math.random() * 11) * scale, alpha: 0.64, delay: 0, lw: 1.25 });
+      if(Math.random() < 0.65){
+        ripples.push({ x, y, rx: 1.0, maxRx: (6.5 + Math.random() * 6.5) * scale, alpha: 0.48, delay: 0.08, lw: 0.9 });
+      }
+      // Storybook V-crown water plume + mist micro-beads
+      if(crowns.length < 18){
+        crowns.push({ x, y, spread: 2.2 * scale, height: (4.5 + Math.random() * 3.5) * scale, life: 1 });
+      }
+      if(Math.random() < 0.68 && splashes.length < 44){
+        const count = Math.random() < 0.4 ? 3 : 2;
+        for(let s = 0; s < count; s++){
+          const side = s === 0 ? -1 : (s === 1 ? 1 : (Math.random() < 0.5 ? -0.45 : 0.45));
+          splashes.push({
+            x,
+            y,
+            vx: side * (16 + Math.random() * 24) * scale,
+            vy: -(28 + Math.random() * 30) * scale,
+            r: 0.65 + Math.random() * 0.6,
+            life: 1
+          });
+        }
       }
     }
 
@@ -9712,58 +11691,97 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
         const d = drops[i];
         const dx = windBias * d.len;
         const dy = d.len;
+        const hitLine = groundTop + (d.depth * (groundBottom - groundTop));
+        const tipY = d.y + dy;
+        const endY = tipY > hitLine ? hitLine : tipY;
 
-        ctx.strokeStyle = d.depth > 0.78
-          ? `rgba(${rainHiRGB},${(d.alpha * 0.95).toFixed(3)})`
-          : `rgba(${rainRGB},${d.alpha.toFixed(3)})`;
-        ctx.lineWidth = d.width;
-        ctx.beginPath();
-        ctx.moveTo(d.x, d.y);
-        ctx.lineTo(d.x + dx, d.y + dy);
-        ctx.stroke();
+        if(endY > d.y){
+          const clipFrac = (endY - d.y) / dy;
+          const endX = d.x + dx * clipFrac;
+          ctx.strokeStyle = d.depth > 0.78
+            ? `rgba(${rainHiRGB},${(d.alpha * 0.95).toFixed(3)})`
+            : `rgba(${rainRGB},${d.alpha.toFixed(3)})`;
+          ctx.lineWidth = d.width;
+          ctx.beginPath();
+          ctx.moveTo(d.x, d.y);
+          ctx.lineTo(endX, endY);
+          ctx.stroke();
+        }
 
         if(dt > 0){
+          if(tipY >= hitLine && !d.hit){
+            d.hit = true;
+            const impactX = d.x + dx * Math.max(0, Math.min(1, (hitLine - d.y) / dy));
+            if(d.depth > 0.42 && impactX > 0 && impactX < width){
+              spawnRipple(impactX, hitLine, d.depth);
+            }
+          }
           d.x += windBias * d.speed * dt;
           d.y += d.speed * dt;
-          const hitLine = groundTop + (d.depth * (groundBottom - groundTop));
           if(d.y >= hitLine){
-            if(d.depth > 0.48 && d.x > 0 && d.x < width){
-              spawnRipple(d.x, hitLine);
-            }
             const fresh = makeDrop(false);
             d.x = fresh.x;
             d.y = fresh.y;
+            d.hit = false;
           }
         }
       }
 
+      // Draw V-crown impact plumes right at ground touch
+      for(let i = crowns.length - 1; i >= 0; i--){
+        const c = crowns[i];
+        const prog = 1 - c.life;
+        const w = c.spread + prog * 4.5;
+        const h = c.height * Math.sin(prog * Math.PI);
+        if(h > 0.4){
+          ctx.strokeStyle = `rgba(${rippleRGB},${(c.life * 0.75).toFixed(3)})`;
+          ctx.lineWidth = 1.05;
+          ctx.beginPath();
+          ctx.moveTo(c.x - w * 0.45, c.y);
+          ctx.lineTo(c.x - w, c.y - h);
+          ctx.moveTo(c.x + w * 0.45, c.y);
+          ctx.lineTo(c.x + w, c.y - h);
+          ctx.stroke();
+        }
+        if(dt > 0){
+          c.life -= 6.2 * dt;
+          if(c.life <= 0) crowns.splice(i, 1);
+        }
+      }
+
+      // Draw perspective concentric puddle wave rings
       for(let i = ripples.length - 1; i >= 0; i--){
         const r = ripples[i];
+        if(r.delay > 0){
+          if(dt > 0) r.delay -= dt;
+          continue;
+        }
         ctx.strokeStyle = `rgba(${rippleRGB},${r.alpha.toFixed(3)})`;
-        ctx.lineWidth = 1.1;
+        ctx.lineWidth = r.lw || 1.1;
         ctx.beginPath();
-        ctx.ellipse(r.x, r.y, r.rx, r.rx * 0.28, 0, 0, Math.PI * 2);
+        ctx.ellipse(r.x, r.y, r.rx, r.rx * 0.24, 0, 0, Math.PI * 2);
         ctx.stroke();
 
         if(dt > 0){
-          r.rx += 26 * dt;
-          r.alpha -= 1.25 * dt;
+          r.rx += 24 * dt;
+          r.alpha -= 1.15 * dt;
           if(r.alpha <= 0 || r.rx >= r.maxRx) ripples.splice(i, 1);
         }
       }
 
+      // Draw micro-bead water splash arcs with realistic gravity
       for(let i = splashes.length - 1; i >= 0; i--){
         const s = splashes[i];
-        ctx.fillStyle = `rgba(${rippleRGB},${(s.life * 0.65).toFixed(3)})`;
+        ctx.fillStyle = `rgba(${rainHiRGB},${(s.life * 0.8).toFixed(3)})`;
         ctx.beginPath();
-        ctx.arc(s.x, s.y, 1.15, 0, Math.PI * 2);
+        ctx.arc(s.x, s.y, s.r || 1.0, 0, Math.PI * 2);
         ctx.fill();
 
         if(dt > 0){
           s.x += s.vx * dt;
           s.y += s.vy * dt;
-          s.vy += 170 * dt;
-          s.life -= 2.8 * dt;
+          s.vy += 320 * dt;
+          s.life -= 3.0 * dt;
           if(s.life <= 0) splashes.splice(i, 1);
         }
       }
@@ -9851,7 +11869,10 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
       const rb = window.__rainGroundBounds;
       return rb ? { top: rb.aboutTop, bottom: rb.aboutBottom } : { top: 0.875, bottom: 0.965 };
     },
-    isEnabled: () => document.documentElement.getAttribute('data-bg-scene') === 'village'
+    isEnabled: () => {
+      const r = document.documentElement;
+      return r.getAttribute('data-bg-scene') === 'village' || r.getAttribute('data-scene-outgoing') === 'village';
+    }
   });
 
   // 2. Full-site Rainy Village scene rain (active when data-bg-scene="village")
@@ -9860,17 +11881,21 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
   const siteEngine = createRainEngine(siteCanvas, siteBackdrop, {
     isViewport: true,
     alwaysVisible: true,
-    density: 0.075,
-    minDrops: 55,
-    maxDrops: 120,
-    maxRipples: 32,
+    maxDpr: 1.35,
+    density: 0.068,
+    minDrops: 48,
+    maxDrops: 88,
+    maxRipples: 24,
     groundTop: 0.90,
     groundBottom: 0.975,
     getGroundBounds: () => {
       const rb = window.__rainGroundBounds;
       return rb ? { top: rb.siteTop, bottom: rb.siteBottom } : { top: 0.90, bottom: 0.975 };
     },
-    isEnabled: () => document.documentElement.getAttribute('data-bg-scene') === 'village'
+    isEnabled: () => {
+      const r = document.documentElement;
+      return r.getAttribute('data-bg-scene') === 'village' || r.getAttribute('data-scene-outgoing') === 'village';
+    }
   });
 
   window.__syncSiteRain = function(){
