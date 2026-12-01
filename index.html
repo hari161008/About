@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/hari161008/About/main/Assets/GitHub%20Logo.jpeg"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Nunito:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" defer></script>
 
 <!-- SVG ICON DEFS -->
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
@@ -292,7 +292,7 @@
   --sh-75:rgba(0,0,0,.75);
   --sh-8:rgba(0,0,0,.85);
   --nav-bg:rgba(20,19,15,.88);
-  --pfp-blur-filter:blur(36px) brightness(.32) saturate(.45);
+  --pfp-blur-filter:blur(24px) brightness(.32) saturate(.45);
   --pfp-blur-op:1;
   --vil-sky-1:#161124;
   --vil-sky-2:#281c42;
@@ -426,7 +426,7 @@
     --sh-75:rgba(0,0,0,.1);
     --sh-8:rgba(0,0,0,.12);
     --nav-bg:rgba(255,255,255,.9);
-    --pfp-blur-filter:blur(36px) brightness(1.25) saturate(.5);
+    --pfp-blur-filter:blur(24px) brightness(1.25) saturate(.5);
     --pfp-blur-op:0;
     --vil-sky-1:#ebe5fa;
     --vil-sky-2:#dcd2f4;
@@ -554,7 +554,7 @@
   --sh-75:rgba(0,0,0,.1);
   --sh-8:rgba(0,0,0,.12);
   --nav-bg:rgba(255,255,255,.9);
-  --pfp-blur-filter:blur(36px) brightness(1.25) saturate(.5);
+  --pfp-blur-filter:blur(24px) brightness(1.25) saturate(.5);
   --pfp-blur-op:0;
   --vil-sky-1:#ebe5fa;
   --vil-sky-2:#dcd2f4;
@@ -864,33 +864,13 @@ body::after{
   opacity:1;
 }
 
-:root[data-scene-prewarm="village"] .site-village-backdrop,
-:root[data-scene-prewarm="village"] .about-village-bg,
-:root[data-scene-prewarm="kite"] .site-kite-backdrop,
-:root[data-scene-prewarm="kite"] .about-kite-bg,
-:root[data-scene-prewarm="river"] .site-river-backdrop,
-:root[data-scene-prewarm="river"] .about-river-bg{
-  visibility:visible;
-  opacity:.001;
-  pointer-events:none;
+:root:not([data-scene-framed="true"]) .site-village-backdrop,
+:root:not([data-scene-framed="true"]) .site-kite-backdrop,
+:root:not([data-scene-framed="true"]) .site-river-backdrop{
+  visibility:hidden!important;
+  transition:none!important;
 }
-:root[data-scene-outgoing="village"] .site-village-backdrop,
-:root[data-scene-outgoing="village"] .about-village-bg,
-:root[data-scene-outgoing="kite"] .site-kite-backdrop,
-:root[data-scene-outgoing="kite"] .about-kite-bg,
-:root[data-scene-outgoing="river"] .site-river-backdrop,
-:root[data-scene-outgoing="river"] .about-river-bg{
-  visibility:visible;
-}
-:root[data-scene-morph="true"] .site-village-backdrop,
-:root[data-scene-morph="true"] .site-kite-backdrop,
-:root[data-scene-morph="true"] .site-river-backdrop,
-:root[data-scene-morph="true"] .about-village-bg,
-:root[data-scene-morph="true"] .about-kite-bg,
-:root[data-scene-morph="true"] .about-river-bg{
-  will-change:opacity;
-  transition:opacity 1.15s cubic-bezier(.22,.61,.36,1)!important;
-}
+
 .site-village-backdrop{
   position:fixed;
   inset:0;
@@ -900,6 +880,7 @@ body::after{
   background:linear-gradient(180deg,var(--vil-sky-1) 0%,var(--vil-sky-2) 56%,var(--vil-sky-3) 100%);
   opacity:0;
   visibility:hidden;
+  content-visibility:hidden;
   transition:opacity .55s var(--ease),visibility .55s var(--ease),background .35s var(--ease);
 }
 .site-village-svg{
@@ -933,6 +914,7 @@ body::after{
 :root[data-bg-scene="village"] .site-village-backdrop{
   opacity:1;
   visibility:visible;
+  content-visibility:visible;
 }
 :root[data-bg-scene="village"] .m3-mountain-backdrop,
 :root[data-bg-scene="village"] .m3-bg-floaters,
@@ -940,6 +922,10 @@ body::after{
 :root[data-bg-scene="village"] #cg{
   opacity:0!important;
   visibility:hidden;
+}
+:root[data-bg-scene="village"] .m3-mountain-backdrop,
+:root[data-bg-scene="village"] .m3-bg-floaters{
+  content-visibility:hidden;
 }
 :root[data-bg-scene="village"] body::after{
   opacity:0;
@@ -1162,6 +1148,7 @@ body::after{
   background:linear-gradient(180deg,var(--kite-sky-1) 0%,var(--kite-sky-2) 56%,var(--kite-sky-3) 100%);
   opacity:0;
   visibility:hidden;
+  content-visibility:hidden;
   transition:opacity .55s var(--ease),visibility .55s var(--ease),background .35s var(--ease);
 }
 .site-kite-svg{
@@ -1182,6 +1169,7 @@ body::after{
 :root[data-bg-scene="kite"] .site-kite-backdrop{
   opacity:1;
   visibility:visible;
+  content-visibility:visible;
 }
 :root[data-bg-scene="kite"] .m3-mountain-backdrop,
 :root[data-bg-scene="kite"] .m3-bg-floaters,
@@ -1189,6 +1177,10 @@ body::after{
 :root[data-bg-scene="kite"] #cg{
   opacity:0!important;
   visibility:hidden;
+}
+:root[data-bg-scene="kite"] .m3-mountain-backdrop,
+:root[data-bg-scene="kite"] .m3-bg-floaters{
+  content-visibility:hidden;
 }
 :root[data-bg-scene="kite"] body::after{opacity:0}
 :root[data-bg-scene="kite"]{
@@ -1383,6 +1375,7 @@ body::after{
   background:linear-gradient(180deg,var(--river-sky-1) 0%,var(--river-sky-2) 56%,var(--river-sky-3) 100%);
   opacity:0;
   visibility:hidden;
+  content-visibility:hidden;
   transition:opacity .55s var(--ease),visibility .55s var(--ease),background .35s var(--ease);
 }
 .site-river-svg{
@@ -1403,6 +1396,7 @@ body::after{
 :root[data-bg-scene="river"] .site-river-backdrop{
   opacity:1;
   visibility:visible;
+  content-visibility:visible;
 }
 :root[data-bg-scene="river"] .m3-mountain-backdrop,
 :root[data-bg-scene="river"] .m3-bg-floaters,
@@ -1410,6 +1404,10 @@ body::after{
 :root[data-bg-scene="river"] #cg{
   opacity:0!important;
   visibility:hidden;
+}
+:root[data-bg-scene="river"] .m3-mountain-backdrop,
+:root[data-bg-scene="river"] .m3-bg-floaters{
+  content-visibility:hidden;
 }
 :root[data-bg-scene="river"] body::after{opacity:0}
 :root[data-bg-scene="river"]{
@@ -1675,7 +1673,6 @@ nav a:hover,nav a.active{
   align-items:center;
   justify-content:center;
   padding:0 40px 0 60px;
-  will-change:transform,opacity;
 }
 .hero-right{
   display:flex;
@@ -1684,7 +1681,6 @@ nav a:hover,nav a.active{
   align-items:flex-start;
   text-align:left;
   padding:0 60px 0 40px;
-  will-change:transform,opacity;
 }
 
 /* ── HERO PFP (Material You Expressive Container) ── */
@@ -1722,7 +1718,6 @@ nav a:hover,nav a.active{
   opacity:var(--pfp-blur-op);
   z-index:0;
   transform:translateZ(0);
-  will-change:transform;
   transition:background-image .75s cubic-bezier(.2,0,0,1);
 }
 .hero-pfp-frame{
@@ -1739,7 +1734,6 @@ nav a:hover,nav a.active{
   object-fit:cover;
   display:block;
   transition:opacity .75s cubic-bezier(.2,0,0,1);
-  will-change:opacity;
 }
 .hero-pfp-layer-a{
   opacity:1;
@@ -1890,10 +1884,8 @@ nav a:hover,nav a.active{
   box-shadow:0 14px 36px rgba(234,196,53,.5);
 }
 .btn-ghost{
-  background:rgba(28,26,20,.72);
-  backdrop-filter:blur(16px) saturate(1.8);
-  -webkit-backdrop-filter:blur(16px) saturate(1.8);
-  border:1px solid rgba(255,255,255,.09);
+  background:rgba(28,26,20,.9);
+  border:1px solid rgba(255,255,255,.11);
   color:var(--text);
   box-shadow:0 4px 16px var(--sh-5);
   font-weight:800;
@@ -1901,8 +1893,6 @@ nav a:hover,nav a.active{
 .btn-ghost:hover{
   background:rgba(234,196,53,.2);
   border-color:rgba(234,196,53,.45);
-  backdrop-filter:blur(24px) saturate(2);
-  -webkit-backdrop-filter:blur(24px) saturate(2);
   color:var(--gold);
   transform:translateY(-3px) scale(1.04);
   box-shadow:0 8px 28px var(--gold-glow);
@@ -1961,16 +1951,12 @@ nav a:hover,nav a.active{
 }
 :root[data-theme="light"] .btn-ghost{
   background:#ffffff;
-  backdrop-filter:blur(16px) saturate(1.8);
-  -webkit-backdrop-filter:blur(16px) saturate(1.8);
   border:1px solid rgba(0,0,0,.12);
   color:#1c1b16;
   box-shadow:0 4px 16px rgba(0,0,0,.06);
 }
 :root[data-theme="light"] .btn-ghost:hover{
   background:#faeec2;
-  backdrop-filter:blur(24px) saturate(2);
-  -webkit-backdrop-filter:blur(24px) saturate(2);
   border-color:rgba(110,93,0,.35);
   color:#3b3200;
   box-shadow:0 8px 24px rgba(180,140,0,.24);
@@ -2030,16 +2016,12 @@ nav a:hover,nav a.active{
   }
   :root:not([data-theme="dark"]) .btn-ghost{
     background:#ffffff;
-    backdrop-filter:blur(16px) saturate(1.8);
-    -webkit-backdrop-filter:blur(16px) saturate(1.8);
     border:1px solid rgba(0,0,0,.12);
     color:#1c1b16;
     box-shadow:0 4px 16px rgba(0,0,0,.06);
   }
   :root:not([data-theme="dark"]) .btn-ghost:hover{
     background:#faeec2;
-    backdrop-filter:blur(24px) saturate(2);
-    -webkit-backdrop-filter:blur(24px) saturate(2);
     border-color:rgba(110,93,0,.35);
     color:#3b3200;
     box-shadow:0 8px 24px rgba(180,140,0,.24);
@@ -2085,33 +2067,33 @@ nav a:hover,nav a.active{
   position:absolute;inset:0;z-index:0;
   pointer-events:none;overflow:hidden;border-radius:inherit;
   background:linear-gradient(180deg,var(--vil-sky-1) 0%,var(--vil-sky-2) 52%,var(--vil-sky-3) 100%);
-  opacity:0;visibility:hidden;
+  opacity:0;visibility:hidden;content-visibility:hidden;
   transition:opacity .5s var(--ease),visibility .5s var(--ease),background .35s var(--ease);
 }
 :root[data-bg-scene="village"] .about-village-bg{
-  opacity:1;visibility:visible;
+  opacity:1;visibility:visible;content-visibility:visible;
 }
 .about-dream-bg{
   position:absolute;inset:0;z-index:0;
   pointer-events:none;overflow:hidden;border-radius:inherit;
   background:linear-gradient(180deg,var(--drm-sky-1) 0%,var(--drm-sky-2) 54%,var(--drm-sky-3) 100%);
-  opacity:1;visibility:visible;
+  opacity:1;visibility:visible;content-visibility:visible;
   transition:opacity .5s var(--ease),visibility .5s var(--ease),background .35s var(--ease);
 }
 :root[data-bg-scene="village"] .about-dream-bg,
 :root[data-bg-scene="kite"] .about-dream-bg,
 :root[data-bg-scene="river"] .about-dream-bg{
-  opacity:0;visibility:hidden;
+  opacity:0;visibility:hidden;content-visibility:hidden;
 }
 .about-kite-bg{
   position:absolute;inset:0;z-index:0;
   pointer-events:none;overflow:hidden;border-radius:inherit;
   background:linear-gradient(180deg,var(--kite-sky-1) 0%,var(--kite-sky-2) 54%,var(--kite-sky-3) 100%);
-  opacity:0;visibility:hidden;
+  opacity:0;visibility:hidden;content-visibility:hidden;
   transition:opacity .5s var(--ease),visibility .5s var(--ease),background .35s var(--ease);
 }
 :root[data-bg-scene="kite"] .about-kite-bg{
-  opacity:1;visibility:visible;
+  opacity:1;visibility:visible;content-visibility:visible;
 }
 :root[data-bg-scene="kite"] .about-left{
   background:var(--kite-left-bg);
@@ -2120,11 +2102,11 @@ nav a:hover,nav a.active{
   position:absolute;inset:0;z-index:0;
   pointer-events:none;overflow:hidden;border-radius:inherit;
   background:linear-gradient(180deg,var(--river-sky-1) 0%,var(--river-sky-2) 54%,var(--river-sky-3) 100%);
-  opacity:0;visibility:hidden;
+  opacity:0;visibility:hidden;content-visibility:hidden;
   transition:opacity .5s var(--ease),visibility .5s var(--ease),background .35s var(--ease);
 }
 :root[data-bg-scene="river"] .about-river-bg{
-  opacity:1;visibility:visible;
+  opacity:1;visibility:visible;content-visibility:visible;
 }
 :root[data-bg-scene="river"] .about-left{
   background:var(--river-left-bg);
@@ -2274,12 +2256,12 @@ nav a:hover,nav a.active{
 :root[data-bg-scene="river"] .m3-mountain-backdrop *,
 :root[data-bg-scene="river"] .m3-bg-floaters *,
 :root[data-bg-scene="river"] .about-dream-bg *,
-:root:not([data-scene-morph="true"]):not([data-bg-scene="village"]) .site-village-backdrop *,
-:root:not([data-scene-morph="true"]):not([data-bg-scene="village"]) .about-village-bg *,
-:root:not([data-scene-morph="true"]):not([data-bg-scene="kite"]) .site-kite-backdrop *,
-:root:not([data-scene-morph="true"]):not([data-bg-scene="kite"]) .about-kite-bg *,
-:root:not([data-scene-morph="true"]):not([data-bg-scene="river"]) .site-river-backdrop *,
-:root:not([data-scene-morph="true"]):not([data-bg-scene="river"]) .about-river-bg *,
+:root:not([data-bg-scene="village"]) .site-village-backdrop *,
+:root:not([data-bg-scene="village"]) .about-village-bg *,
+:root:not([data-bg-scene="kite"]) .site-kite-backdrop *,
+:root:not([data-bg-scene="kite"]) .about-kite-bg *,
+:root:not([data-bg-scene="river"]) .site-river-backdrop *,
+:root:not([data-bg-scene="river"]) .about-river-bg *,
 :root[data-about-offscreen="true"] .about-wrap svg,
 :root[data-about-offscreen="true"] .about-wrap svg *{
   animation-play-state:paused!important;
@@ -4006,8 +3988,6 @@ footer span{color:var(--gold)}
 }
 :root[data-theme="light"] .plane-contrail{
   background:linear-gradient(270deg,rgba(180,140,0,.5),transparent);
-}
-
 }
 
 /* ── WIND / BREEZE STREAKS ── */
@@ -5898,28 +5878,33 @@ footer span{color:var(--gold)}
 <script>
 (function(){
   var featured = ['village', 'kite', 'river'];
-  var navEntry = (typeof performance !== 'undefined' && performance.getEntriesByType)
-    ? performance.getEntriesByType('navigation')[0]
-    : null;
-  var isReload = navEntry
-    ? navEntry.type === 'reload'
-    : (typeof performance !== 'undefined' && performance.navigation && performance.navigation.type === 1);
-  var sessPrev = null;
-  var localPrev = null;
-  try { sessPrev = sessionStorage.getItem('svhp-last-featured'); } catch(e) {}
-  try { localPrev = localStorage.getItem('svhp-last-featured'); } catch(e) {}
-  var prev = isReload ? (sessPrev || localPrev) : null;
-  var hasPrev = isReload && prev && featured.indexOf(prev) !== -1;
-  var avoid = hasPrev ? prev : (localPrev && featured.indexOf(localPrev) !== -1 ? localPrev : null);
-  var pool = avoid ? featured.filter(function(s){ return s !== avoid; }) : featured;
-  var next = pool[Math.floor(Math.random() * pool.length)];
-  window.__prevBgScene = hasPrev ? prev : null;
+  var prev = null;
+  try { prev = sessionStorage.getItem('svhp-last-featured') || localStorage.getItem('svhp-last-featured'); } catch(e) {}
+  if(!prev){
+    try {
+      var legacy = localStorage.getItem('svhp-bg-scene');
+      if(legacy && featured.indexOf(legacy) !== -1) prev = legacy;
+    } catch(e) {}
+  }
+  var pool = (prev && featured.indexOf(prev) !== -1)
+    ? featured.filter(function(s){ return s !== prev; })
+    : featured;
+  var randIdx = 0;
+  if(typeof crypto !== 'undefined' && crypto.getRandomValues){
+    var arr = new Uint32Array(1);
+    crypto.getRandomValues(arr);
+    randIdx = arr[0] % pool.length;
+  } else {
+    randIdx = Math.floor(Math.random() * pool.length);
+  }
+  var next = pool[randIdx];
   window.__initialBgScene = next;
   try {
     sessionStorage.setItem('svhp-last-featured', next);
     localStorage.setItem('svhp-last-featured', next);
   } catch(e) {}
-  document.documentElement.setAttribute('data-bg-scene', hasPrev ? prev : next);
+  document.documentElement.setAttribute('data-bg-scene', next);
+  document.documentElement.setAttribute('data-about-offscreen', 'true');
 })();
 </script>
 </head>
@@ -6467,22 +6452,22 @@ footer span{color:var(--gold)}
     <!-- Drifting layered storybook storm clouds across upper sky -->
     <g id="site-vil-clouds-anchor">
     <g id="vil-layer-clouds">
-      <g class="site-vil-cloud" data-x="140" data-y="44" data-speed="14">
+      <g class="site-vil-cloud" data-x="140" data-y="44" data-speed="14" transform="translate(140, 44)">
         <path d="M22,68 C10,68 2,59 2,48 C2,38 9,30 19,28 C23,12 39,2 58,2 C74,2 88,10 95,23 C101,18 110,16 119,18 C134,21 144,35 142,50 C150,52 156,59 156,67 C156,75 149,80 140,80 L24,80 C12,80 2,75 22,68 Z" fill="var(--vil-cloud-1)" transform="scale(1.55)"/>
         <path d="M18,68 L216,68 C226,68 234,74 230,82 C226,88 214,90 202,90 L28,90 C14,90 8,78 18,68 Z" fill="var(--vil-cloud-shadow)" transform="translate(0,22)"/>
         <path d="M36,42 C42,20 64,6 90,6 C112,6 132,18 142,36 C128,22 108,14 86,14 C64,14 46,25 36,42 Z" fill="var(--vil-cloud-hi)"/>
       </g>
-      <g class="site-vil-cloud" data-x="640" data-y="28" data-speed="10" opacity="0.92">
+      <g class="site-vil-cloud" data-x="640" data-y="28" data-speed="10" opacity="0.92" transform="translate(640, 28)">
         <path d="M18,74 C6,74 0,64 2,53 C4,42 13,34 25,33 C30,14 48,2 70,2 C90,2 106,13 113,30 C121,23 132,20 144,23 C159,27 170,41 168,57 C177,59 184,66 184,74 C184,82 177,87 167,87 L22,87 C12,87 10,80 18,74 Z" fill="var(--vil-cloud-2)" transform="scale(1.42)"/>
         <path d="M14,72 L238,72 C248,72 254,79 249,86 C244,92 232,94 220,94 L24,94 C10,94 6,81 14,72 Z" fill="var(--vil-cloud-shadow)" transform="translate(0,22)"/>
         <path d="M40,44 C48,19 72,6 100,6 C124,6 144,18 154,38 C140,22 120,13 96,13 C72,13 52,25 40,44 Z" fill="var(--vil-cloud-hi)"/>
       </g>
-      <g class="site-vil-cloud" data-x="1120" data-y="54" data-speed="17" opacity="0.88">
+      <g class="site-vil-cloud" data-x="1120" data-y="54" data-speed="17" opacity="0.88" transform="translate(1120, 54)">
         <path d="M16,60 C6,60 0,52 1,42 C2,33 10,26 20,25 C25,11 40,2 58,2 C74,2 88,11 94,25 C101,19 111,17 120,20 C133,23 142,35 140,48 C147,50 153,55 153,62 C153,69 147,74 138,74 L20,74 C10,74 8,66 16,60 Z" fill="var(--vil-cloud-1)" transform="scale(1.3)"/>
         <path d="M14,56 L178,56 C188,56 194,63 189,70 C184,75 174,77 162,77 L22,77 C9,77 6,64 14,56 Z" fill="var(--vil-cloud-shadow)" transform="translate(0,17)"/>
         <path d="M32,34 C38,15 57,5 78,5 C98,5 114,15 122,30 C110,18 94,11 75,11 C56,11 40,20 32,34 Z" fill="var(--vil-cloud-hi)"/>
       </g>
-      <g class="site-vil-cloud" data-x="1460" data-y="36" data-speed="12" opacity="0.82">
+      <g class="site-vil-cloud" data-x="1460" data-y="36" data-speed="12" opacity="0.82" transform="translate(1460, 36)">
         <path d="M16,56 C7,56 1,49 2,40 C3,31 10,25 19,24 C24,10 38,2 54,2 C69,2 82,10 87,23 C94,18 103,16 111,18 C123,21 131,32 129,44 C136,46 141,51 141,57 C141,63 135,68 127,68 L20,68 C10,68 8,62 16,56 Z" fill="var(--vil-cloud-2)" transform="scale(1.22)"/>
         <path d="M14,50 L152,50 C161,50 166,57 161,63 C156,68 147,70 137,70 L20,70 C9,70 6,58 14,50 Z" fill="var(--vil-cloud-shadow)" transform="translate(0,14)"/>
       </g>
@@ -6778,16 +6763,16 @@ footer span{color:var(--gold)}
 
     <!-- Drifting Storybook Fluffy Clouds -->
     <g id="kite-layer-clouds">
-      <g class="site-kite-cloud" data-x="120" data-y="62" data-speed="11">
+      <g class="site-kite-cloud" data-x="120" data-y="62" data-speed="11" transform="translate(120, 62)">
         <path d="M22,68 C10,68 2,59 2,48 C2,38 9,30 19,28 C23,12 39,2 58,2 C74,2 88,10 95,23 C101,18 110,16 119,18 C134,21 144,35 142,50 C150,52 156,59 156,67 C156,75 149,80 140,80 L24,80 C12,80 2,75 22,68 Z" fill="var(--kite-cloud)" transform="scale(1.45)"/>
       </g>
-      <g class="site-kite-cloud" data-x="580" data-y="38" data-speed="8" opacity="0.9">
+      <g class="site-kite-cloud" data-x="580" data-y="38" data-speed="8" opacity="0.9" transform="translate(580, 38)">
         <path d="M18,74 C6,74 0,64 2,53 C4,42 13,34 25,33 C30,14 48,2 70,2 C90,2 106,13 113,30 C121,23 132,20 144,23 C159,27 170,41 168,57 C177,59 184,66 184,74 C184,82 177,87 167,87 L22,87 C12,87 10,80 18,74 Z" fill="var(--kite-cloud-hi)" transform="scale(1.3)"/>
       </g>
-      <g class="site-kite-cloud" data-x="1040" data-y="74" data-speed="14" opacity="0.82">
+      <g class="site-kite-cloud" data-x="1040" data-y="74" data-speed="14" opacity="0.82" transform="translate(1040, 74)">
         <path d="M16,60 C6,60 0,52 1,42 C2,33 10,26 20,25 C25,11 40,2 58,2 C74,2 88,11 94,25 C101,19 111,17 120,20 C133,23 142,35 140,48 C147,50 153,55 153,62 C153,69 147,74 138,74 L20,74 C10,74 8,66 16,60 Z" fill="var(--kite-cloud)" transform="scale(1.18)"/>
       </g>
-      <g class="site-kite-cloud" data-x="1480" data-y="48" data-speed="10" opacity="0.78">
+      <g class="site-kite-cloud" data-x="1480" data-y="48" data-speed="10" opacity="0.78" transform="translate(1480, 48)">
         <path d="M16,56 C7,56 1,49 2,40 C3,31 10,25 19,24 C24,10 38,2 54,2 C69,2 82,10 87,23 C94,18 103,16 111,18 C123,21 131,32 129,44 C136,46 141,51 141,57 C141,63 135,68 127,68 L20,68 C10,68 8,62 16,56 Z" fill="var(--kite-cloud-hi)" transform="scale(1.1)"/>
       </g>
     </g>
@@ -6955,7 +6940,7 @@ footer span{color:var(--gold)}
       </g>
 
       <!-- Fluttering Meadow Butterflies -->
-      <g id="site-kite-bfly-1" transform="translate(768, 480)">
+      <g id="site-kite-bfly-1" transform="translate(777, 485)">
         <g class="kite-butterfly">
           <g class="kite-wing-flap">
             <ellipse cx="-3.5" cy="-1.5" rx="4" ry="3" fill="#ff7043"/>
@@ -6966,7 +6951,7 @@ footer span{color:var(--gold)}
           <line x1="0" y1="-3" x2="0" y2="4" stroke="#4e342e" stroke-width="1.2" stroke-linecap="round"/>
         </g>
       </g>
-      <g id="site-kite-bfly-2" transform="translate(952, 478)">
+      <g id="site-kite-bfly-2" transform="translate(973, 484.5)">
         <g class="kite-butterfly kite-butterfly-2">
           <g class="kite-wing-flap">
             <ellipse cx="-3.5" cy="-1.5" rx="3.8" ry="2.8" fill="#26c6da"/>
@@ -7036,12 +7021,12 @@ footer span{color:var(--gold)}
       </g>
 
       <!-- Rolling Storybook Tumbleweeds Crossing the Golden Meadow -->
-      <g id="site-kite-tw-1" transform="translate(460, 502)" opacity="0.88">
+      <g id="site-kite-tw-1" transform="translate(420, 502)" opacity="0.88">
         <circle cx="0" cy="0" r="11" fill="none" stroke="#8d5b3c" stroke-width="1.5" stroke-dasharray="10 4 6 3"/>
         <circle cx="-1" cy="1" r="8.5" fill="none" stroke="#a8744c" stroke-width="1.3" stroke-dasharray="8 3"/>
         <path d="M-9,-4 Q2,2 10,-2 M-7,6 Q0,-4 8,5 M-3,-10 Q3,0 -2,10 M-10,1 Q0,5 7,-6" fill="none" stroke="#6d442b" stroke-width="1.2" stroke-linecap="round"/>
       </g>
-      <g id="site-kite-tw-2" transform="translate(880, 508)" opacity="0.82">
+      <g id="site-kite-tw-2" transform="translate(880, 502.8) rotate(40)" opacity="0.82">
         <circle cx="0" cy="0" r="8.5" fill="none" stroke="#9c6841" stroke-width="1.35" stroke-dasharray="7 3"/>
         <circle cx="0.5" cy="-0.5" r="6" fill="none" stroke="#b88356" stroke-width="1.15" stroke-dasharray="6 3"/>
         <path d="M-7,-3 Q2,1 8,-2 M-5,5 Q0,-3 6,4 M-2,-8 Q2,0 -1,8" fill="none" stroke="#6d442b" stroke-width="1.05" stroke-linecap="round"/>
@@ -7104,7 +7089,7 @@ footer span{color:var(--gold)}
           <circle cx="1150" cy="116" r="32" fill="var(--river-celestial)" opacity="0.65"/>
         </g>
         <!-- Misty Distant Flapping River Birds -->
-        <g id="site-river-birds" opacity="0.62">
+        <g id="site-river-birds" opacity="0.62" transform="translate(480, 0)">
           <g transform="translate(0, 128)">
             <path class="kite-bird-flap" d="M-11,-0.8 Q-5.5,-6.5 0,0 Q5.5,-6.5 11,-0.8" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.6" stroke-linecap="round"/>
           </g>
@@ -7115,17 +7100,17 @@ footer span{color:var(--gold)}
       </g>
       <!-- Feathered 2D Radial Fog Plumes (zero rectangular box cutoffs) -->
       <g id="river-layer-mist" class="river-mist-layer">
-        <g class="site-river-fog" data-x="280" data-y="204" data-speed="9.5">
+        <g class="site-river-fog" data-x="280" data-y="204" data-speed="9.5" transform="translate(280, 204)">
           <ellipse cx="0" cy="0" rx="290" ry="34" fill="url(#site-river-mist-rad)"/>
           <ellipse cx="-140" cy="10" rx="210" ry="26" fill="url(#site-river-mist-rad)" opacity="0.82"/>
           <ellipse cx="155" cy="-8" rx="220" ry="28" fill="url(#site-river-mist-rad)" opacity="0.76"/>
         </g>
-        <g class="site-river-fog" data-x="960" data-y="252" data-speed="-7.2">
+        <g class="site-river-fog" data-x="960" data-y="252" data-speed="-7.2" transform="translate(960, 252)">
           <ellipse cx="0" cy="0" rx="330" ry="38" fill="url(#site-river-mist-rad)"/>
           <ellipse cx="-165" cy="-9" rx="220" ry="26" fill="url(#site-river-mist-rad)" opacity="0.85"/>
           <ellipse cx="170" cy="8" rx="235" ry="29" fill="url(#site-river-mist-rad)" opacity="0.78"/>
         </g>
-        <g class="site-river-fog" data-x="1460" data-y="188" data-speed="6.4">
+        <g class="site-river-fog" data-x="1460" data-y="188" data-speed="6.4" transform="translate(1460, 188)">
           <ellipse cx="0" cy="0" rx="260" ry="30" fill="url(#site-river-mist-rad)" opacity="0.85"/>
           <ellipse cx="120" cy="10" rx="185" ry="24" fill="url(#site-river-mist-rad)" opacity="0.7"/>
         </g>
@@ -7207,7 +7192,7 @@ footer span{color:var(--gold)}
         </g>
         <!-- Slow Surface Lake Fog Wisps (Feathered Radial Gradients) -->
         <g class="river-mist-layer">
-          <g class="site-river-fog" data-x="780" data-y="458" data-speed="5.2">
+          <g class="site-river-fog" data-x="780" data-y="458" data-speed="5.2" transform="translate(780, 458)">
             <ellipse cx="0" cy="0" rx="220" ry="18" fill="url(#site-river-mist-rad)" opacity="0.72"/>
             <ellipse cx="140" cy="5" rx="170" ry="14" fill="url(#site-river-mist-rad)" opacity="0.6"/>
           </g>
@@ -7228,7 +7213,7 @@ footer span{color:var(--gold)}
         </g>
 
         <!-- Quiet Floating Wooden Paper Boat drifting slowly along the River Current -->
-        <g id="site-river-boat" transform="translate(880, 474)">
+        <g id="site-river-boat" transform="translate(880, 481.1) rotate(2.2)">
           <ellipse class="vil-ripple-ring" cx="0" cy="3" rx="16" ry="3.5" fill="none" stroke="rgba(255,255,255,0.52)" stroke-width="1.1"/>
           <g class="vil-boat-bob">
             <polygon points="-14,-2 14,-2 9,5 -9,5" fill="#fff8e7"/>
@@ -7477,6 +7462,164 @@ footer span{color:var(--gold)}
   <a href="#donate">Donate</a>
 </nav>
 </div>
+<script>
+(function(){
+  var root = document.documentElement;
+  window.__sceneCloudRange = window.__sceneCloudRange || { vilMin: -380, vilMax: 1760, kiteMin: -360, kiteMax: 1760, riverMin: -360, riverMax: 1760 };
+  window.__rainGroundBounds = window.__rainGroundBounds || { siteTop: 0.90, siteBottom: 0.975, aboutTop: 0.875, aboutBottom: 0.965 };
+
+  var siteVilSvg = document.querySelector('.site-village-svg');
+  var siteVilCloudsAnchor = document.getElementById('site-vil-clouds-anchor');
+  var siteVilWorldLift = document.getElementById('site-vil-world-lift');
+  var siteKiteSvg = document.querySelector('.site-kite-svg');
+  var siteKiteSkyAnchor = document.getElementById('site-kite-sky-anchor');
+  var siteKiteSunGroup = document.getElementById('site-kite-sun-group');
+  var siteKiteWorldLift = document.getElementById('site-kite-world-lift');
+  var siteRiverSvg = document.querySelector('.site-river-svg');
+  var siteRiverSkyAnchor = document.getElementById('site-river-sky-anchor');
+  var siteRiverOrbGroup = document.getElementById('site-river-orb-group');
+  var siteRiverWorldLift = document.getElementById('site-river-world-lift');
+  var navBarEl = document.querySelector('#nav-shell nav');
+
+  function syncSiteSceneFraming(){
+    var activeScene = root.getAttribute('data-bg-scene') || 'default';
+    if(activeScene === 'default') return;
+
+    var winW = window.innerWidth || 1200;
+    var winH = window.innerHeight || 800;
+    var aspect = (winW + 72) / Math.max(1, winH + 72);
+    var cr = window.__sceneCloudRange;
+    var rb = window.__rainGroundBounds;
+
+    var curVbY = 0;
+    var curVbH = 560;
+
+    if(aspect < 1.12){
+      var vbW = Math.round(Math.max(540, Math.min(1120, 540 + (aspect - 0.48) * 760)));
+      var vbX = Math.round(800 - vbW / 2);
+      var vbH = Math.round(vbW / Math.max(0.32, aspect));
+      var vbY = 560 - vbH;
+      curVbY = vbY;
+      curVbH = vbH;
+      var siteVb = vbX + ' ' + vbY + ' ' + vbW + ' ' + vbH;
+      var skyShiftY = vbY < -20 ? Math.round(vbY + 26) : 0;
+
+      if(activeScene === 'village'){
+        if(siteVilSvg) siteVilSvg.setAttribute('viewBox', siteVb);
+        if(siteVilCloudsAnchor){
+          if(skyShiftY) siteVilCloudsAnchor.setAttribute('transform', 'translate(0, ' + skyShiftY + ')');
+          else siteVilCloudsAnchor.removeAttribute('transform');
+        }
+        cr.vilMin = vbX - 240;
+        cr.vilMax = vbX + vbW + 140;
+      } else if(activeScene === 'kite'){
+        if(siteKiteSvg) siteKiteSvg.setAttribute('viewBox', siteVb);
+        if(siteKiteSkyAnchor){
+          if(skyShiftY) siteKiteSkyAnchor.setAttribute('transform', 'translate(0, ' + skyShiftY + ')');
+          else siteKiteSkyAnchor.removeAttribute('transform');
+        }
+        if(siteKiteSunGroup){
+          var sunTargetX = vbX + vbW - Math.min(115, vbW * 0.17);
+          var sunDx = Math.min(0, Math.round(sunTargetX - 1140));
+          if(sunDx) siteKiteSunGroup.setAttribute('transform', 'translate(' + sunDx + ', 0)');
+          else siteKiteSunGroup.removeAttribute('transform');
+        }
+        cr.kiteMin = vbX - 220;
+        cr.kiteMax = vbX + vbW + 140;
+      } else if(activeScene === 'river'){
+        if(siteRiverSvg) siteRiverSvg.setAttribute('viewBox', siteVb);
+        if(siteRiverSkyAnchor){
+          if(skyShiftY) siteRiverSkyAnchor.setAttribute('transform', 'translate(0, ' + skyShiftY + ')');
+          else siteRiverSkyAnchor.removeAttribute('transform');
+        }
+        if(siteRiverOrbGroup){
+          var orbTargetX = vbX + vbW - Math.min(115, vbW * 0.17);
+          var orbDx = Math.min(0, Math.round(orbTargetX - 1150));
+          if(orbDx) siteRiverOrbGroup.setAttribute('transform', 'translate(' + orbDx + ', 0)');
+          else siteRiverOrbGroup.removeAttribute('transform');
+        }
+        cr.riverMin = vbX - 220;
+        cr.riverMax = vbX + vbW + 140;
+      }
+    } else {
+      if(activeScene === 'village'){
+        if(siteVilSvg) siteVilSvg.setAttribute('viewBox', '0 0 1600 560');
+        if(siteVilCloudsAnchor) siteVilCloudsAnchor.removeAttribute('transform');
+        cr.vilMin = -380;
+        cr.vilMax = 1760;
+      } else if(activeScene === 'kite'){
+        if(siteKiteSvg) siteKiteSvg.setAttribute('viewBox', '0 0 1600 560');
+        if(siteKiteSkyAnchor) siteKiteSkyAnchor.removeAttribute('transform');
+        if(siteKiteSunGroup) siteKiteSunGroup.removeAttribute('transform');
+        cr.kiteMin = -360;
+        cr.kiteMax = 1760;
+      } else if(activeScene === 'river'){
+        if(siteRiverSvg) siteRiverSvg.setAttribute('viewBox', '0 0 1600 560');
+        if(siteRiverSkyAnchor) siteRiverSkyAnchor.removeAttribute('transform');
+        if(siteRiverOrbGroup) siteRiverOrbGroup.removeAttribute('transform');
+        cr.riverMin = -360;
+        cr.riverMax = 1760;
+      }
+    }
+
+    // Use resting nav height (immune to navIn's translateY entrance animation)
+    var navH = navBarEl ? navBarEl.offsetHeight : 0;
+    var navHeightFromBottom = navH > 0 ? Math.max(76, Math.min(130, navH + (winW <= 760 ? 16 : 20))) : 88;
+    var clearFromSvgBottomPx = navHeightFromBottom + 36 + 16;
+    var scaleY = (winH + 72) / curVbH;
+    var worldLiftY = Math.min(-32, Math.round((560 - 528) - (clearFromSvgBottomPx / Math.max(0.42, scaleY))));
+    if(activeScene === 'village' && siteVilWorldLift){
+      siteVilWorldLift.setAttribute('transform', 'translate(0, ' + worldLiftY + ')');
+    } else if(activeScene === 'kite' && siteKiteWorldLift){
+      siteKiteWorldLift.setAttribute('transform', 'translate(0, ' + worldLiftY + ')');
+    } else if(activeScene === 'river' && siteRiverWorldLift){
+      siteRiverWorldLift.setAttribute('transform', 'translate(0, ' + worldLiftY + ')');
+    }
+    var svgTopFrac = (502 + worldLiftY - curVbY) / curVbH;
+    var svgBotFrac = (552 + worldLiftY - curVbY) / curVbH;
+    var canvasH = Math.max(1, winH + 48);
+    rb.siteTop = Math.max(0.62, Math.min(0.92, (svgTopFrac * (winH + 72) - 12) / canvasH));
+    rb.siteBottom = Math.max(0.70, Math.min(0.96, (svgBotFrac * (winH + 72) - 12) / canvasH));
+  }
+
+  window.__syncSiteSceneFraming = syncSiteSceneFraming;
+  syncSiteSceneFraming();
+
+  var sy = window.scrollY || 0;
+  if(sy > 0){
+    var sc = root.getAttribute('data-bg-scene');
+    if(sc === 'village'){
+      var vc = document.getElementById('vil-layer-clouds');
+      var vf = document.getElementById('vil-layer-far');
+      var vm = document.getElementById('vil-layer-mid');
+      var vr = document.getElementById('vil-layer-fore');
+      if(vc) vc.style.transform = 'translate3d(0,' + (-sy * 0.04) + 'px,0)';
+      if(vf) vf.style.transform = 'translate3d(0,' + (sy * 0.05) + 'px,0)';
+      if(vm) vm.style.transform = 'translate3d(0,' + (sy * 0.09) + 'px,0)';
+      if(vr) vr.style.transform = 'translate3d(0,' + (sy * 0.13) + 'px,0)';
+    } else if(sc === 'kite'){
+      var kc = document.getElementById('kite-layer-clouds');
+      var kf = document.getElementById('kite-layer-far');
+      var km = document.getElementById('kite-layer-mid');
+      var kr = document.getElementById('kite-layer-fore');
+      if(kc) kc.style.transform = 'translate3d(0,' + (-sy * 0.04) + 'px,0)';
+      if(kf) kf.style.transform = 'translate3d(0,' + (sy * 0.05) + 'px,0)';
+      if(km) km.style.transform = 'translate3d(0,' + (sy * 0.09) + 'px,0)';
+      if(kr) kr.style.transform = 'translate3d(0,' + (sy * 0.13) + 'px,0)';
+    } else if(sc === 'river'){
+      var rm = document.getElementById('river-layer-mist');
+      var rf = document.getElementById('river-layer-far');
+      var rmd = document.getElementById('river-layer-mid');
+      var rfr = document.getElementById('river-layer-fore');
+      if(rm) rm.style.transform = 'translate3d(0,' + (-sy * 0.03) + 'px,0)';
+      if(rf) rf.style.transform = 'translate3d(0,' + (sy * 0.04) + 'px,0)';
+      if(rmd) rmd.style.transform = 'translate3d(0,' + (sy * 0.08) + 'px,0)';
+      if(rfr) rfr.style.transform = 'translate3d(0,' + (sy * 0.12) + 'px,0)';
+    }
+  }
+  root.setAttribute('data-scene-framed', 'true');
+})();
+</script>
 
 <!-- HERO -->
 <section id="hero" class="scroll-fx" data-depth="0.04">
@@ -7485,8 +7628,8 @@ footer span{color:var(--gold)}
       <div class="hero-pfp-wrap">
         <div class="hero-pfp-blur"></div>
         <div class="hero-pfp-frame">
-          <img class="hero-pfp hero-pfp-layer-a" src="Assets/Profile%20Picture%201.jpg" alt="Hari Prabhu" onerror="if(this.src.indexOf('raw.githubusercontent.com')===-1)this.src='https://raw.githubusercontent.com/hari161008/About/main/Assets/Profile%20Picture%201.jpg'"/>
-          <img class="hero-pfp hero-pfp-layer-b" src="Assets/Profile%20Picture%201.jpg" alt="Hari Prabhu" onerror="if(this.src.indexOf('raw.githubusercontent.com')===-1)this.src='https://raw.githubusercontent.com/hari161008/About/main/Assets/Profile%20Picture%201.jpg'"/>
+          <img class="hero-pfp hero-pfp-layer-a" src="Assets/Profile%20Picture%201.jpg" alt="Hari Prabhu" decoding="async" onerror="if(this.src.indexOf('raw.githubusercontent.com')===-1)this.src='https://raw.githubusercontent.com/hari161008/About/main/Assets/Profile%20Picture%201.jpg'"/>
+          <img class="hero-pfp hero-pfp-layer-b" src="Assets/Profile%20Picture%201.jpg" alt="Hari Prabhu" decoding="async" onerror="if(this.src.indexOf('raw.githubusercontent.com')===-1)this.src='https://raw.githubusercontent.com/hari161008/About/main/Assets/Profile%20Picture%201.jpg'"/>
         </div>
       </div>
     </div>
@@ -7525,7 +7668,7 @@ footer span{color:var(--gold)}
     <a class="app-showcase-card rv-left d1 scroll-fx" href="https://hariprabhu.com/Ever-Dialer" target="_blank" rel="noopener noreferrer">
       <div class="app-sc-header">
         <div class="app-sc-title-group">
-          <img class="app-sc-icon" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Assets/Banner%20and%20Icon/Ever%20Dialer%20icon.png" alt="Ever Dialer SMS"/>
+          <img class="app-sc-icon" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Assets/Banner%20and%20Icon/Ever%20Dialer%20icon.png" alt="Ever Dialer SMS" loading="lazy" decoding="async"/>
           <div>
             <div class="app-sc-name">Ever Dialer SMS</div>
             <div class="app-sc-subtitle">Open-Source Google Dialer &amp; SMS Replacement</div>
@@ -7552,7 +7695,7 @@ footer span{color:var(--gold)}
     <a class="app-showcase-card rv-right d2 scroll-fx" href="https://hariprabhu.com/Ever-Dialer-PC" target="_blank" rel="noopener noreferrer">
       <div class="app-sc-header">
         <div class="app-sc-title-group">
-          <img class="app-sc-icon" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer%20PC/Assets/Ever%20Dialer%20PC%20icon.png" alt="Ever Dialer PC"/>
+          <img class="app-sc-icon" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer%20PC/Assets/Ever%20Dialer%20PC%20icon.png" alt="Ever Dialer PC" loading="lazy" decoding="async"/>
           <div>
             <div class="app-sc-name">Ever Dialer PC</div>
             <div class="app-sc-subtitle">Native Desktop Companion for Windows &amp; Linux</div>
@@ -7581,7 +7724,7 @@ footer span{color:var(--gold)}
     <a class="app-showcase-card rv-left d3 scroll-fx" href="https://hariprabhu.com/Ever-Haptics" target="_blank" rel="noopener noreferrer">
       <div class="app-sc-header">
         <div class="app-sc-title-group">
-          <img class="app-sc-icon" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Haptics/Assets/Ever%20Haptics%20Icon.png" alt="Ever Haptics"/>
+          <img class="app-sc-icon" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Haptics/Assets/Ever%20Haptics%20Icon.png" alt="Ever Haptics" loading="lazy" decoding="async"/>
           <div>
             <div class="app-sc-name">Ever Haptics</div>
             <div class="app-sc-subtitle">System-Wide Haptic Vibration Engine</div>
@@ -7608,7 +7751,7 @@ footer span{color:var(--gold)}
     <a class="app-showcase-card rv-right d4 scroll-fx" href="https://hariprabhu.com/Ever-Call-Recorder" target="_blank" rel="noopener noreferrer">
       <div class="app-sc-header">
         <div class="app-sc-title-group">
-          <img class="app-sc-icon" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Call%20Recorder/Assets/Ever%20Call%20Recorder%20icon.png" alt="Ever Call Recorder"/>
+          <img class="app-sc-icon" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Call%20Recorder/Assets/Ever%20Call%20Recorder%20icon.png" alt="Ever Call Recorder" loading="lazy" decoding="async"/>
           <div>
             <div class="app-sc-name">Ever Call Recorder</div>
             <div class="app-sc-subtitle">Non-Root Dual-Sided Call Recorder</div>
@@ -8371,7 +8514,7 @@ footer span{color:var(--gold)}
         <div class="about-river-scrim"></div>
       </div>
       <div class="about-left">
-        <img class="about-avatar" src="Assets/Profile%20Picture%201.jpg" alt="Hari Prabhu" onerror="if(this.src.indexOf('raw.githubusercontent.com')===-1)this.src='https://raw.githubusercontent.com/hari161008/About/main/Assets/Profile%20Picture%201.jpg'"/>
+        <img class="about-avatar" src="Assets/Profile%20Picture%201.jpg" alt="Hari Prabhu" loading="lazy" decoding="async" onerror="if(this.src.indexOf('raw.githubusercontent.com')===-1)this.src='https://raw.githubusercontent.com/hari161008/About/main/Assets/Profile%20Picture%201.jpg'"/>
         <div class="about-details">
           <div class="about-meta">
             <div class="about-name">Hari Prabhu</div>
@@ -8432,7 +8575,7 @@ footer span{color:var(--gold)}
       <!-- Ever Dialer SMS -->
       <a href="https://hariprabhu.com/Ever-Dialer" target="_blank" class="proj rv-left d1" data-app="dialer">
         <div class="banner-wrap">
-          <img class="proj-banner" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Assets/Banner%20and%20Icon/Ever%20Dialer%20Banner.png" alt="Ever Dialer SMS Banner"/>
+          <img class="proj-banner" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Assets/Banner%20and%20Icon/Ever%20Dialer%20Banner.png" alt="Ever Dialer SMS Banner" loading="lazy" decoding="async"/>
           <div class="banner-fade"></div>
         </div>
         <div class="proj-body">
@@ -8446,7 +8589,7 @@ footer span{color:var(--gold)}
       <!-- Ever Dialer PC -->
       <a href="https://hariprabhu.com/Ever-Dialer-PC" target="_blank" class="proj rv-right d2" data-app="dialer-pc">
         <div class="banner-wrap">
-          <img class="proj-banner" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer%20PC/Assets/Ever%20Dialer%20PC%20Banner.png" alt="Ever Dialer PC Banner"/>
+          <img class="proj-banner" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer%20PC/Assets/Ever%20Dialer%20PC%20Banner.png" alt="Ever Dialer PC Banner" loading="lazy" decoding="async"/>
           <div class="banner-fade"></div>
         </div>
         <div class="proj-body">
@@ -8460,7 +8603,7 @@ footer span{color:var(--gold)}
       <!-- Ever Call Recorder -->
       <a href="https://hariprabhu.com/Ever-Call-Recorder" target="_blank" class="proj rv-left d3" data-app="recorder">
         <div class="banner-wrap">
-          <img class="proj-banner" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Call%20Recorder/Assets/Ever%20Call%20Recorder%20Banner.png" alt="Banner"/>
+          <img class="proj-banner" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Call%20Recorder/Assets/Ever%20Call%20Recorder%20Banner.png" alt="Banner" loading="lazy" decoding="async"/>
           <div class="banner-fade"></div>
         </div>
         <div class="proj-body">
@@ -8474,7 +8617,7 @@ footer span{color:var(--gold)}
       <!-- Ever Haptics -->
       <a href="https://hariprabhu.com/Ever-Haptics" target="_blank" class="proj rv-right d4" data-app="haptics">
         <div class="banner-wrap">
-          <img class="proj-banner" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Haptics/Assets/Ever%20Haptics%20Banner.png" alt="Banner"/>
+          <img class="proj-banner" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Haptics/Assets/Ever%20Haptics%20Banner.png" alt="Banner" loading="lazy" decoding="async"/>
           <div class="banner-fade"></div>
         </div>
         <div class="proj-body">
@@ -8488,7 +8631,7 @@ footer span{color:var(--gold)}
       <!-- Ever Wall -->
       <a href="https://hariprabhu.com/Ever-Wall/" target="_blank" class="proj rv-left d5" data-app="wall">
         <div class="banner-wrap">
-          <img class="proj-banner" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Wall/Assets/Ever%20Wall%20Banner.png" alt="Banner"/>
+          <img class="proj-banner" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Wall/Assets/Ever%20Wall%20Banner.png" alt="Banner" loading="lazy" decoding="async"/>
           <div class="banner-fade"></div>
         </div>
         <div class="proj-body">
@@ -8502,7 +8645,7 @@ footer span{color:var(--gold)}
       <!-- Everlasting Android Tweak -->
       <a href="https://hariprabhu.com/Everlasting-Android-Tweak" target="_blank" class="proj rv-right d6" data-app="eat">
         <div class="banner-wrap">
-          <img class="proj-banner" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Everlasting%20Android%20Tweak/Assets/Everlasting%20Android%20Tweak%20Banner.png" alt="Banner"/>
+          <img class="proj-banner" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Everlasting%20Android%20Tweak/Assets/Everlasting%20Android%20Tweak%20Banner.png" alt="Banner" loading="lazy" decoding="async"/>
           <div class="banner-fade"></div>
         </div>
         <div class="proj-body">
@@ -9839,8 +9982,10 @@ document.querySelectorAll('.proj,.about-wrap,.skill-card,.contact-card,.donate-c
   const ghQrEl = document.getElementById("gh-qrcode");
   const bmcQrEl = document.getElementById("bmc-qrcode");
   if (ghQrEl || bmcQrEl) {
+    let qrRendered = false;
     function initDonateQrs() {
       if (typeof QRCode !== 'undefined') {
+        qrRendered = true;
         const root = document.documentElement;
         const explicit = root.getAttribute('data-theme');
         const isDark = explicit === 'dark' || (!explicit && !window.matchMedia('(prefers-color-scheme: light)').matches);
@@ -9867,12 +10012,24 @@ document.querySelectorAll('.proj,.about-wrap,.skill-card,.contact-card,.donate-c
           });
         }
       } else {
-        setTimeout(initDonateQrs, 80);
+        setTimeout(initDonateQrs, 120);
       }
     }
-    initDonateQrs();
+    const donateSec = document.getElementById('donate') || ghQrEl || bmcQrEl;
+    if ('IntersectionObserver' in window && donateSec) {
+      const qrIo = new IntersectionObserver((entries) => {
+        if (entries.some(e => e.isIntersecting)) {
+          qrIo.disconnect();
+          initDonateQrs();
+        }
+      }, { rootMargin: '500px 0px' });
+      qrIo.observe(donateSec);
+    } else {
+      window.addEventListener('load', () => setTimeout(initDonateQrs, 1500), { once: true });
+    }
 
     const themeObserver = new MutationObserver(mutations => {
+      if (!qrRendered) return;
       mutations.forEach(m => {
         if (m.attributeName === 'data-theme') {
           initDonateQrs();
@@ -9884,7 +10041,7 @@ document.querySelectorAll('.proj,.about-wrap,.skill-card,.contact-card,.donate-c
     const sysLightMq = window.matchMedia('(prefers-color-scheme: light)');
     if (sysLightMq.addEventListener) {
       sysLightMq.addEventListener('change', () => {
-        if (!document.documentElement.getAttribute('data-theme')) {
+        if (qrRendered && !document.documentElement.getAttribute('data-theme')) {
           initDonateQrs();
         }
       });
@@ -10095,18 +10252,6 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
   window.__sceneCloudRange = window.__sceneCloudRange || { vilMin: -380, vilMax: 1760, kiteMin: -360, kiteMax: 1760, riverMin: -360, riverMax: 1760 };
   window.__rainGroundBounds = window.__rainGroundBounds || { siteTop: 0.90, siteBottom: 0.975, aboutTop: 0.875, aboutBottom: 0.965 };
 
-  const siteVilSvg = document.querySelector('.site-village-svg');
-  const siteVilCloudsAnchor = document.getElementById('site-vil-clouds-anchor');
-  const siteVilWorldLift = document.getElementById('site-vil-world-lift');
-  const siteKiteSvg = document.querySelector('.site-kite-svg');
-  const siteKiteSkyAnchor = document.getElementById('site-kite-sky-anchor');
-  const siteKiteSunGroup = document.getElementById('site-kite-sun-group');
-  const siteKiteWorldLift = document.getElementById('site-kite-world-lift');
-  const siteRiverSvg = document.querySelector('.site-river-svg');
-  const siteRiverSkyAnchor = document.getElementById('site-river-sky-anchor');
-  const siteRiverOrbGroup = document.getElementById('site-river-orb-group');
-  const siteRiverWorldLift = document.getElementById('site-river-world-lift');
-  const navBarEl = document.querySelector('#nav-shell nav');
   const aboutWrapEl = document.querySelector('.about-wrap');
   const aboutVilSvg = document.querySelector('.about-village-svg');
   const aboutVilCloudsAnchor = document.getElementById('about-vil-clouds-anchor');
@@ -10116,126 +10261,59 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
   const aboutRiverSkyAnchor = document.getElementById('about-river-sky-anchor');
 
   function syncSceneFraming(){
-    const winW = window.innerWidth || 1200;
-    const winH = window.innerHeight || 800;
-    const aspect = (winW + 72) / Math.max(1, winH + 72);
-    const cr = window.__sceneCloudRange;
-    const rb = window.__rainGroundBounds;
-
-    let curVbY = 0;
-    let curVbH = 560;
-
-    if(aspect < 1.12){
-      const vbW = Math.round(Math.max(540, Math.min(1120, 540 + (aspect - 0.48) * 760)));
-      const vbX = Math.round(800 - vbW / 2);
-      const vbH = Math.round(vbW / Math.max(0.32, aspect));
-      const vbY = 560 - vbH;
-      curVbY = vbY;
-      curVbH = vbH;
-      const siteVb = vbX + ' ' + vbY + ' ' + vbW + ' ' + vbH;
-      if(siteVilSvg) siteVilSvg.setAttribute('viewBox', siteVb);
-      if(siteKiteSvg) siteKiteSvg.setAttribute('viewBox', siteVb);
-      if(siteRiverSvg) siteRiverSvg.setAttribute('viewBox', siteVb);
-
-      const skyShiftY = vbY < -20 ? Math.round(vbY + 26) : 0;
-      if(siteVilCloudsAnchor){
-        if(skyShiftY) siteVilCloudsAnchor.setAttribute('transform', 'translate(0, ' + skyShiftY + ')');
-        else siteVilCloudsAnchor.removeAttribute('transform');
-      }
-      if(siteKiteSkyAnchor){
-        if(skyShiftY) siteKiteSkyAnchor.setAttribute('transform', 'translate(0, ' + skyShiftY + ')');
-        else siteKiteSkyAnchor.removeAttribute('transform');
-      }
-      if(siteRiverSkyAnchor){
-        if(skyShiftY) siteRiverSkyAnchor.setAttribute('transform', 'translate(0, ' + skyShiftY + ')');
-        else siteRiverSkyAnchor.removeAttribute('transform');
-      }
-      if(siteKiteSunGroup){
-        const sunTargetX = vbX + vbW - Math.min(115, vbW * 0.17);
-        const sunDx = Math.min(0, Math.round(sunTargetX - 1140));
-        if(sunDx) siteKiteSunGroup.setAttribute('transform', 'translate(' + sunDx + ', 0)');
-        else siteKiteSunGroup.removeAttribute('transform');
-      }
-      if(siteRiverOrbGroup){
-        const orbTargetX = vbX + vbW - Math.min(115, vbW * 0.17);
-        const orbDx = Math.min(0, Math.round(orbTargetX - 1150));
-        if(orbDx) siteRiverOrbGroup.setAttribute('transform', 'translate(' + orbDx + ', 0)');
-        else siteRiverOrbGroup.removeAttribute('transform');
-      }
-      cr.vilMin = vbX - 240;
-      cr.vilMax = vbX + vbW + 140;
-      cr.kiteMin = vbX - 220;
-      cr.kiteMax = vbX + vbW + 140;
-      cr.riverMin = vbX - 220;
-      cr.riverMax = vbX + vbW + 140;
-    } else {
-      if(siteVilSvg) siteVilSvg.setAttribute('viewBox', '0 0 1600 560');
-      if(siteKiteSvg) siteKiteSvg.setAttribute('viewBox', '0 0 1600 560');
-      if(siteRiverSvg) siteRiverSvg.setAttribute('viewBox', '0 0 1600 560');
-      if(siteVilCloudsAnchor) siteVilCloudsAnchor.removeAttribute('transform');
-      if(siteKiteSkyAnchor) siteKiteSkyAnchor.removeAttribute('transform');
-      if(siteKiteSunGroup) siteKiteSunGroup.removeAttribute('transform');
-      if(siteRiverSkyAnchor) siteRiverSkyAnchor.removeAttribute('transform');
-      if(siteRiverOrbGroup) siteRiverOrbGroup.removeAttribute('transform');
-      cr.vilMin = -380;
-      cr.vilMax = 1760;
-      cr.kiteMin = -360;
-      cr.kiteMax = 1760;
-      cr.riverMin = -360;
-      cr.riverMax = 1760;
+    if(typeof window.__syncSiteSceneFraming === 'function'){
+      window.__syncSiteSceneFraming();
     }
-
-    // Lift ground lane, meadow, houses, river bank & kite reel clearly above bottom pill #nav-shell
-    const navRect = navBarEl ? navBarEl.getBoundingClientRect() : null;
-    const navHeightFromBottom = navRect && navRect.top > 0 ? Math.max(76, Math.min(130, winH - navRect.top)) : 88;
-    const clearFromSvgBottomPx = navHeightFromBottom + 36 + 16;
-    const scaleY = (winH + 72) / curVbH;
-    const worldLiftY = Math.min(-32, Math.round((560 - 528) - (clearFromSvgBottomPx / Math.max(0.42, scaleY))));
-    if(siteVilWorldLift) siteVilWorldLift.setAttribute('transform', 'translate(0, ' + worldLiftY + ')');
-    if(siteKiteWorldLift) siteKiteWorldLift.setAttribute('transform', 'translate(0, ' + worldLiftY + ')');
-    if(siteRiverWorldLift) siteRiverWorldLift.setAttribute('transform', 'translate(0, ' + worldLiftY + ')');
-    const svgTopFrac = (502 + worldLiftY - curVbY) / curVbH;
-    const svgBotFrac = (552 + worldLiftY - curVbY) / curVbH;
-    const canvasH = Math.max(1, winH + 48);
-    rb.siteTop = Math.max(0.62, Math.min(0.92, (svgTopFrac * (winH + 72) - 12) / canvasH));
-    rb.siteBottom = Math.max(0.70, Math.min(0.96, (svgBotFrac * (winH + 72) - 12) / canvasH));
+    const activeScene = root.getAttribute('data-bg-scene') || 'default';
+    if(activeScene === 'default') return;
+    const rb = window.__rainGroundBounds;
 
     if(aboutWrapEl && aboutWrapEl.clientWidth > 0 && aboutWrapEl.clientHeight > 0){
       const aAspect = aboutWrapEl.clientWidth / aboutWrapEl.clientHeight;
       if(aAspect < 1.25){
-        const aVilH = Math.round(540 / Math.max(0.35, aAspect));
-        const aVilY = 420 - aVilH;
-        if(aboutVilSvg) aboutVilSvg.setAttribute('viewBox', '285 ' + aVilY + ' 540 ' + aVilH);
-        const aVilSkyY = aVilY < -30 ? Math.round(aVilY * 0.52) : 0;
-        if(aboutVilCloudsAnchor){
-          if(aVilSkyY) aboutVilCloudsAnchor.setAttribute('transform', 'translate(0, ' + aVilSkyY + ')');
-          else aboutVilCloudsAnchor.removeAttribute('transform');
-        }
-        rb.aboutTop = Math.max(0.7, Math.min(0.955, (372 - aVilY) / aVilH));
-        rb.aboutBottom = Math.max(0.8, Math.min(0.99, (412 - aVilY) / aVilH));
-
-        const aKiteH = Math.round(445 / Math.max(0.35, aAspect));
-        const aKiteY = 420 - aKiteH;
-        if(aboutKiteSvg) aboutKiteSvg.setAttribute('viewBox', '390 ' + aKiteY + ' 445 ' + aKiteH);
-        if(aboutRiverSvg) aboutRiverSvg.setAttribute('viewBox', '370 ' + aKiteY + ' 460 ' + aKiteH);
-        const aKiteSkyY = aKiteY < -30 ? Math.round(aKiteY * 0.54) : 0;
-        if(aboutKiteSkyAnchor){
-          if(aKiteSkyY) aboutKiteSkyAnchor.setAttribute('transform', 'translate(0, ' + aKiteSkyY + ')');
-          else aboutKiteSkyAnchor.removeAttribute('transform');
-        }
-        if(aboutRiverSkyAnchor){
-          if(aKiteSkyY) aboutRiverSkyAnchor.setAttribute('transform', 'translate(0, ' + aKiteSkyY + ')');
-          else aboutRiverSkyAnchor.removeAttribute('transform');
+        if(activeScene === 'village'){
+          const aVilH = Math.round(540 / Math.max(0.35, aAspect));
+          const aVilY = 420 - aVilH;
+          if(aboutVilSvg) aboutVilSvg.setAttribute('viewBox', '285 ' + aVilY + ' 540 ' + aVilH);
+          const aVilSkyY = aVilY < -30 ? Math.round(aVilY * 0.52) : 0;
+          if(aboutVilCloudsAnchor){
+            if(aVilSkyY) aboutVilCloudsAnchor.setAttribute('transform', 'translate(0, ' + aVilSkyY + ')');
+            else aboutVilCloudsAnchor.removeAttribute('transform');
+          }
+          rb.aboutTop = Math.max(0.7, Math.min(0.955, (372 - aVilY) / aVilH));
+          rb.aboutBottom = Math.max(0.8, Math.min(0.99, (412 - aVilY) / aVilH));
+        } else if(activeScene === 'kite'){
+          const aKiteH = Math.round(445 / Math.max(0.35, aAspect));
+          const aKiteY = 420 - aKiteH;
+          if(aboutKiteSvg) aboutKiteSvg.setAttribute('viewBox', '390 ' + aKiteY + ' 445 ' + aKiteH);
+          const aKiteSkyY = aKiteY < -30 ? Math.round(aKiteY * 0.54) : 0;
+          if(aboutKiteSkyAnchor){
+            if(aKiteSkyY) aboutKiteSkyAnchor.setAttribute('transform', 'translate(0, ' + aKiteSkyY + ')');
+            else aboutKiteSkyAnchor.removeAttribute('transform');
+          }
+        } else if(activeScene === 'river'){
+          const aKiteH = Math.round(445 / Math.max(0.35, aAspect));
+          const aKiteY = 420 - aKiteH;
+          if(aboutRiverSvg) aboutRiverSvg.setAttribute('viewBox', '370 ' + aKiteY + ' 460 ' + aKiteH);
+          const aKiteSkyY = aKiteY < -30 ? Math.round(aKiteY * 0.54) : 0;
+          if(aboutRiverSkyAnchor){
+            if(aKiteSkyY) aboutRiverSkyAnchor.setAttribute('transform', 'translate(0, ' + aKiteSkyY + ')');
+            else aboutRiverSkyAnchor.removeAttribute('transform');
+          }
         }
       } else {
-        if(aboutVilSvg) aboutVilSvg.setAttribute('viewBox', '0 0 900 420');
-        if(aboutKiteSvg) aboutKiteSvg.setAttribute('viewBox', '0 0 900 420');
-        if(aboutRiverSvg) aboutRiverSvg.setAttribute('viewBox', '0 0 900 420');
-        if(aboutVilCloudsAnchor) aboutVilCloudsAnchor.removeAttribute('transform');
-        if(aboutKiteSkyAnchor) aboutKiteSkyAnchor.removeAttribute('transform');
-        if(aboutRiverSkyAnchor) aboutRiverSkyAnchor.removeAttribute('transform');
-        rb.aboutTop = 0.875;
-        rb.aboutBottom = 0.965;
+        if(activeScene === 'village'){
+          if(aboutVilSvg) aboutVilSvg.setAttribute('viewBox', '0 0 900 420');
+          if(aboutVilCloudsAnchor) aboutVilCloudsAnchor.removeAttribute('transform');
+          rb.aboutTop = 0.875;
+          rb.aboutBottom = 0.965;
+        } else if(activeScene === 'kite'){
+          if(aboutKiteSvg) aboutKiteSvg.setAttribute('viewBox', '0 0 900 420');
+          if(aboutKiteSkyAnchor) aboutKiteSkyAnchor.removeAttribute('transform');
+        } else if(activeScene === 'river'){
+          if(aboutRiverSvg) aboutRiverSvg.setAttribute('viewBox', '0 0 900 420');
+          if(aboutRiverSkyAnchor) aboutRiverSkyAnchor.removeAttribute('transform');
+        }
       }
     }
   }
@@ -10258,17 +10336,7 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
     if(typeof window.__syncSiteRain === 'function') window.__syncSiteRain();
   }
 
-  let autoMorphTimer = null;
-  let prewarmTimer = null;
-  let clearMorphTimer = null;
-
   btn.addEventListener('click', function(){
-    if(prewarmTimer){ clearTimeout(prewarmTimer); prewarmTimer = null; }
-    if(autoMorphTimer){ clearTimeout(autoMorphTimer); autoMorphTimer = null; }
-    if(clearMorphTimer){ clearTimeout(clearMorphTimer); clearMorphTimer = null; }
-    root.removeAttribute('data-scene-prewarm');
-    root.removeAttribute('data-scene-morph');
-    root.removeAttribute('data-scene-outgoing');
     const current = root.getAttribute('data-bg-scene') || 'default';
     const next = SCENES[(SCENES.indexOf(current) + 1) % SCENES.length];
     saveScene(next);
@@ -10289,40 +10357,7 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
   const initialScene = (window.__initialBgScene && FEATURED_SCENES.includes(window.__initialBgScene))
     ? window.__initialBgScene
     : FEATURED_SCENES[Math.floor(Math.random() * FEATURED_SCENES.length)];
-  if(window.__prevBgScene && window.__prevBgScene !== initialScene && FEATURED_SCENES.includes(window.__prevBgScene)){
-    applyScene(window.__prevBgScene);
-    const scheduleSmoothMorph = function(){
-      if(prewarmTimer) clearTimeout(prewarmTimer);
-      if(autoMorphTimer) clearTimeout(autoMorphTimer);
-      prewarmTimer = setTimeout(function(){
-        prewarmTimer = null;
-        root.setAttribute('data-scene-prewarm', initialScene);
-      }, 1950);
-      autoMorphTimer = setTimeout(function(){
-        autoMorphTimer = null;
-        root.setAttribute('data-scene-outgoing', window.__prevBgScene);
-        root.setAttribute('data-scene-morph', 'true');
-        root.removeAttribute('data-scene-prewarm');
-        requestAnimationFrame(function(){
-          applyScene(initialScene);
-        });
-        clearMorphTimer = setTimeout(function(){
-          root.removeAttribute('data-scene-morph');
-          root.removeAttribute('data-scene-outgoing');
-          if(typeof window.__syncSiteRain === 'function') window.__syncSiteRain();
-          clearMorphTimer = null;
-        }, 1250);
-      }, 2400);
-    };
-    if(document.readyState === 'complete'){
-      scheduleSmoothMorph();
-    } else {
-      window.addEventListener('load', scheduleSmoothMorph, { once: true });
-    }
-  } else {
-    applyScene(initialScene);
-  }
-  if(typeof requestAnimationFrame === 'function') requestAnimationFrame(syncSceneFraming);
+  applyScene(initialScene);
 })();
 
 // ── UNIFIED MASTER 60/120FPS GPU RENDER ENGINE (OPTIMIZED PARALLAX & SCROLL FX) ──
@@ -10416,9 +10451,9 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
     gustTimer: 1.8
   };
   const kitePlane = {
-    x: 420,
-    y: 138,
-    angle: -0.18,
+    x: 360,
+    y: 146,
+    angle: -8 * Math.PI / 180,
     angVel: 0,
     speed: 122,
     turbVx: 0,
@@ -11218,13 +11253,18 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
 
   let activeLayer = 'a';
 
-  function preloadImages(urls){
-    urls.forEach(url => {
-      const img = new Image();
-      img.src = url;
-    });
+  const preloadedSet = new Set();
+  function preloadUrl(url){
+    if(!url || preloadedSet.has(url)) return;
+    preloadedSet.add(url);
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = url;
   }
-  preloadImages(pfpList);
+  function preloadNextSlide(){
+    if(pfpList.length <= 1) return;
+    preloadUrl(pfpList[(currentIndex + 1) % pfpList.length]);
+  }
 
   // Probe single image existence using Image object
   function checkImage(url){
@@ -11334,9 +11374,13 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
   }
 
   let isDiscovering = false;
+  let initialDiscoveryDone = false;
+  let lastDiscoveryAt = 0;
   async function discoverPfps(){
-    if(isDiscovering) return;
+    const now = Date.now();
+    if(isDiscovering || (initialDiscoveryDone && now - lastDiscoveryAt < 20000)) return;
     isDiscovering = true;
+    lastDiscoveryAt = now;
 
     try {
       const foundMap = new Map();
@@ -11358,40 +11402,40 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
       (dirItems || []).forEach(addFound);
       (ghItems || []).forEach(addFound);
 
-      // 2. Probe local Assets folder for zero-config newly added pictures
-      // Check 0 first
-      const zeroItem = await probeNumber(0);
-      if(zeroItem) addFound(zeroItem);
+      // 2. Only fall back to sequential probing if neither directory nor GitHub API returned results
+      if(foundMap.size === 0){
+        const zeroItem = await probeNumber(0);
+        if(zeroItem) addFound(zeroItem);
 
-      // Probe batches of numbers 1..50
-      const BATCH_SIZE = 5;
-      const MAX_NUMBER = 50;
-      let consecutiveEmpty = 0;
-      let startNum = 1;
+        const BATCH_SIZE = 5;
+        const MAX_NUMBER = 50;
+        let consecutiveEmpty = 0;
+        let startNum = 1;
 
-      while(startNum <= MAX_NUMBER){
-        const batchNums = [];
-        for(let n = startNum; n < startNum + BATCH_SIZE && n <= MAX_NUMBER; n++){
-          batchNums.push(n);
-        }
-        const batchResults = await Promise.all(batchNums.map(probeNumber));
-        let foundAny = false;
-        for(const r of batchResults){
-          if(r){
-            foundAny = true;
-            addFound(r);
+        while(startNum <= MAX_NUMBER){
+          const batchNums = [];
+          for(let n = startNum; n < startNum + BATCH_SIZE && n <= MAX_NUMBER; n++){
+            batchNums.push(n);
           }
-        }
-
-        if(foundAny){
-          consecutiveEmpty = 0;
-        } else {
-          consecutiveEmpty++;
-          if(foundMap.size > 0 && consecutiveEmpty >= 2){
-            break;
+          const batchResults = await Promise.all(batchNums.map(probeNumber));
+          let foundAny = false;
+          for(const r of batchResults){
+            if(r){
+              foundAny = true;
+              addFound(r);
+            }
           }
+
+          if(foundAny){
+            consecutiveEmpty = 0;
+          } else {
+            consecutiveEmpty++;
+            if(foundMap.size > 0 && consecutiveEmpty >= 2){
+              break;
+            }
+          }
+          startNum += BATCH_SIZE;
         }
-        startNum += BATCH_SIZE;
       }
 
       // Sort found items numerically
@@ -11402,7 +11446,6 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
         try {
           localStorage.setItem(CACHE_KEY, JSON.stringify(newUrls));
         } catch(_){}
-        preloadImages(newUrls);
 
         // If the first image was updated (e.g., Profile Picture 1.png added to replace .jpg)
         if(layerA && activeLayer === 'a' && currentIndex === 0){
@@ -11415,11 +11458,12 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
     } catch(err){
       console.warn('PFP discovery error:', err);
     } finally {
+      initialDiscoveryDone = true;
       isDiscovering = false;
     }
   }
 
-  // Defer background PFP probing until after initial page settle & smooth theme transition
+  // Defer background PFP probing until after initial page settle
   const schedulePfpDiscovery = () => {
     if(window.location && window.location.protocol === 'file:') return;
     if('requestIdleCallback' in window){
@@ -11428,19 +11472,19 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
       discoverPfps();
     }
   };
-  setTimeout(schedulePfpDiscovery, 4200);
+  setTimeout(schedulePfpDiscovery, 4500);
 
-  // Re-discover when user returns to tab (e.g. after adding a new picture)
+  // Re-discover when user returns to tab (only after initial discovery settled)
   window.addEventListener('focus', () => {
-    if(window.location && window.location.protocol !== 'file:') discoverPfps();
+    if(initialDiscoveryDone && window.location && window.location.protocol !== 'file:') discoverPfps();
   });
   document.addEventListener('visibilitychange', () => {
-    if(!document.hidden && window.location && window.location.protocol !== 'file:') discoverPfps();
+    if(initialDiscoveryDone && !document.hidden && window.location && window.location.protocol !== 'file:') discoverPfps();
   });
 
   // Periodic poll every 30s when tab is visible to pick up hot additions
   setInterval(() => {
-    if(!document.hidden && window.location && window.location.protocol !== 'file:') discoverPfps();
+    if(initialDiscoveryDone && !document.hidden && window.location && window.location.protocol !== 'file:') discoverPfps();
   }, 30000);
 
   function nextSlide(){
@@ -11463,6 +11507,7 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
     if(blurBg){
       blurBg.style.backgroundImage = `url('${nextUrl}')`;
     }
+    preloadNextSlide();
   }
 
   function isMobileMode(){
@@ -11478,6 +11523,7 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
   function updateSlideshowState(){
     if(shouldPlay()){
       if(!timer){
+        preloadNextSlide();
         timer = setInterval(nextSlide, 2600);
       }
     } else {
@@ -11687,6 +11733,7 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
       }
 
       ctx.lineCap = 'round';
+      const bucketCoords = [[], [], [], []];
       for(let i = 0; i < drops.length; i++){
         const d = drops[i];
         const dx = windBias * d.len;
@@ -11698,14 +11745,8 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
         if(endY > d.y){
           const clipFrac = (endY - d.y) / dy;
           const endX = d.x + dx * clipFrac;
-          ctx.strokeStyle = d.depth > 0.78
-            ? `rgba(${rainHiRGB},${(d.alpha * 0.95).toFixed(3)})`
-            : `rgba(${rainRGB},${d.alpha.toFixed(3)})`;
-          ctx.lineWidth = d.width;
-          ctx.beginPath();
-          ctx.moveTo(d.x, d.y);
-          ctx.lineTo(endX, endY);
-          ctx.stroke();
+          const bi = d.depth > 0.78 ? 3 : (d.depth > 0.56 ? 2 : (d.depth > 0.28 ? 1 : 0));
+          bucketCoords[bi].push(d.x, d.y, endX, endY);
         }
 
         if(dt > 0){
@@ -11725,6 +11766,24 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
             d.hit = false;
           }
         }
+      }
+      const bucketStyles = [
+        [`rgba(${rainRGB},0.21)`, 0.95],
+        [`rgba(${rainRGB},0.32)`, 1.2],
+        [`rgba(${rainRGB},0.44)`, 1.48],
+        [`rgba(${rainHiRGB},0.48)`, 1.68]
+      ];
+      for(let b = 0; b < 4; b++){
+        const pts = bucketCoords[b];
+        if(!pts.length) continue;
+        ctx.strokeStyle = bucketStyles[b][0];
+        ctx.lineWidth = bucketStyles[b][1];
+        ctx.beginPath();
+        for(let p = 0; p < pts.length; p += 4){
+          ctx.moveTo(pts[p], pts[p + 1]);
+          ctx.lineTo(pts[p + 2], pts[p + 3]);
+        }
+        ctx.stroke();
       }
 
       // Draw V-crown impact plumes right at ground touch
@@ -11804,10 +11863,14 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
 
     function syncRunState(){
       if(reducedMotion){
-        if(shouldRun()) drawFrame(0);
+        if(shouldRun()){
+          if(width <= 1) resize();
+          drawFrame(0);
+        }
         return;
       }
       if(shouldRun()){
+        if(width <= 1) resize();
         if(!rafId){
           lastTime = 0;
           rafId = requestAnimationFrame(loop);
@@ -11869,10 +11932,7 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
       const rb = window.__rainGroundBounds;
       return rb ? { top: rb.aboutTop, bottom: rb.aboutBottom } : { top: 0.875, bottom: 0.965 };
     },
-    isEnabled: () => {
-      const r = document.documentElement;
-      return r.getAttribute('data-bg-scene') === 'village' || r.getAttribute('data-scene-outgoing') === 'village';
-    }
+    isEnabled: () => document.documentElement.getAttribute('data-bg-scene') === 'village'
   });
 
   // 2. Full-site Rainy Village scene rain (active when data-bg-scene="village")
@@ -11892,10 +11952,7 @@ document.querySelectorAll('.app-showcase-card').forEach(c=>{
       const rb = window.__rainGroundBounds;
       return rb ? { top: rb.siteTop, bottom: rb.siteBottom } : { top: 0.90, bottom: 0.975 };
     },
-    isEnabled: () => {
-      const r = document.documentElement;
-      return r.getAttribute('data-bg-scene') === 'village' || r.getAttribute('data-scene-outgoing') === 'village';
-    }
+    isEnabled: () => document.documentElement.getAttribute('data-bg-scene') === 'village'
   });
 
   window.__syncSiteRain = function(){
