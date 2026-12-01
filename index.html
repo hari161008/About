@@ -3559,13 +3559,15 @@ div[style*="Avenir Book"]{
   border-radius:50% !important;
   right:clamp(16px, 1.8vw, 24px) !important;
   bottom:clamp(16px, 1.8vw, 24px) !important;
+  background:var(--gold) !important;
+  background-color:var(--gold) !important;
   box-shadow:0 8px 24px rgba(0,0,0,.28), 0 0 16px var(--gold-glow) !important;
-  transition:transform .25s var(--spring),box-shadow .25s var(--ease),width .3s var(--ease),height .3s var(--ease),bottom .3s var(--ease),right .3s var(--ease) !important;
+  transition:transform .25s var(--spring),box-shadow .25s var(--ease),background-color .35s var(--ease),width .3s var(--ease),height .3s var(--ease),bottom .3s var(--ease),right .3s var(--ease) !important;
   z-index:9999 !important;
 }
 #bmc-wbtn:hover{
   transform:scale(1.08) !important;
-  box-shadow:0 12px 32px rgba(255,221,0,.5), 0 0 24px var(--gold-glow) !important;
+  box-shadow:0 12px 32px var(--gold-glow), 0 0 24px var(--gold-glow) !important;
 }
 #bmc-wbtn:active{
   transform:scale(.94) !important;
@@ -3578,6 +3580,16 @@ div[style*="Avenir Book"]{
   padding:0 !important;
   object-fit:contain !important;
   display:block !important;
+}
+:root[data-theme="light"] #bmc-wbtn img,
+:root[data-theme="light"] #bmc-wbtn svg{
+  filter:brightness(0) invert(1) !important;
+}
+@media(prefers-color-scheme:light){
+  :root:not([data-theme="dark"]) #bmc-wbtn img,
+  :root:not([data-theme="dark"]) #bmc-wbtn svg{
+    filter:brightness(0) invert(1) !important;
+  }
 }
 #bmc-iframe{
   position:fixed !important;
@@ -5728,7 +5740,7 @@ footer span{color:var(--gold)}
     border-radius:26px !important;
     right:16px !important;
     bottom:calc(18px + env(safe-area-inset-bottom, 18px)) !important;
-    box-shadow:0 6px 20px rgba(0,0,0,.3) !important;
+    box-shadow:0 6px 20px rgba(0,0,0,.3), 0 0 14px var(--gold-glow) !important;
   }
   #bmc-wbtn img{
     width:28px !important;
