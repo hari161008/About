@@ -230,6 +230,24 @@
     <symbol id="ico-phone" viewBox="0 0 24 24">
       <path fill="currentColor" d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/>
     </symbol>
+    <!-- Bolt (Core & Lang) -->
+    <symbol id="ico-bolt" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+    </symbol>
+    <!-- Palette Mono (UI & Design) -->
+    <symbol id="ico-palette-mono" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A4.6 4.6 0 0 0 22 10.8C22 5.9 17.5 2 12 2z"/>
+      <circle cx="7.5" cy="11.5" r="1.2" fill="currentColor"/>
+      <circle cx="10.5" cy="7.5" r="1.2" fill="currentColor"/>
+      <circle cx="15" cy="7.5" r="1.2" fill="currentColor"/>
+      <circle cx="17.5" cy="11.5" r="1.2" fill="currentColor"/>
+    </symbol>
+    <!-- Layers (Architecture) -->
+    <symbol id="ico-layers" viewBox="0 0 24 24">
+      <polygon points="12 2 2 7 12 12 22 7 12 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline points="2 12 12 17 22 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <polyline points="2 17 12 22 22 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
   </defs>
 </svg>
 
@@ -994,7 +1012,7 @@ nav a:hover,nav a.active{
 .proj-ico img{width:100%;height:100%;object-fit:cover;display:block}
 .proj-title{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.2;flex:1}
 .proj-desc{font-size:13.5px;color:var(--text2);line-height:1.72;flex:1}
-.proj-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto}
+.proj-foot{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:auto}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 .tag{
   font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;
@@ -1048,6 +1066,10 @@ nav a:hover,nav a.active{
   -webkit-tap-highlight-color:transparent;
   user-select:none;
   box-shadow:0 2px 8px var(--sh-5);
+}
+.sk-filter-btn svg.icon{
+  width:14px;
+  height:14px;
 }
 .sk-filter-btn:hover{
   color:var(--gold);
@@ -3907,6 +3929,10 @@ footer span{color:var(--gold)}
     padding:6px 12px;
     font-size:11px;
   }
+  .sk-filter-btn svg.icon{
+    width:12px;
+    height:12px;
+  }
   .skills-grid{
     grid-template-columns:repeat(2, 1fr);
     gap:10px;
@@ -4910,38 +4936,6 @@ footer span{color:var(--gold)}
     <p class="hero-bio">
       Crafting high-performance, open-source Android apps and system utilities that solve real everyday problems. Powered by modern Kotlin, reactive Jetpack Compose, and expressive Material You design — engineered for speed, fluid haptics, and delightful utility.
     </p>
-    <div class="chips">
-      <a href="#skills" class="chip" data-filter="core" title="Filter Android SDK">
-        <div class="chip-ico" style="background:rgba(61,220,132,.14)">
-          <svg class="icon"><use href="#ico-droid"/></svg>
-        </div>
-        Android SDK
-      </a>
-      <a href="#skills" class="chip" data-filter="core" title="Filter Kotlin">
-        <div class="chip-ico" style="background:rgba(127,82,255,.16)">
-          <svg class="icon"><use href="#ico-kotlin"/></svg>
-        </div>
-        Kotlin
-      </a>
-      <a href="#skills" class="chip" data-filter="ui" title="Filter Jetpack Compose">
-        <div class="chip-ico" style="background:rgba(66,133,244,.14)">
-          <svg class="icon"><use href="#ico-compose"/></svg>
-        </div>
-        Jetpack Compose
-      </a>
-      <a href="#skills" class="chip" data-filter="ui" title="Filter Material You">
-        <div class="chip-ico" style="background:rgba(204,180,59,.15)">
-          <svg class="icon"><use href="#ico-palette"/></svg>
-        </div>
-        Material You
-      </a>
-      <a href="#skills" class="chip" data-filter="sys" title="Filter Open Source">
-        <div class="chip-ico" style="background:rgba(255,107,53,.15)">
-          <svg class="icon"><use href="#ico-opensource"/></svg>
-        </div>
-        Open Source
-      </a>
-    </div>
     <div class="ctas">
       <a href="https://github.com/hari161008" target="_blank" class="btn btn-gold">
         <svg class="icon"><use href="#ico-github"/></svg>
@@ -4981,11 +4975,6 @@ footer span{color:var(--gold)}
           <span class="app-sc-num">#01 Flagship</span>
         </div>
       </div>
-      <div class="app-mini-chips">
-        <span class="app-mini-chip">Material Design 3</span>
-        <span class="app-mini-chip">In-Call Quick Notes</span>
-        <span class="app-mini-chip">Dynamic Colors</span>
-      </div>
       <div class="ss-scroll-strip" title="Drag or scroll to view screenshots">
         <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Screenshots/1.png" alt="Ever Dialer SMS Screenshot 1" loading="lazy"/>
         <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer/Screenshots/2.png" alt="Ever Dialer SMS Screenshot 2" loading="lazy"/>
@@ -5012,11 +5001,6 @@ footer span{color:var(--gold)}
         <div class="app-sc-badge-col">
           <span class="app-sc-num">#02 Flagship</span>
         </div>
-      </div>
-      <div class="app-mini-chips">
-        <span class="app-mini-chip">Windows &amp; Linux</span>
-        <span class="app-mini-chip">Bluetooth Sync</span>
-        <span class="app-mini-chip">A2DP Audio Sink</span>
       </div>
       <div class="ss-scroll-strip" title="Drag or scroll to view screenshots">
         <img class="app-ss-img landscape" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Dialer%20PC/Screenshots/1.jpg" alt="Ever Dialer PC Screenshot 1" loading="lazy"/>
@@ -5047,11 +5031,6 @@ footer span{color:var(--gold)}
           <span class="app-sc-num">#03 Flagship</span>
         </div>
       </div>
-      <div class="app-mini-chips">
-        <span class="app-mini-chip">Haptic Engine</span>
-        <span class="app-mini-chip">System Vibrations</span>
-        <span class="app-mini-chip">Custom Waveforms</span>
-      </div>
       <div class="ss-scroll-strip" title="Drag or scroll to view screenshots">
         <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Haptics/Screenshots/1.png" alt="Ever Haptics Screenshot 1" loading="lazy"/>
         <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Haptics/Screenshots/2.png" alt="Ever Haptics Screenshot 2" loading="lazy"/>
@@ -5079,11 +5058,6 @@ footer span{color:var(--gold)}
           <span class="app-sc-num">#04 Flagship</span>
         </div>
       </div>
-      <div class="app-mini-chips">
-        <span class="app-mini-chip">Shizuku API</span>
-        <span class="app-mini-chip">No-Root Capture</span>
-        <span class="app-mini-chip">Lossless Audio</span>
-      </div>
       <div class="ss-scroll-strip" title="Drag or scroll to view screenshots">
         <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Call%20Recorder/Screenshots/1.png" alt="Ever Call Recorder Screenshot 1" loading="lazy"/>
         <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Call%20Recorder/Screenshots/2.png" alt="Ever Call Recorder Screenshot 2" loading="lazy"/>
@@ -5097,38 +5071,6 @@ footer span{color:var(--gold)}
       </div>
     </a>
 
-    <!-- 5. Ever Wall -->
-    <a class="app-showcase-card rv-left d5 scroll-fx" href="https://hariprabhu.com/Ever-Wall/" target="_blank" rel="noopener noreferrer">
-      <div class="app-sc-header">
-        <div class="app-sc-title-group">
-          <img class="app-sc-icon" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Wall/Assets/Ever%20Wall%20App%20Icon.png" alt="Ever Wall"/>
-          <div>
-            <div class="app-sc-name">Ever Wall</div>
-            <div class="app-sc-subtitle">Depth Wallpaper &amp; Screen Customizer</div>
-          </div>
-        </div>
-        <div class="app-sc-badge-col">
-          <span class="app-sc-num">#05 Flagship</span>
-        </div>
-      </div>
-      <div class="app-mini-chips">
-        <span class="app-mini-chip">Depth Wallpaper</span>
-        <span class="app-mini-chip">Music Wallpapers</span>
-        <span class="app-mini-chip">Screen Customizer</span>
-      </div>
-      <div class="ss-scroll-strip" title="Drag or scroll to view screenshots">
-        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Wall/Screenshots/1.png" alt="Ever Wall Screenshot 1" loading="lazy"/>
-        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Wall/Screenshots/2.png" alt="Ever Wall Screenshot 2" loading="lazy"/>
-        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Wall/Screenshots/3.png" alt="Ever Wall Screenshot 3" loading="lazy"/>
-        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Wall/Screenshots/4.png" alt="Ever Wall Screenshot 4" loading="lazy"/>
-        <img class="app-ss-img" src="https://raw.githubusercontent.com/hari161008/Website-For-Everlasting-Android-Tweak/main/Ever%20Wall/Screenshots/5.png" alt="Ever Wall Screenshot 5" loading="lazy"/>
-      </div>
-      <div class="app-sc-footer">
-        <span class="app-sc-desc">Ever wall is a depth wallpaper app which gives you crazy features to customise your screen with a background/clock/subject or even add a music based wallpaper and make your home screen beautiful for FREE !</span>
-        <span class="app-sc-cta-btn">Explore App <svg class="icon"><use href="#ico-arrow-ne"/></svg></span>
-      </div>
-    </a>
-
   </div>
 </div>
 
@@ -5136,10 +5078,6 @@ footer span{color:var(--gold)}
 <section class="section scroll-fx" id="about" data-depth="0.02">
   <div class="wrap">
     <div class="section-head rv">
-      <div class="eyebrow">
-        <svg class="icon"><use href="#ico-person"/></svg>
-        About Me
-      </div>
       <h2 class="sec-title">The mind behind the apps</h2>
     </div>
     <div class="about-wrap rv-scale d2 scroll-fx">
@@ -5197,10 +5135,6 @@ footer span{color:var(--gold)}
 <section class="section scroll-fx" id="projects" style="padding-top:0" data-depth="0.03">
   <div class="wrap">
     <div class="section-head rv">
-      <div class="eyebrow">
-        <svg class="icon"><use href="#ico-apps"/></svg>
-        My Apps
-      </div>
       <h2 class="sec-title">Things I've built</h2>
       <p class="sec-sub">Each app is crafted with care, open source, and designed to feel truly native to Android.</p>
     </div>
@@ -5215,11 +5149,6 @@ footer span{color:var(--gold)}
         <div class="proj-body">
           <p class="proj-desc">The best open-source Google Dialer &amp; SMS replacement. Material You, dynamic colors, contact notes, and a quick-note popup right during your calls — aesthetic and functional.</p>
           <div class="proj-foot">
-            <div class="tags">
-              <span class="tag">Material You</span>
-              <span class="tag">Open Source</span>
-              <span class="tag">Kotlin</span>
-            </div>
             <div class="proj-arr"><svg class="icon"><use href="#ico-arrow-ne"/></svg></div>
           </div>
         </div>
@@ -5234,11 +5163,6 @@ footer span{color:var(--gold)}
         <div class="proj-body">
           <p class="proj-desc">Native desktop companion for Windows 10/11 &amp; Linux. Wireless Bluetooth sync for contacts, SMS messaging, call logs, live telemetry, and wireless A2DP audio sink streaming.</p>
           <div class="proj-foot">
-            <div class="tags">
-              <span class="tag">Flutter</span>
-              <span class="tag">Windows &amp; Linux</span>
-              <span class="tag">Bluetooth</span>
-            </div>
             <div class="proj-arr"><svg class="icon"><use href="#ico-arrow-ne"/></svg></div>
           </div>
         </div>
@@ -5253,11 +5177,6 @@ footer span{color:var(--gold)}
         <div class="proj-body">
           <p class="proj-desc">The best NON-ROOT open-source call recorder. Uses Shizuku to capture both sides of a call cleanly and saves them as audio files. No root. No compromise.</p>
           <div class="proj-foot">
-            <div class="tags">
-              <span class="tag">Shizuku</span>
-              <span class="tag">No Root</span>
-              <span class="tag">Open Source</span>
-            </div>
             <div class="proj-arr"><svg class="icon"><use href="#ico-arrow-ne"/></svg></div>
           </div>
         </div>
@@ -5272,11 +5191,6 @@ footer span{color:var(--gold)}
         <div class="proj-body">
           <p class="proj-desc">Adds haptic feedback across your entire phone — apps, scrolling, buttons, charger connect, notifications, alarms, music and more. Makes your phone feel genuinely premium.</p>
           <div class="proj-foot">
-            <div class="tags">
-              <span class="tag">Haptics</span>
-              <span class="tag">System UI</span>
-              <span class="tag">Android</span>
-            </div>
             <div class="proj-arr"><svg class="icon"><use href="#ico-arrow-ne"/></svg></div>
           </div>
         </div>
@@ -5291,11 +5205,6 @@ footer span{color:var(--gold)}
         <div class="proj-body">
           <p class="proj-desc">Ever wall is a depth wallpaper app which gives you crazy features to customise your screen with a background/clock/subject or even add a music based wallpaper and make your home screen beautiful for FREE !</p>
           <div class="proj-foot">
-            <div class="tags">
-              <span class="tag">Wallpapers</span>
-              <span class="tag">Depth Effect</span>
-              <span class="tag">Customization</span>
-            </div>
             <div class="proj-arr"><svg class="icon"><use href="#ico-arrow-ne"/></svg></div>
           </div>
         </div>
@@ -5310,11 +5219,6 @@ footer span{color:var(--gold)}
         <div class="proj-body">
           <p class="proj-desc">The true heart of Android — a powerful toolkit to unlock your device's full potential. Advanced gestures, system controls, customization, and smart utilities all in one.</p>
           <div class="proj-foot">
-            <div class="tags">
-              <span class="tag">Kotlin</span>
-              <span class="tag">Shizuku</span>
-              <span class="tag">Compose</span>
-            </div>
             <div class="proj-arr"><svg class="icon"><use href="#ico-arrow-ne"/></svg></div>
           </div>
         </div>
@@ -5328,10 +5232,6 @@ footer span{color:var(--gold)}
 <section class="section" id="skills" style="padding-top:0">
   <div class="wrap">
     <div class="section-head rv">
-      <div class="eyebrow">
-        <svg class="icon"><use href="#ico-wrench"/></svg>
-        Skills & Technologies
-      </div>
       <h2 class="sec-title">Tools of the trade</h2>
       <p class="sec-sub">The modern Android stack, frameworks, and architecture patterns I use to craft fast, responsive, and native experiences.</p>
     </div>
@@ -5339,10 +5239,10 @@ footer span{color:var(--gold)}
     <!-- Category Filters -->
     <div class="skills-filter rv d1">
       <button type="button" class="sk-filter-btn active" data-filter="all">All <span class="sk-count">12</span></button>
-      <button type="button" class="sk-filter-btn" data-filter="core">⚡ Core & Lang <span class="sk-count">3</span></button>
-      <button type="button" class="sk-filter-btn" data-filter="ui">🎨 UI & Design <span class="sk-count">4</span></button>
-      <button type="button" class="sk-filter-btn" data-filter="arch">🏗️ Architecture <span class="sk-count">4</span></button>
-      <button type="button" class="sk-filter-btn" data-filter="sys">🛠️ System & Tools <span class="sk-count">4</span></button>
+      <button type="button" class="sk-filter-btn" data-filter="core"><svg class="icon"><use href="#ico-bolt"/></svg> Core &amp; Lang <span class="sk-count">3</span></button>
+      <button type="button" class="sk-filter-btn" data-filter="ui"><svg class="icon"><use href="#ico-palette-mono"/></svg> UI &amp; Design <span class="sk-count">4</span></button>
+      <button type="button" class="sk-filter-btn" data-filter="arch"><svg class="icon"><use href="#ico-layers"/></svg> Architecture <span class="sk-count">4</span></button>
+      <button type="button" class="sk-filter-btn" data-filter="sys"><svg class="icon"><use href="#ico-wrench"/></svg> System &amp; Tools <span class="sk-count">4</span></button>
     </div>
 
     <div class="skills-grid">
@@ -5639,14 +5539,6 @@ footer span{color:var(--gold)}
 <section class="section" id="contact" style="padding-top:0">
   <div class="wrap">
     <div class="contact-card rv-scale">
-      <div class="connect-live-badge">
-        <span class="pulse-beacon"></span>
-        Available for Android & Web Collaborations
-      </div>
-      <div class="eyebrow" style="margin-bottom:22px">
-        <svg class="icon"><use href="#ico-send"/></svg>
-        Let's Connect
-      </div>
       <h2>Got an idea? Let's build.</h2>
       <p>Whether you want to collaborate, report a bug, or just say hello — I'm always up for a good conversation.</p>
       <div class="contact-methods">
