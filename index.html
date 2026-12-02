@@ -2314,29 +2314,25 @@ nav a:hover,nav a.active{
   pointer-events:none;
 }
 @media(max-width:760px),(orientation:portrait) and (max-width:1024px){
-  .about-dream-scrim{
-    background:linear-gradient(180deg,rgba(15,12,24,.78) 0%,rgba(23,20,38,.44) 56%,rgba(23,20,38,0) 76%);
+  :root{
+    --fuji-scrim:linear-gradient(180deg,rgba(15,12,24,.78) 0%,rgba(23,20,38,.44) 56%,rgba(23,20,38,0) 76%);
+    --vil-scrim:linear-gradient(180deg,rgba(19,14,32,.78) 0%,rgba(19,14,32,.46) 56%,rgba(19,14,32,0) 76%);
+    --kite-scrim:linear-gradient(180deg,rgba(11,26,38,.78) 0%,rgba(15,36,52,.44) 56%,rgba(15,36,52,0) 76%);
+    --river-scrim:linear-gradient(180deg,rgba(12,22,27,.78) 0%,rgba(18,32,39,.44) 56%,rgba(18,32,39,0) 76%);
   }
-  :root[data-theme="light"] .about-dream-scrim{
-    background:linear-gradient(180deg,rgba(253,247,249,.86) 0%,rgba(253,247,249,.48) 56%,rgba(253,247,249,0) 76%);
+  :root[data-theme="light"]{
+    --fuji-scrim:linear-gradient(180deg,rgba(253,247,249,.86) 0%,rgba(253,247,249,.48) 56%,rgba(253,247,249,0) 76%);
+    --vil-scrim:linear-gradient(180deg,rgba(246,243,252,.86) 0%,rgba(246,243,252,.54) 56%,rgba(246,243,252,0) 76%);
+    --kite-scrim:linear-gradient(180deg,rgba(255,248,236,.86) 0%,rgba(255,248,236,.48) 56%,rgba(255,248,236,0) 76%);
+    --river-scrim:linear-gradient(180deg,rgba(244,243,239,.86) 0%,rgba(244,243,239,.48) 56%,rgba(244,243,239,0) 76%);
   }
-  :root[data-bg-scene="village"] .about-village-scrim{
-    background:linear-gradient(180deg,rgba(19,14,32,.78) 0%,rgba(19,14,32,.46) 56%,rgba(19,14,32,0) 76%);
-  }
-  :root[data-theme="light"][data-bg-scene="village"] .about-village-scrim{
-    background:linear-gradient(180deg,rgba(246,243,252,.86) 0%,rgba(246,243,252,.54) 56%,rgba(246,243,252,0) 76%);
-  }
-  :root[data-bg-scene="kite"] .about-kite-scrim{
-    background:linear-gradient(180deg,rgba(11,26,38,.78) 0%,rgba(15,36,52,.44) 56%,rgba(15,36,52,0) 76%);
-  }
-  :root[data-theme="light"][data-bg-scene="kite"] .about-kite-scrim{
-    background:linear-gradient(180deg,rgba(255,248,236,.86) 0%,rgba(255,248,236,.48) 56%,rgba(255,248,236,0) 76%);
-  }
-  :root[data-bg-scene="river"] .about-river-scrim{
-    background:linear-gradient(180deg,rgba(12,22,27,.78) 0%,rgba(18,32,39,.44) 56%,rgba(18,32,39,0) 76%);
-  }
-  :root[data-theme="light"][data-bg-scene="river"] .about-river-scrim{
-    background:linear-gradient(180deg,rgba(244,243,239,.86) 0%,rgba(244,243,239,.48) 56%,rgba(244,243,239,0) 76%);
+}
+@media(max-width:760px) and (prefers-color-scheme:light),(orientation:portrait) and (max-width:1024px) and (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){
+    --fuji-scrim:linear-gradient(180deg,rgba(253,247,249,.86) 0%,rgba(253,247,249,.48) 56%,rgba(253,247,249,0) 76%);
+    --vil-scrim:linear-gradient(180deg,rgba(246,243,252,.86) 0%,rgba(246,243,252,.54) 56%,rgba(246,243,252,0) 76%);
+    --kite-scrim:linear-gradient(180deg,rgba(255,248,236,.86) 0%,rgba(255,248,236,.48) 56%,rgba(255,248,236,0) 76%);
+    --river-scrim:linear-gradient(180deg,rgba(244,243,239,.86) 0%,rgba(244,243,239,.48) 56%,rgba(244,243,239,0) 76%);
   }
 }
 /* Pause CSS keyframe animations on inactive scenes, hidden blobs, and offscreen About SVGs */
@@ -5384,7 +5380,6 @@ footer span{color:var(--gold)}
     padding:20px 18px;
     gap:18px;
     border-bottom:1px solid rgba(255,255,255,.06);
-    background:var(--vil-left-bg);
     backdrop-filter:none;
     -webkit-backdrop-filter:none;
   }
@@ -5939,6 +5934,11 @@ footer span{color:var(--gold)}
   }
   body{
     padding-bottom:max(115px,calc(95px + env(safe-area-inset-bottom,0px)));
+  }
+}
+@media(max-width:760px) and (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]) .about-left{
+    border-bottom:1px solid rgba(0,0,0,.06);
   }
 }
 @media(max-width:400px){
