@@ -4410,10 +4410,24 @@ html,body{overflow-x:clip;}
 .right-col{background:transparent !important;}
 @media(max-width:959px){
   .left-col{
-    background:var(--col-left-bg-mob) !important;
+    background:rgba(0,0,0,.36) !important;
     backdrop-filter:none;
     -webkit-backdrop-filter:none;
   }
+  :root[data-theme="light"] .left-col{
+    background:rgba(255,255,255,.68) !important;
+    background:color-mix(in srgb,var(--surface) 68%,transparent) !important;
+  }
+}
+@media(max-width:959px) and (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]) .left-col{
+    background:rgba(255,255,255,.68) !important;
+    background:color-mix(in srgb,var(--surface) 68%,transparent) !important;
+  }
+}
+.btn-secondary,.btn-ghost,.btn-demo,.btn-source,.badge,.releases-strip-pill,.view-all-pill{
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
 }
 .preview-card,.feat-teaser-item,.review-item,.rel-mini-card,.rel-card,.donate-box,.card{
   background:var(--card-bg);
