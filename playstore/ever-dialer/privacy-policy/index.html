@@ -173,7 +173,8 @@ a:hover{text-decoration:underline;}
   border:none;
 }
 .btn-secondary:hover{background:var(--gold-mid);}
-.btn-secondary svg,.btn-primary svg{width:15px;height:15px;fill:currentColor;flex-shrink:0;}
+.btn-secondary svg,.btn-primary svg{width:18px;height:18px;fill:currentColor;flex-shrink:0;}
+.btn-primary svg{width:20px;height:20px;}
 @media(min-width:960px){
   .btn-primary,.btn-secondary{justify-content:center;width:100%;}
 }
@@ -202,6 +203,7 @@ a:hover{text-decoration:underline;}
 
 .page-title{font-size:22px;font-weight:700;color:var(--on-surf);display:flex;align-items:center;gap:10px;}
 .page-title::before{content:'';display:inline-block;width:4px;height:22px;border-radius:2px;background:linear-gradient(to bottom,var(--gold),var(--gold-dim));flex-shrink:0;}
+.page-title-pill{display:inline-flex;flex-direction:column;padding:11px 22px 11px 18px;border-radius:50px;background:var(--card-bg);box-shadow:0 4px 16px rgba(0,0,0,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);max-width:100%;}
 
 .divider-line{height:1px;background:var(--divider);margin:0 20px;}
 @media(min-width:960px){.divider-line{margin:0 32px;}}
@@ -246,14 +248,24 @@ a:hover{text-decoration:underline;}
 /* Highlight Banner Card */
 .highlight-box{
   border-radius:16px;padding:18px 20px;
-  background:var(--gold-dim);
-  border:none;
+  background:linear-gradient(var(--gold-dim),var(--gold-dim)),var(--card-bg);
+  border:1px solid var(--divider);
   border-left:4px solid var(--gold);
-  box-shadow:0 2px 8px rgba(0,0,0,.12);
+  box-shadow:0 4px 16px rgba(0,0,0,.16);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
   margin-bottom:20px;
 }
+:root[data-theme="light"] .highlight-box{
+  background:linear-gradient(var(--gold-dim),var(--gold-dim)),rgba(255,255,255,.94);
+}
+@media(prefers-color-scheme:light){
+  :root:not([data-theme="dark"]) .highlight-box{
+    background:linear-gradient(var(--gold-dim),var(--gold-dim)),rgba(255,255,255,.94);
+  }
+}
 .highlight-box-title{font-size:14px;font-weight:700;color:var(--gold);margin-bottom:6px;display:flex;align-items:center;gap:7px;}
-.highlight-box-text{font-size:13px;color:var(--on-surf);opacity:.9;line-height:1.6;}
+.highlight-box-text{font-size:13px;color:var(--on-surf);opacity:.95;line-height:1.6;}
 
 /* Permission Table */
 .perm-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12.5px;}
@@ -3232,6 +3244,7 @@ html,body{overflow-x:clip;}
   .sec-head{padding:20px 15px 12px;}
   .content-body{padding:0 14px;}
   .page-title{font-size:19px;}
+  .page-title-pill{padding:10px 18px 10px 15px;}
   .card{padding:16px 15px;}
   .perm-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;}
   .perm-table th,.perm-table td{padding:9px 10px;}
@@ -5370,7 +5383,11 @@ html,body{overflow-x:clip;}
         </div>
 
         <div class="hero-actions">
-          <a class="btn-primary" href="https://hariprabhu.com/playstore/ever-dialer/">
+          <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.everlasting.projects.by.svhp.play" target="_blank">
+            <svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none;"><path d="M4.60 3.73A1.65 1.65 0 0 0 4.15 4.86V19.14A1.65 1.65 0 0 0 4.60 20.27L12.87 12.00Z M5.47 3.24A1.65 1.65 0 0 1 6.62 3.43L16.02 8.85L13.55 11.32Z M5.47 20.76A1.65 1.65 0 0 0 6.62 20.57L16.02 15.15L13.55 12.68Z M16.88 9.35L18.99 10.57A1.65 1.65 0 0 1 18.99 13.43L16.88 14.65L14.23 12.00Z"/></svg>
+            Playstore
+          </a>
+          <a class="btn-secondary" href="https://hariprabhu.com/playstore/ever-dialer/">
             <svg viewBox="0 0 24 24"><path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Back to App Home
           </a>
@@ -5396,7 +5413,7 @@ html,body{overflow-x:clip;}
     <!-- ══════════════ RIGHT COLUMN ══════════════ -->
     <div class="right-col">
       <div class="sec-head">
-        <div>
+        <div class="page-title-pill">
           <div class="page-title">Privacy Policy</div>
           <div class="date-tag" style="margin-top:4px;">Last updated: November 2026 · Version 14.1.0</div>
         </div>
